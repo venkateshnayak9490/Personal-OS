@@ -204,3 +204,17 @@ export function describeState(s: PlaceState, deadlineLabel?: string): string[] {
   if (s.inProgress) out.push(`${s.inProgress} in progress`);
   return out;
 }
+
+/**
+ * Where a section is on the map, from its path (main section first): its region, and the building it is
+ * or sits inside. `here` is true when the section is that place itself, not a room deeper inside it.
+ */
+export function placeOf(
+  realm: Realm,
+  path: SectionNode[],
+): { region: Region; building?: Building; here: boolean } | undefined {
+  const region = realm.regions.find((r) => r.node.id === path[0]?.id);
+  if (!region) return undefined;
+  const building = region.buildings.find((b) => b.node.id === path[1]?.id);
+  return { region, building, here: path.length === (building ? 2 : 1) };
+}

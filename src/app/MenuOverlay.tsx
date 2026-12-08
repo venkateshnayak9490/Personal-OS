@@ -83,12 +83,18 @@ export function MenuOverlay() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || keyBlocked(e.target)) return;
+      // Esc in a location leaves it for the map. A dialog or popover that closed on this Esc already took it.
+      if (e.key === 'Escape') {
+        if (!e.defaultPrevented && !open && /^\/(s\/|goals|reviews|habits|vault)/.test(location.pathname))
+          navigate('/home', { viewTransition: true });
+        return;
+      }
       // 1-9: fast travel to the buildings on the map, in map order.
       const travel =
         /^[1-9]$/.test(e.key) && tree ? hotbarOf(tree.visibleTree)[Number(e.key) - 1] : undefined;
       if (travel) {
         e.preventDefault();
-        return navigate(nodePath(travel.id));
+        return navigate(nodePath(travel.id), { viewTransition: true });
       }
       const m = menuForKey(e.key, keyMap);
       if (!m) return;
@@ -97,7 +103,7 @@ export function MenuOverlay() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [keyMap, toggle, tree, navigate]);
+  }, [keyMap, toggle, tree, navigate, open, location.pathname]);
 
   return (
     <Sheet
