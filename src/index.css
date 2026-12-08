@@ -2,81 +2,98 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* ---------- Design tokens: the Timetable world ----------
-   A ruled sheet in ink, an ink-blue shell. Colour means which area of life something belongs to
-   (the four sec-* colours). Status has its own colours and always comes with a mark or a word.
-   Done is never a colour: it is an ink tick. Full reference: docs/design-direction/DESIGN_SYSTEM.md. */
+/* ---------- Design tokens: the Realm (direction B, the painted diorama) ----------
+   Cream parchment panels float over a dusk sky by day; by night the panels turn to deep indigo under
+   a night sky. Ink is a warm plum-black, gold is the ornament, seal red is danger. Colour still means
+   which area of life something belongs to (the four sec-* colours); status keeps its own colours and
+   always comes with a mark or a word. Full reference: DESIGN.md. */
 :root {
   color-scheme: light;
-  /* Grounds: page, surface (tables, panels), surface-2 (sunken tracks, hover), surface-3 (raised: menus, sheets). */
-  --bg: #f3f5f7;
-  --surface: #ffffff;
-  --surface-2: #e8ecf0;
-  --surface-3: #ffffff;
+  /* Grounds: page (the parchment sheet), surface (tables, panels), surface-2 (sunken tracks, hover), surface-3 (raised: menus, sheets). */
+  --bg: #fcf7ec;
+  --surface: #fffcf5;
+  --surface-2: #f3e9d4;
+  --surface-3: #fffcf5;
   /* Rules: hairlines between rows; the strong rule under heads and around inputs. */
-  --line: #d5dbe2;
-  --line-strong: #7b8796; /* ≥3:1 on every ground: it outlines controls (WCAG 1.4.11) */
+  --line: #e5d8bd;
+  --line-strong: #8c7e6c; /* ≥3:1 on every ground: it outlines controls (WCAG 1.4.11) */
   /* Text: primary, secondary, muted. */
-  --fg: #17202b;
-  --fg-2: #364250;
-  --muted: #596574;
-  /* The primary action is ink, not a brand hue. */
-  --accent: #17202b;
-  --accent-fg: #ffffff;
-  --focus: #3b4fc8;
-  /* Shell: the sidebar and the phone tab bar. */
-  --shell: #1b2735;
-  --shell-2: #2b3b4e;
-  --shell-fg: #dce3eb;
-  --shell-muted: #8b99aa;
+  --fg: #26202c;
+  --fg-2: #463b4a;
+  --muted: #675b63;
+  /* The primary action is ink; gold is ornament, never a state. */
+  --accent: #26202c;
+  --accent-fg: #fcf7ec;
+  --gold: #c08a2e;
+  --focus: #4058a8;
+  /* Shell: the sidebar and the phone tab bar, the deep dusk at the top of the sky. */
+  --shell: #2c3358;
+  --shell-2: #414a7a;
+  --shell-fg: #ebe6f0;
+  --shell-muted: #aaa5c2;
   /* Status (with a mark or a word, never alone). */
-  --danger: #c4401a;
-  --danger-fg: #ffffff;
-  --warning: #b45309;
-  --success: #0b7285;
-  --info: #4f6178;
+  --danger: #b4442f;
+  --danger-fg: #fcf7ec;
+  --warning: #9a5a0c;
+  --success: #2c7464;
+  --info: #56608a;
 
-  /* Area colours */
-  --sec-work: #3b4fc8;
-  --sec-self: #1d8556;
-  --sec-personal: #b3367a;
-  --sec-misc: #a26b0a;
+  /* Area colours: the region roofs of the island, deepened to read on parchment. */
+  --sec-work: #4f62a0;
+  --sec-self: #557a3c;
+  --sec-personal: #b0573e;
+  --sec-misc: #9c7016;
+
+  /* The world behind the sheet. Plain view (html.plain) swaps it for the page colour. */
+  --sky: linear-gradient(180deg, #3b4870 0%, #6d6390 38%, #9c7fa0 62%, #e7a98a 88%, #f6cf9a 100%);
+  --sheet-shadow: 0 2px 4px rgb(38 32 44 / 0.1), 0 18px 48px -12px rgb(30 24 50 / 0.45);
 }
 
 .dark {
   color-scheme: dark;
-  --bg: #0f151c;
-  --surface: #151d26;
-  --surface-2: #1c2631;
-  --surface-3: #1f2a36;
-  --line: #263241;
-  --line-strong: #66778b;
-  --fg: #e3e8ee;
-  --fg-2: #c2cbd6;
-  --muted: #8f9bab;
-  --accent: #e3e8ee;
-  --accent-fg: #0f151c;
-  --focus: #8c9bff;
-  --shell: #0a0f15;
-  --shell-2: #1a2531;
-  --shell-fg: #c8d1dc;
-  --shell-muted: #7d8b9d;
-  --danger: #ff7a52;
-  --danger-fg: #0f151c;
-  --warning: #f59f4b;
-  --success: #3bc9db;
-  --info: #9aabc0;
+  --bg: #141a35;
+  --surface: #1a2142;
+  --surface-2: #222a4e;
+  --surface-3: #232c52;
+  --line: #2e375e;
+  --line-strong: #6e7699;
+  --fg: #f2ead9;
+  --fg-2: #d6cdbc;
+  --muted: #a69eb3;
+  --accent: #f2ead9;
+  --accent-fg: #141a35;
+  --gold: #e2b45e;
+  --focus: #a3b4f4;
+  --shell: #0b1026;
+  --shell-2: #1e2648;
+  --shell-fg: #ddd7e7;
+  --shell-muted: #918caa;
+  --danger: #f08a6c;
+  --danger-fg: #141a35;
+  --warning: #ebb05a;
+  --success: #72c8b1;
+  --info: #a9b4d6;
 
-  --sec-work: #8c9bff;
-  --sec-self: #57c792;
-  --sec-personal: #f07fb5;
-  --sec-misc: #e3b04b;
+  --sec-work: #9cadea;
+  --sec-self: #a8cc89;
+  --sec-personal: #ec9d83;
+  --sec-misc: #e6be6a;
+
+  --sky: linear-gradient(180deg, #0e1530 0%, #1d2a4f 100%);
+  --sheet-shadow:
+    0 0 0 1px rgb(226 180 94 / 0.16), 0 2px 4px rgb(0 0 0 / 0.25), 0 18px 48px -12px rgb(0 0 0 / 0.6);
+}
+
+/* Plain view: no sky and no floating sheet, just the page. */
+.plain {
+  --sky: var(--bg);
+  --sheet-shadow: none;
 }
 
 @theme inline {
-  --font-sans: 'Public Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  /* One family (Timetable direction): titles differ by weight and rule, not by face. */
-  --font-display: var(--font-sans);
+  --font-sans: 'Alegreya Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Titles are set in Alegreya, the storybook serif; everything else in its sans sibling. */
+  --font-display: 'Alegreya Variable', 'Alegreya', Georgia, serif;
 
   --color-bg: var(--bg);
   --color-surface: var(--surface);
@@ -89,6 +106,7 @@
   --color-muted: var(--muted);
   --color-accent: var(--accent);
   --color-accent-fg: var(--accent-fg);
+  --color-gold: var(--gold);
   --color-focus: var(--focus);
   --color-shell: var(--shell);
   --color-shell-2: var(--shell-2);
@@ -108,22 +126,22 @@
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Radius and elevation scales. Every existing rounded-* and shadow-* class maps onto these, so the
-   whole app follows the Timetable's near-square corners: controls 4px, containers 6px, sheets 8px. */
+/* Radius and elevation scales. Every existing rounded-* and shadow-* class maps onto these: the Realm's
+   corners are soft (controls 8px, panels 12-14px, sheets 18px) and shadows are warm and diffuse. */
 @theme {
-  --radius-xs: 2px;
-  --radius-sm: 3px;
-  --radius-md: 4px;
-  --radius-lg: 4px;
-  --radius-xl: 4px;
-  --radius-2xl: 4px;
-  --radius-3xl: 4px;
-  --shadow-xs: 0 1px 1px rgb(15 21 28 / 0.05);
-  --shadow-sm: 0 1px 2px rgb(15 21 28 / 0.08);
-  --shadow-md: 0 4px 10px -2px rgb(15 21 28 / 0.12);
-  --shadow-lg: 0 8px 20px -6px rgb(15 21 28 / 0.18);
-  --shadow-xl: 0 12px 28px -8px rgb(15 21 28 / 0.28);
-  --shadow-2xl: 0 18px 44px -10px rgb(15 21 28 / 0.38);
+  --radius-xs: 3px;
+  --radius-sm: 5px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --radius-2xl: 14px;
+  --radius-3xl: 18px;
+  --shadow-xs: 0 1px 2px rgb(38 32 44 / 0.08);
+  --shadow-sm: 0 1px 3px rgb(38 32 44 / 0.1), 0 4px 12px -6px rgb(38 32 44 / 0.12);
+  --shadow-md: 0 4px 12px -2px rgb(38 32 44 / 0.16);
+  --shadow-lg: 0 10px 24px -6px rgb(38 32 44 / 0.22);
+  --shadow-xl: 0 14px 32px -8px rgb(30 24 50 / 0.32);
+  --shadow-2xl: 0 22px 52px -12px rgb(30 24 50 / 0.45);
 }
 
 @layer base {
@@ -136,7 +154,9 @@
     @apply bg-bg text-fg font-sans antialiased;
     -webkit-tap-highlight-color: transparent;
     /* One numeric voice: times, counts and dates line up in columns everywhere. */
-    font-variant-numeric: tabular-nums;
+    font-variant-numeric: lining-nums tabular-nums;
+    /* Alegreya's x-height is small (about 0.45); match the old sans so every size keeps its reading size. */
+    font-size-adjust: 0.5;
   }
   :focus-visible {
     @apply outline-focus outline-2 outline-offset-2;
@@ -154,7 +174,7 @@
   /* Selects draw their own chevron (lucide chevron-down) instead of the browser's. */
   select {
     appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a96a6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238c7e6c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 0.5rem center;
     background-size: 14px;
@@ -228,6 +248,22 @@
   from {
     opacity: 0;
     transform: translateY(6px);
+  }
+}
+
+/* The world behind the page: on wider screens the sheet floats over the sky like a game panel. */
+@layer components {
+  @media (min-width: 768px) {
+    .realm-sky {
+      background: var(--sky) fixed;
+    }
+    .realm-sheet {
+      background: var(--bg);
+      border-radius: var(--radius-3xl);
+      box-shadow: var(--sheet-shadow);
+      margin-block: 1rem;
+      min-height: calc(100dvh - 2rem);
+    }
   }
 }
 
@@ -362,13 +398,13 @@
   }
   .pos-doc .ProseMirror code {
     background: var(--surface-2);
-    border-radius: 3px;
+    border-radius: var(--radius-sm);
     padding: 0.1em 0.35em;
     font-size: 0.88em;
   }
   .pos-doc .ProseMirror pre {
     background: var(--surface-2);
-    border-radius: 4px;
+    border-radius: var(--radius-md);
     padding: 0.75rem 0.9rem;
     font-size: 13px;
     overflow-x: auto;
@@ -424,7 +460,7 @@
 }
 .pos-cal .fc .fc-button {
   border-color: var(--line-strong);
-  border-radius: 4px;
+  border-radius: var(--radius-md);
   padding: 0.3rem 0.7rem;
   font-size: 13px;
   font-weight: 500;
@@ -451,7 +487,7 @@
   color: var(--muted);
 }
 .pos-cal .fc-event {
-  border-radius: 3px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
 }
 .pos-cal .fc .fc-timegrid-event {
@@ -493,24 +529,25 @@
   }
 }
 
-/* The two title sizes: a screen's H1 and a block's H2 (design pass: one scale, faster scanning). */
-/* Timetable: rank by weight and rule, not size. A screen title is 21–22px bold over a 2px ink rule
-   (the rule is drawn by PageHeader); a block title is body-size bold over a strong hairline (BlockHeader). */
+/* The two title sizes, both in Alegreya: a screen's H1 (24px over its rule, drawn by PageHeader) and a
+   block's H2 (15-16px over a strong hairline, BlockHeader). */
 @utility title-page {
-  font-size: 1.375rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
   line-height: 1.2;
   font-weight: 700;
   letter-spacing: -0.01em;
   @media (width >= 48rem) {
-    font-size: 1.3125rem;
+    font-size: 1.5rem;
   }
 }
 @utility title-block {
-  font-size: 15px;
+  font-family: var(--font-display);
+  font-size: 16px;
   line-height: 1.4;
   font-weight: 700;
   @media (width >= 48rem) {
-    font-size: 0.875rem;
+    font-size: 15px;
   }
 }
 /* Meta text under titles and in rows: one size everywhere. */

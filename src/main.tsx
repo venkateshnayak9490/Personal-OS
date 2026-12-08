@@ -1,4 +1,9 @@
-import '@fontsource-variable/public-sans';
+// The Realm's two faces: Alegreya for titles, Alegreya Sans for everything you read and tap.
+import '@fontsource-variable/alegreya';
+import '@fontsource/alegreya-sans/400.css';
+import '@fontsource/alegreya-sans/400-italic.css';
+import '@fontsource/alegreya-sans/500.css';
+import '@fontsource/alegreya-sans/700.css';
 import './index.css';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
