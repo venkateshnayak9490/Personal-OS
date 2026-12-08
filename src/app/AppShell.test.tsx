@@ -225,6 +225,16 @@ describe('app shell (after onboarding)', () => {
     await waitFor(() => expect(router.state.location.pathname).toBe('/home'));
   });
 
+  it('Esc on the map opens the game menu; Lost & Found opens from it', async () => {
+    renderAt('/home');
+    await screen.findByRole('region', { name: 'World map' });
+    await userEvent.keyboard('{Escape}');
+    const menu = await screen.findByRole('dialog', { name: 'Game menu' });
+    expect(within(menu).getByRole('button', { name: /Save backup/ })).toBeInTheDocument();
+    await userEvent.click(within(menu).getByRole('link', { name: /Lost & Found/ }));
+    expect(await screen.findByRole('dialog', { name: 'Lost & Found' })).toHaveAccessibleDescription('Trash');
+  });
+
   it('M goes to the map (Home) as a place', async () => {
     const router = renderAt('/tasks');
     await screen.findByRole('heading', { level: 1, name: 'All Tasks' });

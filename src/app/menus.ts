@@ -28,6 +28,21 @@ export const GAME_MENUS: readonly GameMenu[] = [
   { id: 'map', title: 'World map', navKey: 'home', defaultKey: 'm', place: true },
 ];
 
+/** Menus without a letter key, opened from the game menu (Esc on the map) or a link. */
+export interface Panel {
+  id: string;
+  title: string;
+  /** nav.ts key of the page it shows, or 'game' for the game menu itself. */
+  navKey: string;
+  /** The plain name under the title, when it isn't the page's own. */
+  plain?: string;
+}
+
+export const PANELS: readonly Panel[] = [
+  { id: 'game', title: 'Game menu', navKey: 'game', plain: 'Backup, Lost & Found, settings' },
+  { id: 'lost', title: 'Lost & Found', navKey: 'trash' },
+];
+
 /** N (new task) is fixed; the rest of the alphabet can be bound. */
 export const RESERVED_KEYS = ['n'];
 

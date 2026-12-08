@@ -257,6 +257,16 @@ function ActionBar() {
           </kbd>
         </Link>
       ))}
+      <Link
+        to={{ search: '?menu=game' }}
+        state={{ menu: true }}
+        className="border-line bg-surface hover:border-line-strong flex h-9 items-center gap-2 rounded-lg border px-2.5 text-[13px] font-medium"
+      >
+        Game menu
+        <kbd className="text-muted border-line-strong rounded-sm border px-1 font-sans text-[10.5px]">
+          Esc
+        </kbd>
+      </Link>
       {hotbar.length > 0 && <span aria-hidden className="bg-line-strong mx-2 h-6 w-px" />}
       {hotbar.map((n, i) => (
         <Link
