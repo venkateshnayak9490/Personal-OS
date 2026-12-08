@@ -106,7 +106,17 @@ export function TasksPage() {
           label="View"
           options={VIEWS}
           value={view}
-          onChange={(v) => setParams(v === 'all' ? {} : { view: v }, { replace: true })}
+          onChange={(v) =>
+            // Only the view changes: other params (an open game menu) stay.
+            setParams(
+              (p) => {
+                if (v === 'all') p.delete('view');
+                else p.set('view', v);
+                return p;
+              },
+              { replace: true },
+            )
+          }
         />
         <Select
           aria-label="Filter by section"

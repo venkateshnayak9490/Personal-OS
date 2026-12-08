@@ -9,8 +9,9 @@ import { useUIStore, type ComposerContext } from '@/app/ui-store';
 export function useComposerContext(ctx: ComposerContext) {
   const { nodeId, projectId, due } = ctx;
   useEffect(() => {
-    const set = useUIStore.getState().setComposerContext;
+    const { setComposerContext: set, composerContext: prev } = useUIStore.getState();
     set({ nodeId, projectId, due });
-    return () => set({});
+    // Restore what was there: a page opened in a game menu hands N back to the page beneath it.
+    return () => set(prev);
   }, [nodeId, projectId, due]);
 }

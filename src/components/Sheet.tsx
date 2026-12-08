@@ -11,8 +11,11 @@ interface SheetProps {
   description?: string;
   children: ReactNode;
   footer?: ReactNode;
-  /** "side": panel from the right on desktop (task editor). "center": dialog. Both are bottom sheets on phones. */
-  variant?: 'center' | 'side';
+  /**
+   * "side": panel from the right on desktop (task editor). "center": dialog. "menu": a game menu, a large
+   * parchment panel holding a whole page. All are bottom sheets on phones.
+   */
+  variant?: 'center' | 'side' | 'menu';
   /** Hide the visible header (the title stays available to screen readers). */
   bare?: boolean;
   /** Override where focus goes on open (e.g. keep the keyboard closed on phones). */
@@ -42,6 +45,8 @@ export function Sheet({
       <Dialog.Portal>
         <Dialog.Overlay className="anim-overlay fixed inset-0 z-40 bg-black/50" />
         <Dialog.Content
+          // Menu keys still work inside a game menu (L switches from the Scroll to the Log).
+          data-game-menu={variant === 'menu' ? '' : undefined}
           onOpenAutoFocus={(e) => {
             // Still the element that opened it (a task row, a button): remembered to return focus there.
             opener.current = document.activeElement as HTMLElement | null;
@@ -58,6 +63,8 @@ export function Sheet({
             'anim-sheet border-line bg-surface-3 fixed inset-x-0 bottom-0 z-50 flex max-h-[92dvh] flex-col rounded-t-3xl border-t shadow-2xl focus:outline-none',
             variant === 'center' &&
               'sheet-center md:inset-x-auto md:top-[14vh] md:bottom-auto md:left-1/2 md:max-h-[76dvh] md:w-full md:max-w-lg md:-translate-x-1/2 md:rounded-2xl md:border',
+            variant === 'menu' &&
+              'sheet-center bg-bg h-[92dvh] md:inset-x-auto md:top-[4dvh] md:bottom-auto md:left-1/2 md:h-auto md:max-h-[92dvh] md:w-[calc(100%-3rem)] md:max-w-[1040px] md:-translate-x-1/2 md:rounded-3xl md:border md:px-3',
             variant === 'side' &&
               'sheet-side md:inset-y-0 md:right-0 md:left-auto md:max-h-none md:w-full md:max-w-xl md:rounded-none md:border-t-0 md:border-l',
             className,

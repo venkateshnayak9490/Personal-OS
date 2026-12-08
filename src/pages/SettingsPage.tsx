@@ -68,6 +68,9 @@ import { formatBytes, getStorageStatus, requestPersistentStorage, type StorageSt
 import type { ThemePref } from '@/core/domain/types';
 import { timezoneOptions, updateProfile, updateProfileSettings } from '@/core/repos/profile';
 import { tabChoices, useBottomTabs } from '@/app/BottomNav';
+import { GAME_MENUS, keyFor, keyProblem } from '@/app/menus';
+import { allNavItems } from '@/app/nav';
+import { useUIStore } from '@/app/ui-store';
 import { cn } from '@/lib/cn';
 
 const BACKDROPS = [
@@ -98,6 +101,41 @@ function SettingRow({
         {hint && <div className="text-meta text-muted mt-0.5">{hint}</div>}
       </div>
       <div className="md:shrink-0">{children}</div>
+    </div>
+  );
+}
+
+/** Game menu keys (desktop): press a letter in a box to rebind it, Backspace for the default. */
+function KeysBlock() {
+  const keyMap = useUIStore((s) => s.keyMap);
+  const setMenuKey = useUIStore((s) => s.setMenuKey);
+  const onKey = (menuId: string, e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Tab' || e.ctrlKey || e.metaKey || e.altKey) return;
+    e.preventDefault();
+    if (e.key === 'Backspace' || e.key === 'Delete') return setMenuKey(menuId, null);
+    const problem = keyProblem(menuId, e.key, keyMap);
+    if (problem) toast(problem);
+    else setMenuKey(menuId, e.key);
+  };
+  return (
+    <div className="max-md:hidden">
+      <Block id="set-keys" title="Keys">
+        {GAME_MENUS.map((m) => (
+          <SettingRow key={m.id} label={m.title} hint={allNavItems().find((i) => i.key === m.navKey)?.title}>
+            <Input
+              readOnly
+              aria-label={`Key for ${m.title}`}
+              value={keyFor(m, keyMap).toUpperCase()}
+              onKeyDown={(e) => onKey(m.id, e)}
+              className="w-12 text-center font-semibold"
+            />
+          </SettingRow>
+        ))}
+        <p className="text-meta text-muted py-3">
+          Click a box and press a letter to change it; Backspace puts back the default. Keys work anywhere
+          except while you type in a field. N adds a task and Ctrl K searches.
+        </p>
+      </Block>
     </div>
   );
 }
@@ -367,6 +405,8 @@ export function SettingsPage() {
             </SettingRow>
             <BottomTabsRow />
           </Block>
+
+          <KeysBlock />
 
           {profile && (
             <Block id="set-profile" title="Profile">
