@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { buildTree } from '@/core/domain/tree';
 import type { SectionNode, Task } from '@/core/domain/types';
-import { buildRealm, buildingFor, hotbarOf } from './realm';
+import { buildRealm, buildingFor, hotbarOf, placeOf } from './realm';
 
 const node = (id: string, title: string, parentId?: string, moduleKey?: string, order = id): SectionNode =>
   ({
@@ -48,6 +48,22 @@ const now = Date.UTC(2026, 11, 8, 12);
 const today = '2026-12-08';
 
 describe('the realm', () => {
+  it('finds where a section is: a region, a building, or a room inside a building', () => {
+    const tree = buildTree(nodes);
+    const realm = buildRealm(tree, [], now, today);
+    const at = (...ids: string[]) => {
+      const p = placeOf(
+        realm,
+        ids.map((id) => nodes.find((n) => n.id === id)!),
+      );
+      return p && [p.region.node.id, p.building?.node.id, p.here];
+    };
+    expect(at('a')).toEqual(['a', undefined, true]);
+    expect(at('a', 'a1')).toEqual(['a', 'a1', true]);
+    expect(at('a', 'a1', 'a1x')).toEqual(['a', 'a1', false]);
+    expect(at('e')).toBeUndefined();
+  });
+
   it('lays out four regions in your order; the rest wait beside the map', () => {
     const realm = buildRealm(buildTree(nodes), [], now, today);
     expect(realm.regions.map((r) => [r.slot, r.node.title])).toEqual([

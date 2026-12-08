@@ -214,6 +214,17 @@ describe('app shell (after onboarding)', () => {
     await waitFor(() => expect(router.state.location.pathname).toBe(`/s/${research.id}`));
   });
 
+  it('a building opens as a location with its noticeboard; Esc goes back to the map', async () => {
+    const research = (await db.nodes.toArray()).find((n) => n.title === 'Research')!;
+    const router = renderAt(`/s/${research.id}`);
+    expect(await screen.findByText('Laboratory')).toBeInTheDocument();
+    expect(await screen.findByRole('list', { name: 'Noticeboard' })).toHaveTextContent(
+      'Nothing waiting here',
+    );
+    await userEvent.keyboard('{Escape}');
+    await waitFor(() => expect(router.state.location.pathname).toBe('/home'));
+  });
+
   it('M goes to the map (Home) as a place', async () => {
     const router = renderAt('/tasks');
     await screen.findByRole('heading', { level: 1, name: 'All Tasks' });

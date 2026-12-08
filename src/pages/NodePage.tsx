@@ -36,6 +36,7 @@ import { HealthSection } from '@/features/life/Health';
 import { ThesisSection } from '@/features/life/ThesisSection';
 import { GymSection } from '@/features/life/Gym';
 import { MotivationLine } from '@/features/messages/MotivationLine';
+import { LocationBanner } from '@/features/world/LocationBanner';
 import { NodeIcon } from '@/lib/NodeIcon';
 import { colorFor } from '@/lib/palette';
 
@@ -105,6 +106,7 @@ export function NodePage() {
 
   return (
     <>
+      <LocationBanner nodeId={node.id} />
       {path.length > 1 && (
         <nav aria-label="Breadcrumb" className="text-meta text-muted mb-3 flex flex-wrap items-center gap-1">
           {path.slice(0, -1).map((p) => (

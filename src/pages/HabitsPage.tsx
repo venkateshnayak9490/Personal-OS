@@ -5,6 +5,7 @@ import { attempt, toast } from '@/app/toast';
 import { useNow } from '@/app/use-now';
 import { Menu } from '@/components/Menu';
 import { PageHeader } from '@/components/PageHeader';
+import { LocationBanner } from '@/features/world/LocationBanner';
 import { Sheet } from '@/components/Sheet';
 import {
   Button,
@@ -483,6 +484,7 @@ export function HabitsPage() {
 
   return (
     <>
+      <LocationBanner landmark="shrine" />
       <PageHeader
         title="Habits"
         icon={Repeat}

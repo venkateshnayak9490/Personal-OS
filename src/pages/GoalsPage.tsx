@@ -6,6 +6,7 @@ import { useNow } from '@/app/use-now';
 import { DateButton, DatePicker, dateChipLabel } from '@/components/DatePicker';
 import { Menu } from '@/components/Menu';
 import { PageHeader } from '@/components/PageHeader';
+import { LocationBanner } from '@/features/world/LocationBanner';
 import { Sheet } from '@/components/Sheet';
 import {
   BlockHeader,
@@ -532,6 +533,7 @@ export function GoalsPage() {
 
   return (
     <>
+      <LocationBanner landmark="citadel" />
       <PageHeader
         title="Goals"
         icon={Target}

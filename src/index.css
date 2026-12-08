@@ -308,7 +308,25 @@
   }
 }
 
+/* Entering a place from the map, and leaving it: the island zooms between the map and the banner. */
+::view-transition-group(world) {
+  overflow: hidden;
+  border-radius: var(--radius-3xl, 1.5rem);
+  animation-duration: 420ms;
+  animation-timing-function: var(--ease-out-expo);
+}
+::view-transition-old(world),
+::view-transition-new(world) {
+  height: 100%;
+  object-fit: cover;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
   *,
   *::before,
   *::after {

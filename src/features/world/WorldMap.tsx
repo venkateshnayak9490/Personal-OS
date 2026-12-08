@@ -3,7 +3,6 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { GAME_MENUS, keyFor } from '@/app/menus';
 import { nodePath } from '@/app/nav';
-import { resolveTheme, useThemeStore } from '@/app/theme';
 import { useUIStore } from '@/app/ui-store';
 import { useNow } from '@/app/use-now';
 import { BlockHeader } from '@/components/ui';
@@ -12,35 +11,9 @@ import { compareTasks, isClosed, isOverdue, toLocalDate } from '@/core/domain/ta
 import { useNodeTree } from '@/features/structure/use-tree';
 import { TaskList } from '@/features/tasks/TaskList';
 import { cn } from '@/lib/cn';
-import { paintIsland, VIEW, type Placed } from './island';
-import {
-  BUILDING_NAMES,
-  buildRealm,
-  describeState,
-  hotbarOf,
-  type PlaceState,
-  type RegionSlot,
-} from './realm';
-
-const REGION_NAMES: Record<RegionSlot, string> = {
-  acad: 'Academy Quarter',
-  high: 'The Highlands',
-  hearth: 'Hearthvale',
-  market: 'Market Town',
-};
-/** Where each region's banner sits, in SVG units (outside its buildings). */
-const BANNER_AT: Record<RegionSlot, [number, number]> = {
-  acad: [185, 250],
-  high: [820, 150],
-  hearth: [250, 610],
-  market: [845, 430],
-};
-const LANDMARKS: { id: string; name: string; plain: string; to: string }[] = [
-  { id: 'citadel', name: 'Citadel', plain: 'Goals', to: '/goals' },
-  { id: 'observatory', name: 'Observatory', plain: 'Reviews', to: '/reviews' },
-  { id: 'shrine', name: 'Shrine of Vows', plain: 'Habits', to: '/habits' },
-  { id: 'treasury', name: 'Treasury', plain: 'Vault', to: '/vault' },
-];
+import { VIEW } from './island';
+import { BUILDING_NAMES, describeState, hotbarOf, type PlaceState, type Realm } from './realm';
+import { BANNER_AT, LANDMARK_PLACES, REGION_NAMES, useIsland } from './use-island';
 
 const pos = ([x, y]: [number, number]) => ({
   left: `${((x - VIEW.x) / VIEW.w) * 100}%`,
@@ -105,6 +78,7 @@ function PlaceLabel({ spec, x, y }: { spec: LabelSpec; x: number; y: number }) {
   return (
     <Link
       to={to}
+      viewTransition
       style={{ left: x, top: y }}
       aria-label={[`${plain}, ${name}`, ...words].join(', ')}
       className="group border-line bg-surface-3/95 text-fg hover:border-line-strong absolute z-10 flex -translate-x-1/2 -translate-y-full flex-col items-center rounded-lg border px-2 py-0.5 text-center whitespace-nowrap shadow-sm hover:z-20 focus-visible:z-20"
@@ -124,53 +98,9 @@ function PlaceLabel({ spec, x, y }: { spec: LabelSpec; x: number; y: number }) {
  * smoke for work under way; overdue and counts are written on each label.
  */
 export function WorldMap() {
-  const tree = useNodeTree();
-  const tasks = useAllTasks();
-  const profile = useProfile();
-  const now = useNow();
-  const theme = useThemeStore((s) => s.theme);
-  const night = resolveTheme(theme) === 'dark';
-  const today = toLocalDate(now);
-  const tz = profile?.timezone;
-
-  const realm = useMemo(
-    () => (tree && tasks ? buildRealm(tree.visibleTree, tasks, now, today, tz) : undefined),
-    [tree, tasks, now, today, tz],
-  );
-  const placed: Placed[] = useMemo(
-    () =>
-      realm?.regions.flatMap((r) =>
-        r.buildings.map((b) => ({
-          id: b.node.id,
-          slot: r.slot,
-          plot: b.plot,
-          type: b.type,
-          lit: b.state.dueToday > 0 || b.state.inProgress > 0,
-          smoke: b.state.inProgress > 0,
-          banner: !!b.state.deadline,
-        })),
-      ) ?? [],
-    [realm],
-  );
-  const key = JSON.stringify(placed);
-  // Repainted only when a building or its lights change, not on every clock tick.
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const painting = useMemo(() => paintIsland(placed, night), [key, night]);
-
-  // The painting as an image: the browser rasterises it once instead of repainting a thousand shapes.
-  const src = useMemo(
-    () =>
-      typeof URL.createObjectURL === 'function'
-        ? URL.createObjectURL(new Blob([painting.svg], { type: 'image/svg+xml' }))
-        : `data:image/svg+xml,${encodeURIComponent(painting.svg)}`,
-    [painting],
-  );
-  useEffect(
-    () => () => {
-      if (src.startsWith('blob:')) URL.revokeObjectURL(src);
-    },
-    [src],
-  );
+  const island = useIsland();
+  const realm = island?.realm;
+  const painting = island?.painting;
 
   // The painting's rendered width: labels are laid out in px so they never pile up.
   const frame = useRef<HTMLDivElement>(null);
@@ -185,30 +115,32 @@ export function WorldMap() {
 
   const labels: LabelSpec[] = useMemo(
     () =>
-      [
-        ...(realm?.regions.flatMap((r) =>
-          r.buildings.map((b) => ({
-            id: b.node.id,
-            at: painting.anchors[b.node.id]!,
-            to: nodePath(b.node.id),
-            name: BUILDING_NAMES[b.type],
-            plain: b.node.title,
-            state: b.state,
-          })),
-        ) ?? []),
-        ...LANDMARKS.map((l) => ({
-          id: l.id,
-          at: painting.anchors[l.id]!,
-          to: l.to,
-          name: l.name,
-          plain: l.plain,
-        })),
-      ].filter((l) => l.at),
+      !realm || !painting
+        ? []
+        : [
+            ...(realm.regions.flatMap((r) =>
+              r.buildings.map((b) => ({
+                id: b.node.id,
+                at: painting.anchors[b.node.id]!,
+                to: nodePath(b.node.id),
+                name: BUILDING_NAMES[b.type],
+                plain: b.node.title,
+                state: b.state,
+              })),
+            ) ?? []),
+            ...LANDMARK_PLACES.map((l) => ({
+              id: l.id,
+              at: painting.anchors[l.id]!,
+              to: l.to,
+              name: l.name,
+              plain: l.plain,
+            })),
+          ].filter((l) => l.at),
     [realm, painting],
   );
   const spots = useMemo(() => layoutLabels(labels, width / VIEW.w), [labels, width]);
 
-  if (!realm) return <div aria-busy="true" className="aspect-[1060/760] rounded-3xl" />;
+  if (!island || !realm) return <div aria-busy="true" className="aspect-[1060/760] rounded-3xl" />;
 
   return (
     <section aria-labelledby="world-heading" className="mb-8">
@@ -216,10 +148,13 @@ export function WorldMap() {
         World map
       </h2>
       <div className="xl:grid xl:grid-cols-[minmax(0,1fr)_16rem] xl:gap-5">
-        <div ref={frame} className="relative -mx-4 overflow-hidden md:mx-0 md:rounded-3xl md:shadow-lg">
+        <div
+          ref={frame}
+          className="relative -mx-4 overflow-hidden [view-transition-name:world] md:mx-0 md:rounded-3xl md:shadow-lg"
+        >
           <img
             alt=""
-            src={src}
+            src={island.src}
             width={VIEW.w}
             height={VIEW.h}
             decoding="async"
@@ -232,6 +167,7 @@ export function WorldMap() {
               <Link
                 key={r.node.id}
                 to={nodePath(r.node.id)}
+                viewTransition
                 style={pos(BANNER_AT[r.slot])}
                 aria-label={[`${r.node.title}, ${REGION_NAMES[r.slot]}`, ...describeState(r.state)].join(
                   ', ',
@@ -326,6 +262,7 @@ function ActionBar() {
         <Link
           key={n.id}
           to={nodePath(n.id)}
+          viewTransition
           title={`Press ${i + 1} to travel here`}
           className="hover:bg-surface-2 flex h-9 items-center gap-1.5 rounded-lg px-2 text-[13px]"
         >
@@ -340,7 +277,7 @@ function ActionBar() {
 }
 
 /** The map as a list: how phones reach the buildings, and where sections past the map's plots live. */
-function PlaceList({ realm }: { realm: NonNullable<ReturnType<typeof buildRealm>> }) {
+function PlaceList({ realm }: { realm: Realm }) {
   const extra = realm.regions.some((r) => r.overflow.length) || realm.beyond.length > 0;
   return (
     <div className={cn('mt-6 grid gap-x-6 gap-y-5 sm:grid-cols-2', !extra && 'md:hidden')}>
@@ -357,6 +294,7 @@ function PlaceList({ realm }: { realm: NonNullable<ReturnType<typeof buildRealm>
           <div key={r.node.id} className={cn(!r.overflow.length && 'md:hidden')}>
             <Link
               to={nodePath(r.node.id)}
+              viewTransition
               className="border-line-strong mb-1 flex items-baseline gap-2 border-b pb-1"
             >
               <span className="title-block">{r.node.title}</span>
@@ -367,6 +305,7 @@ function PlaceList({ realm }: { realm: NonNullable<ReturnType<typeof buildRealm>
                 <li key={node.id}>
                   <Link
                     to={nodePath(node.id)}
+                    viewTransition
                     aria-label={[
                       `${node.title}, ${name}`,
                       ...(state ? describeState(state, state.deadline && dayLabel(state.deadline)) : []),
