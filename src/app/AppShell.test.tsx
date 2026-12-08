@@ -235,6 +235,14 @@ describe('app shell (after onboarding)', () => {
     expect(await screen.findByRole('dialog', { name: 'Lost & Found' })).toHaveAccessibleDescription('Trash');
   });
 
+  it('the Character sheet shows your realm level, and Settings can turn progression off', async () => {
+    renderAt('/analytics');
+    expect(await screen.findByRole('region', { name: 'Character sheet' })).toHaveTextContent('Realm level');
+    useUIStore.getState().setProgression(false);
+    await waitFor(() => expect(screen.queryByRole('region', { name: 'Character sheet' })).toBeNull());
+    useUIStore.getState().setProgression(true);
+  });
+
   it('M goes to the map (Home) as a place', async () => {
     const router = renderAt('/tasks');
     await screen.findByRole('heading', { level: 1, name: 'All Tasks' });
