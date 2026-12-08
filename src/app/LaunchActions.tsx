@@ -9,8 +9,23 @@ import { useNodeTree } from '@/features/structure/use-tree';
 /**
  * App-icon shortcuts (long press the icon; manifest `shortcuts`) open "/?do=task|wake|workout|search";
  * a notification about a task opens "/?do=open&task=<id>".
+ * The app icon itself opens "/?do=world": the world map, with the Quest Scroll open on the first launch
+ * of the morning.
  * Each runs once, then the address goes back to plain Today (or the Gym page for a workout).
  */
+const MORNING_KEY = 'pos-morning-scroll';
+function firstMorningLaunch(): boolean {
+  const now = new Date();
+  if (now.getHours() >= 12) return false;
+  try {
+    if (localStorage.getItem(MORNING_KEY) === now.toDateString()) return false;
+    localStorage.setItem(MORNING_KEY, now.toDateString());
+  } catch {
+    /* storage blocked: still open it */
+  }
+  return true;
+}
+
 export function LaunchActions() {
   const [params, setParams] = useSearchParams();
   const navigate = useNavigate();
@@ -40,7 +55,8 @@ export function LaunchActions() {
       });
     const gym =
       action === 'workout' ? tree?.nodes.find((n) => n.moduleKey === 'fitness' && !n.deletedAt) : undefined;
-    if (gym) navigate(nodePath(gym.id), { replace: true });
+    if (action === 'world') navigate(firstMorningLaunch() ? '/home?menu=scroll' : '/home', { replace: true });
+    else if (gym) navigate(nodePath(gym.id), { replace: true });
     else setParams({}, { replace: true });
   }, [action, tree, navigate, setParams, params]);
 

@@ -12,7 +12,9 @@ import { NotesPage } from '@/pages/NotesPage';
 import { PeoplePage } from '@/pages/PeoplePage';
 import { TasksPage } from '@/pages/TasksPage';
 import { GAME_MENUS, keyFor, menuForKey, type GameMenu } from './menus';
-import { allNavItems } from './nav';
+import { useNodeTree } from '@/features/structure/use-tree';
+import { hotbarOf } from '@/features/world/realm';
+import { allNavItems, nodePath } from './nav';
 import { useUIStore } from './ui-store';
 
 const CalendarPage = lazy(() => import('@/pages/CalendarPage'));
@@ -50,6 +52,7 @@ export function MenuOverlay() {
   const navigate = useNavigate();
   const location = useLocation();
   const keyMap = useUIStore((s) => s.keyMap);
+  const tree = useNodeTree();
   const open = GAME_MENUS.find((m) => !m.place && m.id === params.get('menu'));
 
   const close = useCallback(() => {
@@ -80,6 +83,13 @@ export function MenuOverlay() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || keyBlocked(e.target)) return;
+      // 1-9: fast travel to the buildings on the map, in map order.
+      const travel =
+        /^[1-9]$/.test(e.key) && tree ? hotbarOf(tree.visibleTree)[Number(e.key) - 1] : undefined;
+      if (travel) {
+        e.preventDefault();
+        return navigate(nodePath(travel.id));
+      }
       const m = menuForKey(e.key, keyMap);
       if (!m) return;
       e.preventDefault();
@@ -87,7 +97,7 @@ export function MenuOverlay() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [keyMap, toggle]);
+  }, [keyMap, toggle, tree, navigate]);
 
   return (
     <Sheet
