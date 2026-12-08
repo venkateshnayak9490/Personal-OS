@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { db } from '@/core/db';
 import {
   bests,
@@ -54,6 +54,7 @@ import { restoreFromTrash } from './trash';
 import { completeOnboarding } from './profile';
 
 beforeEach(resetDb);
+afterEach(() => vi.useRealTimers());
 
 describe('thesis', () => {
   it('logging a new word count records the change and starts drafting', async () => {
@@ -309,6 +310,9 @@ describe('check-ins', () => {
   });
 
   it('weekly routine drives one Gym habit; edits and pauses never rewrite the past', async () => {
+    // The plan changes "today": pin the clock to Thu 19 Nov so the dates below stay in the future.
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date(2026, 10, 19, 12));
     const week = (wds: number[]) => wds.map((w) => ({ name: `Day ${w}`, weekday: w, exercises: [] }));
     const id = await saveRoutine(
       { title: 'Split', perWeek: 3, byWeekday: true, days: week([1, 3, 5]) },

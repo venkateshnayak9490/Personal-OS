@@ -10,16 +10,7 @@
         "canonical": "#26202c",
         "theme": "light",
         "purpose": "Primary text, the 2px rule under page titles, day heads and table heads, done ticks, the primary button.",
-        "tonalRamp": [
-          "#26232a",
-          "#433c4b",
-          "#61536e",
-          "#7e6a91",
-          "#9b8da9",
-          "#b8afc0",
-          "#d5d1d9",
-          "#f2f1f3"
-        ]
+        "tonalRamp": ["#26232a", "#433c4b", "#61536e", "#7e6a91", "#9b8da9", "#b8afc0", "#d5d1d9", "#f2f1f3"]
       },
       "ink-2": {
         "role": "neutral",
@@ -27,16 +18,7 @@
         "canonical": "#463b4a",
         "theme": "light",
         "purpose": "Secondary text.",
-        "tonalRamp": [
-          "#272429",
-          "#463e49",
-          "#65576a",
-          "#84708c",
-          "#9f91a5",
-          "#bbb2be",
-          "#d6d2d8",
-          "#f3f2f3"
-        ]
+        "tonalRamp": ["#272429", "#463e49", "#65576a", "#84708c", "#9f91a5", "#bbb2be", "#d6d2d8", "#f3f2f3"]
       },
       "muted-plum": {
         "role": "neutral",
@@ -44,16 +26,7 @@
         "canonical": "#675b63",
         "theme": "light",
         "purpose": "Meta text, labels, placeholders, untimed entries in the time column.",
-        "tonalRamp": [
-          "#282527",
-          "#464044",
-          "#665b62",
-          "#857680",
-          "#a0959d",
-          "#bbb5b9",
-          "#d7d3d6",
-          "#f3f2f2"
-        ]
+        "tonalRamp": ["#282527", "#464044", "#665b62", "#857680", "#a0959d", "#bbb5b9", "#d7d3d6", "#f3f2f2"]
       },
       "parchment": {
         "role": "neutral",
@@ -61,16 +34,7 @@
         "canonical": "#fcf7ec",
         "theme": "light",
         "purpose": "The page sheet; task rows sit directly on it.",
-        "tonalRamp": [
-          "#372d15",
-          "#68511f",
-          "#9d7724",
-          "#d8a023",
-          "#dbb35b",
-          "#dfc791",
-          "#e8dcc2",
-          "#f7f4ee"
-        ]
+        "tonalRamp": ["#372d15", "#68511f", "#9d7724", "#d8a023", "#dbb35b", "#dfc791", "#e8dcc2", "#f7f4ee"]
       },
       "surface": {
         "role": "neutral",
@@ -78,16 +42,7 @@
         "canonical": "#fffcf5",
         "theme": "light",
         "purpose": "Tables, panels, inputs.",
-        "tonalRamp": [
-          "#3e300f",
-          "#755711",
-          "#b4820d",
-          "#fab001",
-          "#f3be42",
-          "#eecd82",
-          "#f0e0bb",
-          "#f9f5ec"
-        ]
+        "tonalRamp": ["#3e300f", "#755711", "#b4820d", "#fab001", "#f3be42", "#eecd82", "#f0e0bb", "#f9f5ec"]
       },
       "surface-sunken": {
         "role": "neutral",
@@ -95,16 +50,7 @@
         "canonical": "#f3e9d4",
         "theme": "light",
         "purpose": "Segmented tracks, hover, skeletons, period blocks.",
-        "tonalRamp": [
-          "#342b19",
-          "#604d27",
-          "#907131",
-          "#c49737",
-          "#cdac69",
-          "#d6c39a",
-          "#e4dac6",
-          "#f6f4ef"
-        ]
+        "tonalRamp": ["#342b19", "#604d27", "#907131", "#c49737", "#cdac69", "#d6c39a", "#e4dac6", "#f6f4ef"]
       },
       "surface-raised": {
         "role": "neutral",
@@ -112,16 +58,7 @@
         "canonical": "#fffcf5",
         "theme": "light",
         "purpose": "Menus, sheets, dialogs, the reminder stack.",
-        "tonalRamp": [
-          "#3e300f",
-          "#755711",
-          "#b4820d",
-          "#fab001",
-          "#f3be42",
-          "#eecd82",
-          "#f0e0bb",
-          "#f9f5ec"
-        ]
+        "tonalRamp": ["#3e300f", "#755711", "#b4820d", "#fab001", "#f3be42", "#eecd82", "#f0e0bb", "#f9f5ec"]
       },
       "hairline": {
         "role": "neutral",
@@ -129,16 +66,7 @@
         "canonical": "#e5d8bd",
         "theme": "light",
         "purpose": "Rules between rows; panel borders.",
-        "tonalRamp": [
-          "#302a1c",
-          "#594b2e",
-          "#856d3c",
-          "#b49147",
-          "#c1a874",
-          "#cfc0a1",
-          "#e1d9ca",
-          "#f5f3ef"
-        ]
+        "tonalRamp": ["#302a1c", "#594b2e", "#856d3c", "#b49147", "#c1a874", "#cfc0a1", "#e1d9ca", "#f5f3ef"]
       },
       "rule-strong": {
         "role": "neutral",
@@ -146,16 +74,7 @@
         "canonical": "#8c7e6c",
         "theme": "light",
         "purpose": "Under block heads; around inputs and secondary buttons (3:1 or more on every ground).",
-        "tonalRamp": [
-          "#292723",
-          "#4a443d",
-          "#6b6256",
-          "#8e806e",
-          "#a69c8f",
-          "#bfb9b1",
-          "#d9d6d2",
-          "#f3f2f1"
-        ]
+        "tonalRamp": ["#292723", "#4a443d", "#6b6256", "#8e806e", "#a69c8f", "#bfb9b1", "#d9d6d2", "#f3f2f1"]
       },
       "accent": {
         "role": "primary",
@@ -163,16 +82,7 @@
         "canonical": "#26202c",
         "theme": "light",
         "purpose": "Primary action ground: ink, never gold or an area colour.",
-        "tonalRamp": [
-          "#26232a",
-          "#433c4b",
-          "#61536e",
-          "#7e6a91",
-          "#9b8da9",
-          "#b8afc0",
-          "#d5d1d9",
-          "#f2f1f3"
-        ]
+        "tonalRamp": ["#26232a", "#433c4b", "#61536e", "#7e6a91", "#9b8da9", "#b8afc0", "#d5d1d9", "#f2f1f3"]
       },
       "accent-fg": {
         "role": "primary",
@@ -180,16 +90,7 @@
         "canonical": "#fcf7ec",
         "theme": "light",
         "purpose": "Text on the primary action.",
-        "tonalRamp": [
-          "#372d15",
-          "#68511f",
-          "#9d7724",
-          "#d8a023",
-          "#dbb35b",
-          "#dfc791",
-          "#e8dcc2",
-          "#f7f4ee"
-        ]
+        "tonalRamp": ["#372d15", "#68511f", "#9d7724", "#d8a023", "#dbb35b", "#dfc791", "#e8dcc2", "#f7f4ee"]
       },
       "gold": {
         "role": "primary",
@@ -197,16 +98,7 @@
         "canonical": "#c08a2e",
         "theme": "light",
         "purpose": "Ornament only: the current sidebar row edge, the night sheet rim. Never a state or text.",
-        "tonalRamp": [
-          "#352a18",
-          "#624b25",
-          "#946e2d",
-          "#ca9231",
-          "#d1a965",
-          "#d9c197",
-          "#e5d9c5",
-          "#f6f3ee"
-        ]
+        "tonalRamp": ["#352a18", "#624b25", "#946e2d", "#ca9231", "#d1a965", "#d9c197", "#e5d9c5", "#f6f3ee"]
       },
       "focus-blue": {
         "role": "neutral",
@@ -214,16 +106,7 @@
         "canonical": "#4058a8",
         "theme": "light",
         "purpose": "Focus outlines, focused borders, selection.",
-        "tonalRamp": [
-          "#1c2131",
-          "#2d375a",
-          "#3b4c86",
-          "#4660b6",
-          "#7385c2",
-          "#a0abd0",
-          "#c9cfe1",
-          "#eff1f5"
-        ]
+        "tonalRamp": ["#1c2131", "#2d375a", "#3b4c86", "#4660b6", "#7385c2", "#a0abd0", "#c9cfe1", "#eff1f5"]
       },
       "shell": {
         "role": "primary",
@@ -231,16 +114,7 @@
         "canonical": "#2c3358",
         "theme": "light",
         "purpose": "Sidebar, phone tab bar and browser theme colour.",
-        "tonalRamp": [
-          "#1e212e",
-          "#333854",
-          "#454e7c",
-          "#5461a7",
-          "#7d87b8",
-          "#a6acca",
-          "#cccfde",
-          "#f0f1f4"
-        ]
+        "tonalRamp": ["#1e212e", "#333854", "#454e7c", "#5461a7", "#7d87b8", "#a6acca", "#cccfde", "#f0f1f4"]
       },
       "shell-2": {
         "role": "primary",
@@ -248,16 +122,7 @@
         "canonical": "#414a7a",
         "theme": "light",
         "purpose": "Hover and current row in the shell.",
-        "tonalRamp": [
-          "#1f212d",
-          "#343953",
-          "#474f7a",
-          "#5864a4",
-          "#8088b6",
-          "#a8adc8",
-          "#cdd0dd",
-          "#f0f1f4"
-        ]
+        "tonalRamp": ["#1f212d", "#343953", "#474f7a", "#5864a4", "#8088b6", "#a8adc8", "#cdd0dd", "#f0f1f4"]
       },
       "shell-fg": {
         "role": "primary",
@@ -265,16 +130,7 @@
         "canonical": "#ebe6f0",
         "theme": "light",
         "purpose": "Text on the shell; New task key ground.",
-        "tonalRamp": [
-          "#26202c",
-          "#433750",
-          "#614c75",
-          "#7e5f9d",
-          "#9b85b1",
-          "#b8abc5",
-          "#d5cfdc",
-          "#f2f1f4"
-        ]
+        "tonalRamp": ["#26202c", "#433750", "#614c75", "#7e5f9d", "#9b85b1", "#b8abc5", "#d5cfdc", "#f2f1f4"]
       },
       "shell-muted": {
         "role": "primary",
@@ -282,16 +138,7 @@
         "canonical": "#aaa5c2",
         "theme": "light",
         "purpose": "Group labels and idle icons on the shell.",
-        "tonalRamp": [
-          "#23222b",
-          "#3d3a4d",
-          "#565071",
-          "#6e6696",
-          "#908aac",
-          "#b1aec2",
-          "#d2d0da",
-          "#f1f1f3"
-        ]
+        "tonalRamp": ["#23222b", "#3d3a4d", "#565071", "#6e6696", "#908aac", "#b1aec2", "#d2d0da", "#f1f1f3"]
       },
       "seal-red": {
         "role": "tertiary",
@@ -299,16 +146,7 @@
         "canonical": "#b4442f",
         "theme": "light",
         "purpose": "Overdue (word and day head), missed, destructive, the now-line.",
-        "tonalRamp": [
-          "#341d18",
-          "#612f26",
-          "#923f30",
-          "#c74c35",
-          "#cf7767",
-          "#d7a298",
-          "#e5cbc6",
-          "#f6f0ee"
-        ]
+        "tonalRamp": ["#341d18", "#612f26", "#923f30", "#c74c35", "#cf7767", "#d7a298", "#e5cbc6", "#f6f0ee"]
       },
       "seal-red-fg": {
         "role": "tertiary",
@@ -316,16 +154,7 @@
         "canonical": "#fcf7ec",
         "theme": "light",
         "purpose": "Text on seal red.",
-        "tonalRamp": [
-          "#372d15",
-          "#68511f",
-          "#9d7724",
-          "#d8a023",
-          "#dbb35b",
-          "#dfc791",
-          "#e8dcc2",
-          "#f7f4ee"
-        ]
+        "tonalRamp": ["#372d15", "#68511f", "#9d7724", "#d8a023", "#dbb35b", "#dfc791", "#e8dcc2", "#f7f4ee"]
       },
       "warning-amber": {
         "role": "tertiary",
@@ -333,16 +162,7 @@
         "canonical": "#9a5a0c",
         "theme": "light",
         "purpose": "Needs a look; why Save is off.",
-        "tonalRamp": [
-          "#3a2812",
-          "#6e4819",
-          "#a86819",
-          "#e88813",
-          "#e6a24f",
-          "#e6bc8a",
-          "#ecd7bf",
-          "#f8f3ed"
-        ]
+        "tonalRamp": ["#3a2812", "#6e4819", "#a86819", "#e88813", "#e6a24f", "#e6bc8a", "#ecd7bf", "#f8f3ed"]
       },
       "success-teal": {
         "role": "tertiary",
@@ -350,16 +170,7 @@
         "canonical": "#2c7464",
         "theme": "light",
         "purpose": "Saved, on time, target met.",
-        "tonalRamp": [
-          "#1c312c",
-          "#2d5a50",
-          "#3b8675",
-          "#46b69d",
-          "#73c3b1",
-          "#a0d0c5",
-          "#c9e1dc",
-          "#eff5f4"
-        ]
+        "tonalRamp": ["#1c312c", "#2d5a50", "#3b8675", "#46b69d", "#73c3b1", "#a0d0c5", "#c9e1dc", "#eff5f4"]
       },
       "info-slate": {
         "role": "tertiary",
@@ -367,16 +178,7 @@
         "canonical": "#56608a",
         "theme": "light",
         "purpose": "Neutral notices.",
-        "tonalRamp": [
-          "#21232c",
-          "#383c4f",
-          "#4d5574",
-          "#616c9b",
-          "#868eaf",
-          "#abb0c4",
-          "#cfd1db",
-          "#f1f1f4"
-        ]
+        "tonalRamp": ["#21232c", "#383c4f", "#4d5574", "#616c9b", "#868eaf", "#abb0c4", "#cfd1db", "#f1f1f4"]
       },
       "area-work": {
         "role": "secondary",
@@ -384,16 +186,7 @@
         "canonical": "#4f62a0",
         "theme": "light",
         "purpose": "Area colour: Work (chips, the time-column rule, period ticks, section icon).",
-        "tonalRamp": [
-          "#1e222e",
-          "#323a54",
-          "#44517d",
-          "#5367a8",
-          "#7d8bb9",
-          "#a6aeca",
-          "#ccd0de",
-          "#f0f1f4"
-        ]
+        "tonalRamp": ["#1e222e", "#323a54", "#44517d", "#5367a8", "#7d8bb9", "#a6aeca", "#ccd0de", "#f0f1f4"]
       },
       "area-self": {
         "role": "secondary",
@@ -401,16 +194,7 @@
         "canonical": "#557a3c",
         "theme": "light",
         "purpose": "Area colour: Self-Improvement (chips, the time-column rule, period ticks, section icon).",
-        "tonalRamp": [
-          "#252e1e",
-          "#405432",
-          "#5b7d44",
-          "#75a853",
-          "#95b97d",
-          "#b4caa6",
-          "#d3decc",
-          "#f2f4f0"
-        ]
+        "tonalRamp": ["#252e1e", "#405432", "#5b7d44", "#75a853", "#95b97d", "#b4caa6", "#d3decc", "#f2f4f0"]
       },
       "area-personal": {
         "role": "secondary",
@@ -418,16 +202,7 @@
         "canonical": "#b0573e",
         "theme": "light",
         "purpose": "Area colour: Personal Life (chips, the time-column rule, period ticks, section icon).",
-        "tonalRamp": [
-          "#32201b",
-          "#5b362b",
-          "#894a38",
-          "#b95c42",
-          "#c58370",
-          "#d2aa9e",
-          "#e2cec8",
-          "#f5f1ef"
-        ]
+        "tonalRamp": ["#32201b", "#5b362b", "#894a38", "#b95c42", "#c58370", "#d2aa9e", "#e2cec8", "#f5f1ef"]
       },
       "area-misc": {
         "role": "secondary",
@@ -435,16 +210,7 @@
         "canonical": "#9c7016",
         "theme": "light",
         "purpose": "Area colour: Miscellaneous (chips, the time-column rule, period ticks, section icon).",
-        "tonalRamp": [
-          "#382c15",
-          "#69501e",
-          "#a07622",
-          "#dc9e20",
-          "#ddb258",
-          "#e0c690",
-          "#e9dcc1",
-          "#f7f4ed"
-        ]
+        "tonalRamp": ["#382c15", "#69501e", "#a07622", "#dc9e20", "#ddb258", "#e0c690", "#e9dcc1", "#f7f4ed"]
       },
       "night-ink": {
         "role": "primary",
@@ -452,16 +218,7 @@
         "canonical": "#f2ead9",
         "theme": "dark",
         "purpose": "Primary text, the 2px rule under page titles, day heads and table heads, done ticks, the primary button.",
-        "tonalRamp": [
-          "#322a1b",
-          "#5c4c2b",
-          "#8a6f38",
-          "#bb9441",
-          "#c6aa70",
-          "#d2c19e",
-          "#e2dac8",
-          "#f5f3ef"
-        ]
+        "tonalRamp": ["#322a1b", "#5c4c2b", "#8a6f38", "#bb9441", "#c6aa70", "#d2c19e", "#e2dac8", "#f5f3ef"]
       },
       "night-ink-2": {
         "role": "neutral",
@@ -469,16 +226,7 @@
         "canonical": "#d6cdbc",
         "theme": "dark",
         "purpose": "Secondary text.",
-        "tonalRamp": [
-          "#2c2821",
-          "#4f4737",
-          "#75674c",
-          "#9c8760",
-          "#b0a186",
-          "#c5bcab",
-          "#dbd7cf",
-          "#f4f3f1"
-        ]
+        "tonalRamp": ["#2c2821", "#4f4737", "#75674c", "#9c8760", "#b0a186", "#c5bcab", "#dbd7cf", "#f4f3f1"]
       },
       "night-muted": {
         "role": "neutral",
@@ -486,16 +234,7 @@
         "canonical": "#a69eb3",
         "theme": "dark",
         "purpose": "Meta text, labels, placeholders, untimed entries in the time column.",
-        "tonalRamp": [
-          "#262329",
-          "#423d49",
-          "#5e566b",
-          "#7a6f8d",
-          "#9890a6",
-          "#b6b1be",
-          "#d4d2d8",
-          "#f2f1f3"
-        ]
+        "tonalRamp": ["#262329", "#423d49", "#5e566b", "#7a6f8d", "#9890a6", "#b6b1be", "#d4d2d8", "#f2f1f3"]
       },
       "night-ground": {
         "role": "neutral",
@@ -503,16 +242,7 @@
         "canonical": "#141a35",
         "theme": "dark",
         "purpose": "The page sheet; task rows sit directly on it.",
-        "tonalRamp": [
-          "#1c1f31",
-          "#2d355a",
-          "#3b4886",
-          "#455ab6",
-          "#7381c3",
-          "#a0a9d0",
-          "#c9cee1",
-          "#eff0f5"
-        ]
+        "tonalRamp": ["#1c1f31", "#2d355a", "#3b4886", "#455ab6", "#7381c3", "#a0a9d0", "#c9cee1", "#eff0f5"]
       },
       "night-surface": {
         "role": "neutral",
@@ -520,16 +250,7 @@
         "canonical": "#1a2142",
         "theme": "dark",
         "purpose": "Tables, panels, inputs.",
-        "tonalRamp": [
-          "#1c2030",
-          "#2e3559",
-          "#3c4985",
-          "#475ab4",
-          "#7482c1",
-          "#a1a9cf",
-          "#cacee1",
-          "#eff0f5"
-        ]
+        "tonalRamp": ["#1c2030", "#2e3559", "#3c4985", "#475ab4", "#7482c1", "#a1a9cf", "#cacee1", "#eff0f5"]
       },
       "night-surface-sunken": {
         "role": "neutral",
@@ -537,16 +258,7 @@
         "canonical": "#222a4e",
         "theme": "dark",
         "purpose": "Segmented tracks, hover, skeletons, period blocks.",
-        "tonalRamp": [
-          "#1d202f",
-          "#303757",
-          "#404c81",
-          "#4d5faf",
-          "#7885be",
-          "#a3abcd",
-          "#cbcfdf",
-          "#f0f1f5"
-        ]
+        "tonalRamp": ["#1d202f", "#303757", "#404c81", "#4d5faf", "#7885be", "#a3abcd", "#cbcfdf", "#f0f1f5"]
       },
       "night-surface-raised": {
         "role": "neutral",
@@ -554,16 +266,7 @@
         "canonical": "#232c52",
         "theme": "dark",
         "purpose": "Menus, sheets, dialogs, the reminder stack.",
-        "tonalRamp": [
-          "#1d2030",
-          "#2f3757",
-          "#3f4c82",
-          "#4c5fb0",
-          "#7785be",
-          "#a2abce",
-          "#cacfe0",
-          "#f0f1f5"
-        ]
+        "tonalRamp": ["#1d2030", "#2f3757", "#3f4c82", "#4c5fb0", "#7785be", "#a2abce", "#cacfe0", "#f0f1f5"]
       },
       "night-hairline": {
         "role": "neutral",
@@ -571,16 +274,7 @@
         "canonical": "#2e375e",
         "theme": "dark",
         "purpose": "Rules between rows; panel borders.",
-        "tonalRamp": [
-          "#1e212e",
-          "#323955",
-          "#444f7d",
-          "#5363a8",
-          "#7d88b9",
-          "#a6acca",
-          "#cccfde",
-          "#f0f1f4"
-        ]
+        "tonalRamp": ["#1e212e", "#323955", "#444f7d", "#5363a8", "#7d88b9", "#a6acca", "#cccfde", "#f0f1f4"]
       },
       "night-rule-strong": {
         "role": "neutral",
@@ -588,16 +282,7 @@
         "canonical": "#6e7699",
         "theme": "dark",
         "purpose": "Under block heads; around inputs and secondary buttons (3:1 or more on every ground).",
-        "tonalRamp": [
-          "#22242a",
-          "#3b3e4c",
-          "#52576f",
-          "#687093",
-          "#8b91aa",
-          "#afb2c1",
-          "#d1d2da",
-          "#f1f2f3"
-        ]
+        "tonalRamp": ["#22242a", "#3b3e4c", "#52576f", "#687093", "#8b91aa", "#afb2c1", "#d1d2da", "#f1f2f3"]
       },
       "night-accent": {
         "role": "primary",
@@ -605,16 +290,7 @@
         "canonical": "#f2ead9",
         "theme": "dark",
         "purpose": "Primary action ground: ink, never gold or an area colour.",
-        "tonalRamp": [
-          "#322a1b",
-          "#5c4c2b",
-          "#8a6f38",
-          "#bb9441",
-          "#c6aa70",
-          "#d2c19e",
-          "#e2dac8",
-          "#f5f3ef"
-        ]
+        "tonalRamp": ["#322a1b", "#5c4c2b", "#8a6f38", "#bb9441", "#c6aa70", "#d2c19e", "#e2dac8", "#f5f3ef"]
       },
       "night-accent-fg": {
         "role": "primary",
@@ -622,16 +298,7 @@
         "canonical": "#141a35",
         "theme": "dark",
         "purpose": "Text on the primary action.",
-        "tonalRamp": [
-          "#1c1f31",
-          "#2d355a",
-          "#3b4886",
-          "#455ab6",
-          "#7381c3",
-          "#a0a9d0",
-          "#c9cee1",
-          "#eff0f5"
-        ]
+        "tonalRamp": ["#1c1f31", "#2d355a", "#3b4886", "#455ab6", "#7381c3", "#a0a9d0", "#c9cee1", "#eff0f5"]
       },
       "night-gold": {
         "role": "primary",
@@ -639,16 +306,7 @@
         "canonical": "#e2b45e",
         "theme": "dark",
         "purpose": "Ornament only: the current sidebar row edge, the night sheet rim. Never a state or text.",
-        "tonalRamp": [
-          "#372b16",
-          "#664e21",
-          "#9b7226",
-          "#d49827",
-          "#d8ad5d",
-          "#ddc393",
-          "#e7dbc3",
-          "#f7f4ee"
-        ]
+        "tonalRamp": ["#372b16", "#664e21", "#9b7226", "#d49827", "#d8ad5d", "#ddc393", "#e7dbc3", "#f7f4ee"]
       },
       "night-focus": {
         "role": "neutral",
@@ -656,16 +314,7 @@
         "canonical": "#a3b4f4",
         "theme": "dark",
         "purpose": "Focus outlines, focused borders, selection.",
-        "tonalRamp": [
-          "#141c39",
-          "#1c2d6b",
-          "#1f3aa2",
-          "#1c45e0",
-          "#5572e0",
-          "#8e9fe2",
-          "#c0c9ea",
-          "#edeff7"
-        ]
+        "tonalRamp": ["#141c39", "#1c2d6b", "#1f3aa2", "#1c45e0", "#5572e0", "#8e9fe2", "#c0c9ea", "#edeff7"]
       },
       "night-shell": {
         "role": "primary",
@@ -673,16 +322,7 @@
         "canonical": "#0b1026",
         "theme": "dark",
         "purpose": "Sidebar, phone tab bar and browser theme colour.",
-        "tonalRamp": [
-          "#191e33",
-          "#28325f",
-          "#32448f",
-          "#3952c2",
-          "#6a7ccc",
-          "#9aa5d6",
-          "#c7cce4",
-          "#eff0f6"
-        ]
+        "tonalRamp": ["#191e33", "#28325f", "#32448f", "#3952c2", "#6a7ccc", "#9aa5d6", "#c7cce4", "#eff0f6"]
       },
       "night-shell-2": {
         "role": "primary",
@@ -690,16 +330,7 @@
         "canonical": "#1e2648",
         "theme": "dark",
         "purpose": "Hover and current row in the shell.",
-        "tonalRamp": [
-          "#1d2030",
-          "#2f3758",
-          "#3e4b83",
-          "#4a5eb1",
-          "#7684bf",
-          "#a2aace",
-          "#cacee0",
-          "#f0f1f5"
-        ]
+        "tonalRamp": ["#1d2030", "#2f3758", "#3e4b83", "#4a5eb1", "#7684bf", "#a2aace", "#cacee0", "#f0f1f5"]
       },
       "night-shell-fg": {
         "role": "primary",
@@ -707,16 +338,7 @@
         "canonical": "#ddd7e7",
         "theme": "dark",
         "purpose": "Text on the shell; New task key ground.",
-        "tonalRamp": [
-          "#25202c",
-          "#403750",
-          "#5b4c75",
-          "#765f9d",
-          "#9585b1",
-          "#b5abc5",
-          "#d3cfdc",
-          "#f2f1f4"
-        ]
+        "tonalRamp": ["#25202c", "#403750", "#5b4c75", "#765f9d", "#9585b1", "#b5abc5", "#d3cfdc", "#f2f1f4"]
       },
       "night-shell-muted": {
         "role": "primary",
@@ -724,16 +346,7 @@
         "canonical": "#918caa",
         "theme": "dark",
         "purpose": "Group labels and idle icons on the shell.",
-        "tonalRamp": [
-          "#24232a",
-          "#3e3c4b",
-          "#58546d",
-          "#716b90",
-          "#928ea8",
-          "#b3b0c0",
-          "#d2d1d9",
-          "#f2f1f3"
-        ]
+        "tonalRamp": ["#24232a", "#3e3c4b", "#58546d", "#716b90", "#928ea8", "#b3b0c0", "#d2d1d9", "#f2f1f3"]
       },
       "night-seal-red": {
         "role": "tertiary",
@@ -741,16 +354,7 @@
         "canonical": "#f08a6c",
         "theme": "dark",
         "purpose": "Overdue (word and day head), missed, destructive, the now-line.",
-        "tonalRamp": [
-          "#391c13",
-          "#6c2d1b",
-          "#a53b1c",
-          "#e34618",
-          "#e37453",
-          "#e4a08c",
-          "#ebc9c0",
-          "#f7efed"
-        ]
+        "tonalRamp": ["#391c13", "#6c2d1b", "#a53b1c", "#e34618", "#e37453", "#e4a08c", "#ebc9c0", "#f7efed"]
       },
       "night-seal-red-fg": {
         "role": "tertiary",
@@ -758,16 +362,7 @@
         "canonical": "#141a35",
         "theme": "dark",
         "purpose": "Text on seal red.",
-        "tonalRamp": [
-          "#1c1f31",
-          "#2d355a",
-          "#3b4886",
-          "#455ab6",
-          "#7381c3",
-          "#a0a9d0",
-          "#c9cee1",
-          "#eff0f5"
-        ]
+        "tonalRamp": ["#1c1f31", "#2d355a", "#3b4886", "#455ab6", "#7381c3", "#a0a9d0", "#c9cee1", "#eff0f5"]
       },
       "night-warning": {
         "role": "tertiary",
@@ -775,16 +370,7 @@
         "canonical": "#ebb05a",
         "theme": "dark",
         "purpose": "Needs a look; why Save is off.",
-        "tonalRamp": [
-          "#392a14",
-          "#6b4b1c",
-          "#a26d1f",
-          "#df901c",
-          "#e0a856",
-          "#e2c08e",
-          "#ead9c0",
-          "#f7f3ed"
-        ]
+        "tonalRamp": ["#392a14", "#6b4b1c", "#a26d1f", "#df901c", "#e0a856", "#e2c08e", "#ead9c0", "#f7f3ed"]
       },
       "night-success": {
         "role": "tertiary",
@@ -792,16 +378,7 @@
         "canonical": "#72c8b1",
         "theme": "dark",
         "purpose": "Saved, on time, target met.",
-        "tonalRamp": [
-          "#1c312b",
-          "#2d594e",
-          "#3c8572",
-          "#47b497",
-          "#74c2ad",
-          "#a0d0c3",
-          "#cae1da",
-          "#eff5f4"
-        ]
+        "tonalRamp": ["#1c312b", "#2d594e", "#3c8572", "#47b497", "#74c2ad", "#a0d0c3", "#cae1da", "#eff5f4"]
       },
       "night-info": {
         "role": "tertiary",
@@ -809,16 +386,7 @@
         "canonical": "#a9b4d6",
         "theme": "dark",
         "purpose": "Neutral notices.",
-        "tonalRamp": [
-          "#1e222f",
-          "#323a55",
-          "#43517e",
-          "#5167aa",
-          "#7c8bba",
-          "#a5aecb",
-          "#ccd0de",
-          "#f0f1f5"
-        ]
+        "tonalRamp": ["#1e222f", "#323a55", "#43517e", "#5167aa", "#7c8bba", "#a5aecb", "#ccd0de", "#f0f1f5"]
       },
       "night-area-work": {
         "role": "secondary",
@@ -826,16 +394,7 @@
         "canonical": "#9cadea",
         "theme": "dark",
         "purpose": "Area colour: Work (chips, the time-column rule, period ticks, section icon).",
-        "tonalRamp": [
-          "#171e36",
-          "#233164",
-          "#2a4297",
-          "#2d50cf",
-          "#617ad4",
-          "#95a4db",
-          "#c4cbe6",
-          "#eef0f6"
-        ]
+        "tonalRamp": ["#171e36", "#233164", "#2a4297", "#2d50cf", "#617ad4", "#95a4db", "#c4cbe6", "#eef0f6"]
       },
       "night-area-self": {
         "role": "secondary",
@@ -843,16 +402,7 @@
         "canonical": "#a8cc89",
         "theme": "dark",
         "purpose": "Area colour: Self-Improvement (chips, the time-column rule, period ticks, section icon).",
-        "tonalRamp": [
-          "#26301d",
-          "#425730",
-          "#5e823f",
-          "#7aaf4c",
-          "#98be78",
-          "#b6cda3",
-          "#d4e0cb",
-          "#f2f5f0"
-        ]
+        "tonalRamp": ["#26301d", "#425730", "#5e823f", "#7aaf4c", "#98be78", "#b6cda3", "#d4e0cb", "#f2f5f0"]
       },
       "night-area-personal": {
         "role": "secondary",
@@ -860,16 +410,7 @@
         "canonical": "#ec9d83",
         "theme": "dark",
         "purpose": "Area colour: Personal Life (chips, the time-column rule, period ticks, section icon).",
-        "tonalRamp": [
-          "#381e15",
-          "#68311f",
-          "#9e4223",
-          "#d94f22",
-          "#dc7a5a",
-          "#dfa491",
-          "#e9cbc2",
-          "#f7f0ee"
-        ]
+        "tonalRamp": ["#381e15", "#68311f", "#9e4223", "#d94f22", "#dc7a5a", "#dfa491", "#e9cbc2", "#f7f0ee"]
       },
       "night-area-misc": {
         "role": "secondary",
@@ -877,16 +418,7 @@
         "canonical": "#e6be6a",
         "theme": "dark",
         "purpose": "Area colour: Miscellaneous (chips, the time-column rule, period ticks, section icon).",
-        "tonalRamp": [
-          "#372c15",
-          "#675020",
-          "#9c7625",
-          "#d79d25",
-          "#dab15c",
-          "#dec692",
-          "#e8dcc2",
-          "#f7f4ee"
-        ]
+        "tonalRamp": ["#372c15", "#675020", "#9c7625", "#d79d25", "#dab15c", "#dec692", "#e8dcc2", "#f7f4ee"]
       }
     },
     "typographyMeta": {
