@@ -82,10 +82,14 @@ export function AppShell() {
     <AppLockGate>
       <div className="flex min-h-dvh">
         <Sidebar />
-        <main id="main" className="min-w-0 flex-1 pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-0">
+        <main
+          id="main"
+          className="realm-sky min-w-0 flex-1 pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-0"
+        >
           <div
             className={cn(
-              'mx-auto w-full px-4 pt-[calc(1.25rem+env(safe-area-inset-top))] pb-[calc(2.5rem+var(--reminders-h,0px))] md:px-8 md:pt-8',
+              // From tablet up the page is a parchment sheet floating over the sky (realm-sheet).
+              'realm-sheet mx-auto w-full px-4 pt-[calc(1.25rem+env(safe-area-inset-top))] pb-[calc(2.5rem+var(--reminders-h,0px))] md:w-[calc(100%-2rem)] md:px-8 md:pt-8',
               // Reading pages stay at the 1040px sheet; the calendar and list tables use the width.
               WIDE.some((p) => pathname.startsWith(p)) ? 'max-w-[1600px]' : 'max-w-[1040px]',
             )}

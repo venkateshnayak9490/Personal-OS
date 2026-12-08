@@ -18,3 +18,5 @@ docs/reports/
 docs/ux-audit/
 uiux-handover/
 .impeccable/audit/
+# Generated design sketches: kept as written.
+docs/proposals/sketches-rpg/

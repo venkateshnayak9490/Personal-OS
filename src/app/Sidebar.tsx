@@ -41,8 +41,10 @@ function itemClass(active: boolean, collapsed: boolean) {
     'flex min-h-8 items-center gap-3 rounded-md px-2.5 text-[13.5px] transition-colors',
     // The rail is what tablets get: a full 44px touch target per item.
     collapsed && 'min-h-11 justify-center px-0',
-    // On the ink-blue shell: the current screen is a lit row in bold white.
-    active ? 'bg-shell-2 font-semibold text-white' : 'text-shell-fg hover:bg-shell-2/70 hover:text-white',
+    // On the dusk shell: the current screen is a lit row in bold white, edged in gold.
+    active
+      ? 'bg-shell-2 ring-gold/55 font-semibold text-white ring-1 ring-inset'
+      : 'text-shell-fg hover:bg-shell-2/70 hover:text-white',
   );
 }
 

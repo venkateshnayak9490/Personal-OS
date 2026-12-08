@@ -1,0 +1,139 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Realm — Training Grounds</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+SC:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet"><style>
+:root{--parch:#EFE3C8;--vellum:#F7F0DE;--ink:#2A2016;--sepia:#6E5236;--gold:#B07F22;--seal:#9E3B2E;
+--acad:#5E70A3;--high:#6F8C58;--hearth:#B5736A;--market:#C39643;--centre:#8A6D9E;--sea:#8FA9A6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--parch);color:var(--ink);font:15px/1.45 "Alegreya Sans",system-ui,sans-serif;overflow:hidden;position:relative}
+.sc{font-family:"Alegreya SC",serif;letter-spacing:.06em}
+.serif{font-family:Alegreya,serif}
+.num{font-variant-numeric:tabular-nums lining-nums}
+.soft{color:var(--sepia)}
+.pane{background:rgba(247,240,222,.94);border:1px solid rgba(176,127,34,.55);border-radius:6px;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 0 0 3px rgba(247,240,222,.6),0 0 0 4px rgba(176,127,34,.25),0 10px 30px rgba(42,32,22,.22)}
+kbd{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;font:700 11px "Alegreya Sans";color:var(--ink);background:var(--vellum);border:1px solid rgba(110,82,54,.5);border-radius:4px;box-shadow:0 1px 0 rgba(110,82,54,.5)}
+.seal{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:50%;background:var(--seal);color:#F7F0DE;font:700 11px "Alegreya Sans";box-shadow:0 0 0 2px rgba(158,59,46,.25)}
+.box{width:18px;height:18px;border:1.6px solid var(--ink);border-radius:3px;flex:none;position:relative;background:rgba(255,255,255,.35)}
+.box.on::after{content:"";position:absolute;left:4px;top:0;width:6px;height:11px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(40deg)}
+@keyframes smoke{0%{transform:translate(0,0) scale(.6);opacity:0}25%{opacity:.55}100%{transform:translate(6px,-26px) scale(1.4);opacity:0}}
+@keyframes glow{0%,100%{opacity:.45}50%{opacity:.75}}
+.smoke circle{animation:smoke 3.6s linear infinite;transform-box:fill-box;transform-origin:center}
+.smoke circle:nth-child(2){animation-delay:1.2s}.smoke circle:nth-child(3){animation-delay:2.4s}
+.lantern{animation:glow 3s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.smoke circle,.lantern{animation:none}}
+html,body{width:1440px;height:900px}
+.map{position:absolute;inset:0}
+.crest{position:absolute;left:20px;top:18px;display:flex;align-items:center;gap:14px;padding:10px 18px 10px 10px}
+.emblem{width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#F7F0DE,#E6D3AA);border:2px solid var(--gold);display:grid;place-items:center;font:700 22px "Alegreya SC";color:var(--ink);box-shadow:0 0 0 3px var(--vellum),0 0 0 4px rgba(176,127,34,.5)}
+.crest h1{font:700 17px "Alegreya SC";letter-spacing:.04em}
+.bar{height:6px;width:170px;background:rgba(110,82,54,.18);border-radius:3px;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:42%;background:linear-gradient(90deg,#B07F22,#D9A441)}
+.top{position:absolute;right:20px;top:18px;display:flex;gap:10px;align-items:center}
+.top .pane{height:44px;display:flex;align-items:center;gap:10px;padding:0 14px}
+.ico{width:44px;padding:0!important;justify-content:center;position:relative}
+.ico .seal{position:absolute;right:-6px;top:-6px}
+.tracker{position:absolute;right:20px;top:80px;width:320px;padding:16px 18px}
+.tracker h2{font:700 13px "Alegreya SC";letter-spacing:.08em;color:var(--sepia);display:flex;justify-content:space-between;align-items:center}
+.q{display:flex;gap:12px;padding:11px 0;border-top:1px solid rgba(110,82,54,.2)}
+.q:first-of-type{border-top:0}
+.q b{font-weight:500;font-size:16px;display:block}
+.q small{font-size:13px;color:var(--sepia)}
+.late{color:var(--seal)}
+.tracker .more{display:flex;justify-content:space-between;align-items:center;margin-top:6px;padding-top:12px;border-top:1px solid rgba(110,82,54,.2);font-size:14px}
+.actions{position:absolute;left:50%;transform:translateX(-50%);bottom:18px;display:flex;gap:4px;padding:6px}
+.act{display:flex;flex-direction:column;align-items:center;gap:3px;width:78px;padding:6px 0 5px;border-radius:5px;font-size:12.5px;color:var(--ink)}
+.act svg{width:24px;height:24px;stroke:var(--ink);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.act.on{background:rgba(176,127,34,.16);box-shadow:inset 0 -2px 0 var(--gold)}
+.act kbd{height:17px;min-width:17px;font-size:10px}
+.sep{width:1px;background:rgba(110,82,54,.3);margin:6px 6px}
+.hot{width:62px}
+.hot svg{width:30px;height:30px}
+
+body{background:#EFE3C8}
+.crumbs{position:absolute;left:20px;top:22px;display:flex;gap:10px;align-items:center;height:44px;padding:0 16px;font-size:14px}
+.banner{position:absolute;left:20px;right:20px;top:84px;height:180px;display:flex;align-items:flex-end;gap:28px;padding:0 36px 24px;border-radius:6px;overflow:hidden;background:linear-gradient(180deg,rgba(111,140,88,.32),rgba(111,140,88,.1)),#EADCBC;border:1px solid rgba(176,127,34,.55)}
+.banner svg.art{width:170px;height:170px;margin-bottom:-28px;color:#6F8C58}
+.banner .eyebrow{font:700 13px "Alegreya SC";letter-spacing:.12em;color:var(--sepia)}
+.banner h1{font:500 48px/1 Alegreya,serif;margin:4px 0 10px}
+.stats{display:flex;gap:28px;font-size:15px}
+.stats b{font:700 22px "Alegreya Sans";display:block}
+.cols{position:absolute;left:20px;right:20px;top:282px;bottom:104px;display:grid;grid-template-columns:1.1fr 1.3fr 1fr;gap:18px;align-items:start}
+.card{padding:18px 22px;position:relative}
+.card h2{font:700 13px "Alegreya SC";letter-spacing:.05em;color:var(--sepia);margin-bottom:10px;display:flex;justify-content:space-between}
+.pin{position:absolute;top:-7px;left:50%;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#E07A62,#9E3B2E);box-shadow:0 2px 3px rgba(0,0,0,.3)}
+.ex{display:grid;grid-template-columns:1fr auto;padding:9px 0;border-top:1px dotted rgba(110,82,54,.35);font-size:16px}
+.ex span:last-child{color:var(--sepia);font-size:14px}
+.go{margin-top:14px;display:flex;justify-content:space-between;align-items:center}
+.btnp{font:700 15px "Alegreya Sans";color:#F7F0DE;background:var(--ink);border-radius:4px;padding:9px 18px;box-shadow:0 0 0 1px var(--gold) inset}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.day{border:1px solid rgba(110,82,54,.35);border-radius:4px;padding:10px 6px 12px;text-align:center;background:rgba(255,255,255,.25);min-height:118px}
+.day .d{font:700 12px "Alegreya SC";letter-spacing:.08em;color:var(--sepia)}
+.day b{display:block;font-weight:500;font-size:15px;margin:8px 0 6px}
+.day small{font-size:12px;color:var(--sepia)}
+.day.today{border:2px solid var(--gold);background:rgba(176,127,34,.1)}
+.day.rest{border-style:dashed;background:transparent}
+.tick{color:#5D7A47;font-weight:700}
+.grid8{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:6px 0 4px}
+.grid8 i{height:26px;border-radius:3px;background:rgba(111,140,88,.25);border:1px solid rgba(110,82,54,.2)}
+.grid8 i.f{background:#6F8C58}.grid8 i.h{background:rgba(111,140,88,.6)}
+.pr{display:flex;justify-content:space-between;padding:8px 0;border-top:1px dotted rgba(110,82,54,.35);font-size:15px}
+.qq{display:flex;gap:12px;padding:9px 0;border-top:1px dotted rgba(110,82,54,.35);font-size:15px}
+</style></head><body><svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="lab" viewBox="0 0 64 64"><g fill="#F7F0DE" stroke="#2A2016" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><rect x="18" y="24" width="16" height="34"/><path d="M16 24 26 6 36 24Z" fill="currentColor"/><rect x="34" y="36" width="20" height="22"/><path d="M34 36a10 9 0 0 1 20 0" fill="currentColor"/><path d="M23 34h6v7h-6z"/><path d="M41 45h6M42 45v4l-3 6h12l-3-6v-4"/><path d="M26 6v-4"/></g></symbol>
+<symbol id="scriptorium" viewBox="0 0 64 64"><g fill="#F7F0DE" stroke="#2A2016" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><rect x="8" y="32" width="48" height="26"/><path d="M5 32 32 13 59 32Z" fill="currentColor"/><path d="M15 50v-8a3 3 0 0 1 6 0v8M29 50v-8a3 3 0 0 1 6 0v8M43 50v-8a3 3 0 0 1 6 0v8"/><path d="M27 26q5-9 12-11-4 6-9 9"/></g></symbol>
+<symbol id="lecture" viewBox="0 0 64 64"><g fill="#F7F0DE" stroke="#2A2016" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M6 26 32 11 58 26Z" fill="currentColor"/><rect x="8" y="26" width="48" height="4"/><path d="M14 30v24M22 30v24M30 30v24M38 30v24M46 30v24M52 30v24" /><rect x="6" y="54" width="52" height="4"/></g></symbol>
+<symbol id="council" viewBox="0 0 64 64"><g fill="#F7F0DE" stroke="#2A2016" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><rect x="20" y="22" width="24" height="36"/><path d="M18 22h28v-5h-4v3h-4v-3h-4v3h-4v-3h-4v3h-4v-3h-4z"/><path d="M32 17V4"/><path d="M32 4l12 4-12 4" fill="currentColor"/><path d="M28 58v-9a4 4 0 0 1 8 0v9"/><path d="M25 32h3v5h-3zM36 32h3v5h-3z"/></g></symbol>
+<symbol id="workshop" viewBox="0 0 64 64"><g fill="#F7F0DE" stroke="#2A2016" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><rect x="12" y="30" width="40" height="28"/><path d="M9 31 32 15 55 31Z" fill="currentColor"/><circle cx="32" cy="43" r="6"/><circle cx="32" cy="43" r="2"/><path d="M32 35v2M32 49v2M24 43h2M38 43h2"/></g></symbol>
+<symbol id="training" viewBox="0 0 64 64"><g fill="#F7F0DE" stroke="#2A2016" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="32" cy="46" rx="27" ry="12"/><ellipse cx="32" cy="46" rx="18" ry="7" fill="currentColor" fill-opacity=".35"/><path d="M9 44V30M55 44V30M20 36V24M44 36V24"/><path d="M9 30l8 3-8 3M55 30l-8 3 8 3" fill="currentColor"/><path d="M29 46v-8M35 46v-8M27 40h10"/></g></symbol>
+<symbol id="healer" viewBox="0 0 64 64"><g fill="#F7F0DE" stroke="#2A2016" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><rect x="14" y="32" width="36" height="26"/><path d="M12 32a20 16 0 0 1 40 0Z" fill="currentColor"/><path d="M32 16v-6"/><path d="M28 49q4-11 8 0-4 4-8 0Z"/><path d="M32 49v4"/></g></symbol>
+<symbol id="tower" viewBox="0 0 64 64"><g fill="#F7F0DE" stroke="#2A2016" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><rect x="23" y="16" width="18" height="42"/><path d="M20 16 32 1 44 16Z" fill="currentColor"/><path d="M29 24h6v7h-6zM29 38h6v7h-6z"/><path d="M27 54v-4h10v4"/></g></symbol>
+<symbol id="cottage" viewBox="0 0 64 64"><g fill="#F7F0DE" stroke="#2A2016" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><rect x="14" y="34" width="34" height="24"/><path d="M10 35 30 17 52 35Z" fill="currentColor"/><rect x="40" y="18" width="6" height="11"/><path d="M22 58V46h7v12"/><path d="M35 41h7v6h-7z"/></g></symbol>
+<symbol id="theatre" viewBox="0 0 64 64"><g fill="#F7F0DE" stroke="#2A2016" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M6 58a26 24 0 0 1 52 0Z"/><path d="M14 58a18 16 0 0 1 36 0M22 58a10 9 0 0 1 20 0"/><path d="M24 42l8-8 8 8" fill="currentColor"/></g></symbol>
+<symbol id="pavilion" viewBox="0 0 64 64"><g fill="#F7F0DE" stroke="#2A2016" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M10 27 32 11 54 27Z" fill="currentColor"/><path d="M14 27v29M50 27v29M32 27v29"/><path d="M12 46h40"/><circle cx="8" cy="54" r="3" fill="currentColor"/><circle cx="57" cy="53" r="3" fill="currentColor"/></g></symbol>
+<symbol id="watch" viewBox="0 0 64 64"><g fill="#F7F0DE" stroke="#2A2016" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M24 58 28 17h8l4 41Z"/><rect x="22" y="12" width="20" height="5"/><path d="M22 12 32 1 42 12Z" fill="currentColor"/><path d="M30 28h4v6h-4z"/></g></symbol>
+<symbol id="harbour" viewBox="0 0 64 64"><g fill="#F7F0DE" stroke="#2A2016" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M2 50h44"/><path d="M8 50v8M20 50v8M32 50v8M44 50v8"/><path d="M36 44h24l-4 6H40Z"/><path d="M48 44V22"/><path d="M48 24l10 18H48Z" fill="currentColor"/><rect x="6" y="34" width="18" height="16"/><path d="M4 35 15 26 26 35Z" fill="currentColor"/></g></symbol>
+<symbol id="market" viewBox="0 0 64 64"><g fill="#F7F0DE" stroke="#2A2016" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M6 36 18 22 30 36Z" fill="currentColor"/><rect x="8" y="36" width="20" height="18"/><path d="M34 32 46 18 58 32Z" fill="currentColor"/><rect x="36" y="32" width="20" height="22"/><path d="M8 44h20M36 42h20"/><path d="M4 58h56"/></g></symbol>
+<symbol id="counting" viewBox="0 0 64 64"><g fill="#F7F0DE" stroke="#2A2016" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><rect x="12" y="28" width="40" height="30"/><path d="M8 29 32 13 56 29Z" fill="currentColor"/><circle cx="32" cy="42" r="7"/><path d="M32 38v8M29.5 40h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4"/></g></symbol>
+<symbol id="archive" viewBox="0 0 64 64"><g fill="#F7F0DE" stroke="#2A2016" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><rect x="10" y="26" width="44" height="32"/><path d="M7 27h50l-4-8H11Z" fill="currentColor"/><path d="M18 34h6v16h-6zM40 34h6v16h-6z"/><path d="M28 38h8v8h-8z"/></g></symbol>
+<symbol id="citadel" viewBox="0 0 64 64"><g fill="#F7F0DE" stroke="#2A2016" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><rect x="22" y="18" width="20" height="40"/><rect x="7" y="30" width="13" height="28"/><rect x="44" y="30" width="13" height="28"/><path d="M5 30 13.5 16 22 30ZM42 30 50.5 16 59 30Z" fill="currentColor"/><path d="M20 18h24v-5h-4v3h-4v-3h-4v3h-4v-3h-4v3h-4z"/><path d="M27 58v-10a5 5 0 0 1 10 0v10"/><path d="M32 13V3"/><path d="M32 3l9 3-9 3" fill="currentColor"/></g></symbol>
+<symbol id="observatory" viewBox="0 0 64 64"><g fill="#F7F0DE" stroke="#2A2016" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><rect x="14" y="36" width="36" height="22"/><path d="M14 36a18 17 0 0 1 36 0Z" fill="currentColor"/><path d="M36 24l14-12"/><path d="M28 58v-9h8v9"/></g></symbol>
+<symbol id="shrine" viewBox="0 0 64 64"><g fill="#F7F0DE" stroke="#2A2016" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M14 58V24M50 58V24"/><path d="M8 24h48M12 30h40"/><path d="M32 22q-6-7 0-14 6 7 0 14Z" fill="currentColor"/><path d="M26 58v-6h12v6"/></g></symbol>
+<symbol id="treasury" viewBox="0 0 64 64"><g fill="#F7F0DE" stroke="#2A2016" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><rect x="12" y="30" width="40" height="28"/><path d="M9 31 32 16 55 31Z" fill="currentColor"/><rect x="26" y="42" width="12" height="10" rx="1"/><path d="M28.5 42v-3a3.5 3.5 0 0 1 7 0v3"/></g></symbol>
+<radialGradient id="lamp"><stop offset="0" stop-color="#F2C46B" stop-opacity=".9"/><stop offset="1" stop-color="#F2C46B" stop-opacity="0"/></radialGradient>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .25 0 0 0 0 .18 0 0 0 0 .1 0 0 0 .09 0"/></filter>
+<filter id="wash" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="38"/><feGaussianBlur stdDeviation="6"/></filter>
+<symbol id="tree" viewBox="0 0 20 20"><g stroke="#2A2016" stroke-width="1.1" fill="#9DB089"><circle cx="10" cy="8" r="6"/><path d="M10 14v5" fill="none"/></g></symbol>
+<symbol id="peak" viewBox="0 0 40 24"><g fill="#F7F0DE" stroke="#2A2016" stroke-width="1.3" stroke-linejoin="round"><path d="M2 23 16 3 26 15 30 10 38 23Z"/><path d="M16 3l-3 9 5-2 3 4" fill="none"/></g></symbol>
+</defs></svg><div class="crumbs pane"><span class="soft">Realm</span> › <span class="soft">The Highlands</span> › <b>Training Grounds</b><span style="margin-left:14px" class="soft">Back to map <kbd>Esc</kbd></span></div>
+<div class="top"><div class="pane num" style="font-size:14px">Wed 25 Nov · 19:52 · <span class="serif" style="font-style:italic">Dusk</span></div><div class="pane ico"><svg width="22" height="22" fill="none" stroke="#2A2016" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="1"/><path d="M3 7l9 6 9-6"/></svg><span class="seal">3</span></div></div>
+<header class="banner"><svg class="art" viewBox="0 0 64 64"><use href="#training"/></svg><div style="flex:1"><h1>Training Grounds <span style="font:400 20px Alegreya,serif;font-style:italic;color:var(--sepia)">Gym &amp; Fitness</span></h1>
+<div class="stats num"><span><b>3 of 5</b>sessions this week</span><span><b>4 weeks</b>on plan in a row</span><span><b>Level 7</b>Strength, from 46 logged workouts</span></div></div>
+<div style="display:flex;gap:10px;align-self:center"><span class="btn" style="font:700 14px 'Alegreya Sans';border:1px solid rgba(110,82,54,.55);box-shadow:0 1px 0 rgba(110,82,54,.55);border-radius:4px;padding:7px 14px;background:var(--vellum)">Edit routine</span></div></header>
+<div class="cols">
+<section class="card pane"><span class="pin"></span><h2>Today’s training <span class="num">planned 18:30</span></h2>
+<div style="font:500 26px Alegreya,serif">Push day</div><div class="soft" style="margin-bottom:8px">60 min · chest, shoulders, triceps</div>
+<div class="ex"><span>Bench press</span><span class="num">4 × 8 · 60 kg</span></div>
+<div class="ex"><span>Overhead press</span><span class="num">3 × 10 · 30 kg</span></div>
+<div class="ex"><span>Incline dumbbell press</span><span class="num">3 × 10 · 18 kg</span></div>
+<div class="ex"><span>Triceps dips</span><span class="num">3 × 12</span></div>
+<div class="go"><span class="btnp">Start workout</span><span class="soft" style="font-size:14px">Skip with a reason</span></div></section>
+<section class="card pane"><span class="pin"></span><h2>This week’s routine <span>Mon to Sun</span></h2>
+<div class="week">
+<div class="day"><div class="d">MON</div><b>Push</b><small class="tick">✓ 58 min</small></div>
+<div class="day"><div class="d">TUE</div><b>Pull</b><small class="tick">✓ 64 min</small></div>
+<div class="day rest"><div class="d">WED</div><b>Rest</b><small>planned</small></div>
+<div class="day today"><div class="d">THU</div><b>Push</b><small>today</small></div>
+<div class="day"><div class="d">FRI</div><b>Legs</b><small>planned</small></div>
+<div class="day"><div class="d">SAT</div><b>Pull</b><small>planned</small></div>
+<div class="day rest"><div class="d">SUN</div><b>Rest</b><small>planned</small></div></div>
+<h2 style="margin-top:20px">Consistency <span>last 8 weeks</span></h2>
+<div class="grid8"><i class="f"></i><i class="h"></i><i class="f"></i><i class="h"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></div>
+<div class="soft" style="font-size:13px">Full colour: every planned session done. Half: at least half.</div></section>
+<section class="card pane"><span class="pin"></span><h2>Records</h2>
+<div class="pr"><span>Bench press</span><b class="num">62.5 kg · 2 Nov</b></div><div class="pr"><span>Squat</span><b class="num">90 kg · 14 Nov</b></div><div class="pr"><span>Deadlift</span><b class="num">105 kg · 9 Nov</b></div>
+<h2 style="margin-top:18px">Quests here <span class="num">2</span></h2>
+<div class="qq"><span class="box"></span><span>Book physio slot<br><small class="soft">Fri</small></span></div>
+<div class="qq"><span class="box"></span><span>Buy a lifting belt<br><small class="soft">Any time</small></span></div>
+<div class="soft" style="font-size:14px;margin-top:8px">+ Add a quest here</div></section>
+</div><nav class="actions pane">
+<div class="act"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2Z"/><path d="M9 4v14M15 6v14"/></svg><span>Map</span><kbd>M</kbd></div><div class="act"><svg viewBox="0 0 24 24"><path d="M6 4h11a3 3 0 0 1 3 3v1h-4"/><path d="M6 4a3 3 0 0 0-3 3v1h3"/><path d="M6 4v13a3 3 0 0 0 3 3h9a2 2 0 0 0 2-2v-1H10v1a2 2 0 0 1-4 0"/><path d="M10 9h6M10 12h6"/></svg><span>Scroll</span><kbd>Q</kbd></div><div class="act"><svg viewBox="0 0 24 24"><path d="M5 3h12a2 2 0 0 1 2 2v16H7a2 2 0 0 1-2-2Z"/><path d="M5 17a2 2 0 0 1 2-2h12"/><path d="M9 7h6M9 10h4"/></svg><span>Quest Log</span><kbd>L</kbd></div><div class="act"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="1"/><path d="M3 7l9 6 9-6"/></svg><span>Courier</span><kbd>I</kbd></div><div class="act"><svg viewBox="0 0 24 24"><path d="M5 9h14l-1 11H6Z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/><path d="M5 13h14"/></svg><span>Satchel</span><kbd>B</kbd></div><div class="act"><svg viewBox="0 0 24 24"><path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6Z"/><path d="M9 3v18"/><path d="M12 9c1.5-2 4 0 0 3-4-3-1.5-5 0-3Z"/></svg><span>Journal</span><kbd>J</kbd></div><div class="act"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 5-7 8-7s7 2 8 7"/></svg><span>Character</span><kbd>C</kbd></div><div class="act"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="12" cy="15.5" r="2"/></svg><span>Almanac</span><kbd>A</kbd></div>
+<span class="sep"></span>
+<div class="act hot"><svg viewBox="0 0 64 64" style="color:#5E70A3"><use href="#scriptorium"/></svg><span>Thesis</span><kbd>1</kbd></div><div class="act hot"><svg viewBox="0 0 64 64" style="color:#5E70A3"><use href="#lab"/></svg><span>Research</span><kbd>2</kbd></div><div class="act hot"><svg viewBox="0 0 64 64" style="color:#6F8C58"><use href="#training"/></svg><span>Gym</span><kbd>3</kbd></div><div class="act hot"><svg viewBox="0 0 64 64" style="color:#B5736A"><use href="#cottage"/></svg><span>Home</span><kbd>4</kbd></div>
+</nav></body></html>

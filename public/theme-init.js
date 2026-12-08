@@ -8,10 +8,15 @@
   } catch (e) {
     /* storage unavailable: use default */
   }
+  try {
+    if (localStorage.getItem('pos-plain') === '1') document.documentElement.classList.add('plain');
+  } catch (e) {
+    /* storage unavailable: show the sky */
+  }
   var dark = pref === 'dark' || (pref === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
   var root = document.documentElement;
   root.classList.toggle('dark', dark);
   root.style.colorScheme = dark ? 'dark' : 'light';
   var meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', dark ? '#0a0f15' : '#1b2735');
+  if (meta) meta.setAttribute('content', dark ? '#0b1026' : '#2c3358');
 })();

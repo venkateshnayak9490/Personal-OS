@@ -7,7 +7,7 @@ import { completeOnboarding } from '@/core/repos/profile';
 import { resetDb } from '@/test/db-reset';
 import { allNavItems } from './nav';
 import { routes } from './routes';
-import { THEME_STORAGE_KEY, useThemeStore } from './theme';
+import { PLAIN_STORAGE_KEY, THEME_STORAGE_KEY, useThemeStore } from './theme';
 import { useToasts } from './toast';
 import { useUIStore } from './ui-store';
 
@@ -188,5 +188,15 @@ describe('app shell (after onboarding)', () => {
     await userEvent.click(screen.getByRole('radio', { name: 'Dark' }));
     expect(document.documentElement.classList.contains('dark')).toBe(true);
     expect(useThemeStore.getState().theme).toBe('dark');
+  });
+
+  it('switches to Plain view (no sky backdrop) and back', async () => {
+    renderAt('/settings/general');
+    await userEvent.click(await screen.findByRole('radio', { name: 'Plain' }));
+    expect(document.documentElement.classList.contains('plain')).toBe(true);
+    expect(localStorage.getItem(PLAIN_STORAGE_KEY)).toBe('1');
+    await userEvent.click(screen.getByRole('radio', { name: 'Realm' }));
+    expect(document.documentElement.classList.contains('plain')).toBe(false);
+    expect(useThemeStore.getState().plain).toBe(false);
   });
 });

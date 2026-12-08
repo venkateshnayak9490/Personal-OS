@@ -4,6 +4,8 @@ import type { ThemePref } from '@/core/domain/types';
 
 /** Must match public/theme-init.js. */
 export const THEME_STORAGE_KEY = 'pos-theme';
+/** Plain view: '1' drops the sky backdrop (html.plain). Must match public/theme-init.js. */
+export const PLAIN_STORAGE_KEY = 'pos-plain';
 const DEFAULT_THEME: ThemePref = 'dark';
 
 function readSaved(): ThemePref {
@@ -29,16 +31,36 @@ export function applyTheme(pref: ThemePref): void {
   const root = document.documentElement;
   root.classList.toggle('dark', dark);
   root.style.colorScheme = dark ? 'dark' : 'light';
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0a0f15' : '#1b2735');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0b1026' : '#2c3358');
+}
+
+function readPlain(): boolean {
+  try {
+    return localStorage.getItem(PLAIN_STORAGE_KEY) === '1';
+  } catch {
+    return false;
+  }
 }
 
 interface ThemeState {
   theme: ThemePref;
   setTheme: (t: ThemePref) => void;
+  plain: boolean;
+  setPlain: (on: boolean) => void;
 }
 
 export const useThemeStore = create<ThemeState>((set) => ({
   theme: readSaved(),
+  plain: readPlain(),
+  setPlain: (plain) => {
+    try {
+      localStorage.setItem(PLAIN_STORAGE_KEY, plain ? '1' : '0');
+    } catch {
+      /* storage blocked: still applies for this session */
+    }
+    document.documentElement.classList.toggle('plain', plain);
+    set({ plain });
+  },
   setTheme: (theme) => {
     try {
       localStorage.setItem(THEME_STORAGE_KEY, theme);

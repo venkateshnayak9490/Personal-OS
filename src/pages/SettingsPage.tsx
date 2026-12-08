@@ -70,6 +70,11 @@ import { timezoneOptions, updateProfile, updateProfileSettings } from '@/core/re
 import { tabChoices, useBottomTabs } from '@/app/BottomNav';
 import { cn } from '@/lib/cn';
 
+const BACKDROPS = [
+  { value: 'realm', label: 'Realm' },
+  { value: 'plain', label: 'Plain' },
+] as const;
+
 const THEMES: { value: ThemePref; label: string; icon: LucideIcon }[] = [
   { value: 'dark', label: 'Dark', icon: Moon },
   { value: 'light', label: 'Light', icon: Sun },
@@ -278,6 +283,8 @@ export function SettingsPage() {
   const show = (key: (typeof PARTS)[number]['key']) => current?.key === key;
   const theme = useThemeStore((s) => s.theme);
   const setTheme = useThemeStore((s) => s.setTheme);
+  const plain = useThemeStore((s) => s.plain);
+  const setPlain = useThemeStore((s) => s.setPlain);
   const { deferred, installed, promptInstall } = useInstallStore();
   const online = useOnline();
   const profile = useProfile();
@@ -349,6 +356,14 @@ export function SettingsPage() {
           <Block id="set-appearance" title="Appearance">
             <SettingRow label="Theme" hint="Dark is the default. System follows your device.">
               <Segmented label="Theme" options={THEMES} value={theme} onChange={setTheme} />
+            </SettingRow>
+            <SettingRow label="Backdrop" hint="Realm floats the page over a sky. Plain shows just the page.">
+              <Segmented
+                label="Backdrop"
+                options={BACKDROPS}
+                value={plain ? 'plain' : 'realm'}
+                onChange={(v) => setPlain(v === 'plain')}
+              />
             </SettingRow>
             <BottomTabsRow />
           </Block>
