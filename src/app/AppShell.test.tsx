@@ -204,6 +204,16 @@ describe('app shell (after onboarding)', () => {
     expect(screen.queryByRole('dialog', { name: 'Quest Log' })).not.toBeInTheDocument();
   });
 
+  it('Home shows your sections as places on the map; 1 travels to the first building', async () => {
+    const router = renderAt('/home');
+    const map = await screen.findByRole('region', { name: 'World map' });
+    expect(await within(map).findByRole('link', { name: /^Research, Laboratory/ })).toBeInTheDocument();
+    expect(within(map).getByRole('navigation', { name: 'Action bar' })).toBeInTheDocument();
+    await userEvent.keyboard('1');
+    const research = (await db.nodes.toArray()).find((n) => n.title === 'Research')!;
+    await waitFor(() => expect(router.state.location.pathname).toBe(`/s/${research.id}`));
+  });
+
   it('M goes to the map (Home) as a place', async () => {
     const router = renderAt('/tasks');
     await screen.findByRole('heading', { level: 1, name: 'All Tasks' });

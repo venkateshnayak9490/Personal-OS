@@ -13,6 +13,7 @@ import { isClosed, isOverdue, toLocalDate } from '@/core/domain/tasks';
 import type { TreeNode } from '@/core/domain/tree';
 import { CheckinCard } from '@/features/life/Checkin';
 import { useNodeTree, type NodeTree } from '@/features/structure/use-tree';
+import { WorldMap } from '@/features/world/WorldMap';
 import { cn } from '@/lib/cn';
 import { NodeIcon } from '@/lib/NodeIcon';
 import { colorFor } from '@/lib/palette';
@@ -113,8 +114,8 @@ function NextUp() {
 }
 
 /**
- * Home: how you are (check-in), what's next, and your week across every section as one ruled map.
- * Today is where the work happens; Home is the overview. The app opens on Today.
+ * Home: the world map of your sections, then how you are (check-in), what's next, and your week across
+ * every section as one ruled table. The app icon opens here (with the Quest Scroll in the morning).
  */
 export function HomePage() {
   const tree = useNodeTree();
@@ -143,6 +144,8 @@ export function HomePage() {
           </span>
         }
       />
+
+      <WorldMap />
 
       <section aria-labelledby="checkin-heading" className="mb-10">
         <BlockHeader id="checkin-heading" title="Check-in" />

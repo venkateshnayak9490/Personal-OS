@@ -37,7 +37,7 @@ export default defineConfig({
         name: 'Personal OS',
         short_name: 'Personal OS',
         description: 'Your personal workspace for work, research, health and life.',
-        start_url: '/', // the app icon opens Today: today's work first, on phone and desktop
+        start_url: '/?do=world', // the app icon opens the world map, with the Quest Scroll in the morning
         scope: '/',
         display: 'standalone',
         orientation: 'any',
