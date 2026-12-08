@@ -16,6 +16,7 @@ import { BottomNav } from './BottomNav';
 import { CommandPalette } from './CommandPalette';
 import { Sidebar } from './Sidebar';
 import { LaunchActions } from './LaunchActions';
+import { MenuOverlay } from './MenuOverlay';
 import { Loading } from '@/components/ui';
 import { Toaster } from './toast';
 import { UpdatePrompt } from './UpdatePrompt';
@@ -100,6 +101,7 @@ export function AppShell() {
         <BottomNav />
         <NewTaskSheet />
         <CommandPalette />
+        <MenuOverlay />
         <TaskEditor />
         <NodeDialog state={nodeDialog} onClose={() => closeNodeDialog(null)} />
         <Reminders />

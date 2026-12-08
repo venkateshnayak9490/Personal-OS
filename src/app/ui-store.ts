@@ -40,6 +40,10 @@ interface UIState {
   setPaletteOpen: (open: boolean) => void;
   setNodeDialog: (state: NodeDialogState) => void;
   setEditingTaskId: (id: string | null) => void;
+  /** Game menu keys you remapped on this device (menu id -> letter); the rest use their defaults. */
+  keyMap: Record<string, string>;
+  /** Bind a letter to a menu; null restores its default. */
+  setMenuKey: (menuId: string, key: string | null) => void;
 }
 
 const safeStorage = createJSONStorage(() => ({
@@ -99,6 +103,14 @@ export const useUIStore = create<UIState>()(
       setPaletteOpen: (paletteOpen) => set({ paletteOpen }),
       setNodeDialog: (nodeDialog) => set({ nodeDialog }),
       setEditingTaskId: (editingTaskId) => set({ editingTaskId }),
+      keyMap: {},
+      setMenuKey: (menuId, key) =>
+        set((s) => {
+          const keyMap = { ...s.keyMap };
+          if (key) keyMap[menuId] = key.toLowerCase();
+          else delete keyMap[menuId];
+          return { keyMap };
+        }),
     }),
     {
       name: 'pos-ui',
@@ -109,6 +121,7 @@ export const useUIStore = create<UIState>()(
         expandedSections: s.expandedSections,
         homeMapHidden: s.homeMapHidden,
         calendarHidden: s.calendarHidden,
+        keyMap: s.keyMap,
       }),
     },
   ),

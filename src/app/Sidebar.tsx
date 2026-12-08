@@ -33,6 +33,7 @@ import {
   type NavGroup,
   type NavItem,
 } from './nav';
+import { GAME_MENUS, keyFor } from './menus';
 import { useUIStore } from './ui-store';
 import { useMediaQuery } from './use-media-query';
 
@@ -50,6 +51,8 @@ function itemClass(active: boolean, collapsed: boolean) {
 
 function Item({ item, collapsed, badge }: { item: NavItem; collapsed: boolean; badge?: ReactNode }) {
   const Icon = item.icon;
+  const keyMap = useUIStore((s) => s.keyMap);
+  const menu = GAME_MENUS.find((m) => m.navKey === item.key);
   return (
     <NavLink
       to={item.path}
@@ -61,6 +64,16 @@ function Item({ item, collapsed, badge }: { item: NavItem; collapsed: boolean; b
       <Icon className="size-[18px] shrink-0" />
       {!collapsed && <span className="flex-1 truncate">{item.title}</span>}
       {!collapsed && !!badge && <span className="text-shell-muted text-xs">{badge}</span>}
+      {/* The game menu key that opens this page from anywhere. */}
+      {!collapsed && menu && (
+        <kbd
+          aria-hidden
+          title={`${menu.title}: press ${keyFor(menu, keyMap).toUpperCase()}`}
+          className="text-shell-muted rounded-sm border border-current/30 px-1 font-sans text-[10.5px] leading-4"
+        >
+          {keyFor(menu, keyMap).toUpperCase()}
+        </kbd>
+      )}
     </NavLink>
   );
 }

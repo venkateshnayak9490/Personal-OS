@@ -33,6 +33,7 @@ afterEach(() => {
     nodeDialog: null,
     editingTaskId: null,
     expandedSections: [],
+    keyMap: {},
   });
   useToasts.setState({ toasts: [] });
 });
@@ -173,6 +174,41 @@ describe('app shell (after onboarding)', () => {
     await screen.findByRole('heading', { level: 1 });
     await userEvent.keyboard('n');
     expect(await screen.findByRole('dialog', { name: 'New task' })).toBeInTheDocument();
+  });
+
+  it('menu keys open pages over the current one, switch, and close; never while typing', async () => {
+    const router = renderAt('/tasks');
+    const user = userEvent.setup();
+    await screen.findByRole('heading', { level: 1, name: 'All Tasks' });
+
+    await user.keyboard('q');
+    const scroll = await screen.findByRole('dialog', { name: 'Quest Scroll' });
+    expect(router.state.location.search).toBe('?menu=scroll');
+    expect(scroll).toHaveAccessibleDescription('Today'); // the plain name beside the world name
+
+    await user.keyboard('i'); // switches menus in place
+    expect(await screen.findByRole('dialog', { name: 'Courier' })).toBeInTheDocument();
+    expect(router.state.location.search).toBe('?menu=courier');
+
+    await user.keyboard('{Escape}');
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+    expect(router.state.location.pathname).toBe('/tasks');
+    expect(router.state.location.search).toBe('');
+
+    // Typing a Q in a field types it.
+    await user.type(screen.getByLabelText('New task title'), 'q');
+    expect(screen.queryByRole('dialog', { name: 'Quest Scroll' })).not.toBeInTheDocument();
+    // On its own page a key does nothing.
+    await user.click(document.body);
+    await user.keyboard('l');
+    expect(screen.queryByRole('dialog', { name: 'Quest Log' })).not.toBeInTheDocument();
+  });
+
+  it('M goes to the map (Home) as a place', async () => {
+    const router = renderAt('/tasks');
+    await screen.findByRole('heading', { level: 1, name: 'All Tasks' });
+    await userEvent.keyboard('m');
+    await waitFor(() => expect(router.state.location.pathname).toBe('/home'));
   });
 
   it('shows a not-found page for unknown routes', async () => {
