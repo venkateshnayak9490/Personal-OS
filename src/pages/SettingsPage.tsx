@@ -222,7 +222,7 @@ function LinkRow({
   );
 }
 
-function ago(ms: number | undefined): string {
+export function ago(ms: number | undefined): string {
   if (!ms) return 'Never';
   const d = new Date(ms);
   const days = Math.floor((Date.now() - ms) / 86_400_000);
@@ -233,7 +233,7 @@ function ago(ms: number | undefined): string {
 }
 
 /** No backup yet, or the last one is over a week old. */
-const stale = (ms: number | undefined) => !ms || Date.now() - ms > 7 * 86_400_000;
+export const stale = (ms: number | undefined) => !ms || Date.now() - ms > 7 * 86_400_000;
 
 function ImportDialog({ file, onClose }: { file: BackupFile; onClose: () => void }) {
   const [busy, setBusy] = useState(false);

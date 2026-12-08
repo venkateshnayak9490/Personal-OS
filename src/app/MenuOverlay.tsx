@@ -11,7 +11,9 @@ import { InboxPage } from '@/pages/InboxPage';
 import { NotesPage } from '@/pages/NotesPage';
 import { PeoplePage } from '@/pages/PeoplePage';
 import { TasksPage } from '@/pages/TasksPage';
-import { GAME_MENUS, keyFor, menuForKey, type GameMenu } from './menus';
+import { TrashPage } from '@/pages/TrashPage';
+import { GameMenuPanel } from './GameMenu';
+import { GAME_MENUS, keyFor, menuForKey, PANELS, type GameMenu, type Panel } from './menus';
 import { useNodeTree } from '@/features/structure/use-tree';
 import { hotbarOf } from '@/features/world/realm';
 import { allNavItems, nodePath } from './nav';
@@ -33,10 +35,13 @@ const PAGES: Record<string, () => ReactNode> = {
   analytics: () => <AnalyticsPage />,
   people: () => <PeoplePage />,
   focus: () => <FocusPage />,
+  trash: () => <TrashPage />,
+  game: () => <GameMenuPanel />,
 };
 
 const pathOf = (m: GameMenu) => allNavItems().find((i) => i.key === m.navKey)?.path ?? '/';
-const plainTitle = (m: GameMenu) => allNavItems().find((i) => i.key === m.navKey)?.title ?? '';
+const plainTitle = (m: GameMenu | Panel) =>
+  ('plain' in m && m.plain) || allNavItems().find((i) => i.key === m.navKey)?.title || '';
 
 /** Typing in a field, or another dialog on top: menu keys stay out of the way. */
 function keyBlocked(target: EventTarget | null): boolean {
@@ -53,7 +58,9 @@ export function MenuOverlay() {
   const location = useLocation();
   const keyMap = useUIStore((s) => s.keyMap);
   const tree = useNodeTree();
-  const open = GAME_MENUS.find((m) => !m.place && m.id === params.get('menu'));
+  const id = params.get('menu');
+  const open: GameMenu | Panel | undefined =
+    GAME_MENUS.find((m) => !m.place && m.id === id) ?? PANELS.find((p) => p.id === id);
 
   const close = useCallback(() => {
     // Opened by a key: step back, so Back after closing doesn't reopen it. Opened from a link: just drop it.
@@ -83,10 +90,13 @@ export function MenuOverlay() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || keyBlocked(e.target)) return;
-      // Esc in a location leaves it for the map. A dialog or popover that closed on this Esc already took it.
+      // Esc: in a location, back to the map; on the map, the game menu. A dialog or popover that closed on
+      // this Esc already took it.
       if (e.key === 'Escape') {
-        if (!e.defaultPrevented && !open && /^\/(s\/|goals|reviews|habits|vault)/.test(location.pathname))
+        if (e.defaultPrevented || open) return;
+        if (/^\/(s\/|goals|reviews|habits|vault)/.test(location.pathname))
           navigate('/home', { viewTransition: true });
+        else if (location.pathname === '/home') navigate({ search: '?menu=game' }, { state: { menu: true } });
         return;
       }
       // 1-9: fast travel to the buildings on the map, in map order.
@@ -124,7 +134,7 @@ export function MenuOverlay() {
             <span className="font-display text-fg text-[15px] font-semibold tracking-wide">{open.title}</span>
             <span className="text-meta">{plainTitle(open)}</span>
             <kbd className="border-line-strong rounded-sm border px-1.5 font-sans text-[11px] max-md:hidden">
-              {keyFor(open, keyMap).toUpperCase()}
+              {'defaultKey' in open ? keyFor(open, keyMap).toUpperCase() : 'Esc'}
             </kbd>
             <Dialog.Close asChild>
               <Button variant="ghost" size="icon-sm" aria-label="Close" className="-mr-2 ml-auto">
