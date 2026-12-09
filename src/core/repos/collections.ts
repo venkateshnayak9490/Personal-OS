@@ -2,6 +2,7 @@ import { generateKeyBetween } from 'fractional-indexing';
 import { templateFor } from '@/content/collection-templates';
 import { db } from '@/core/db';
 import { newId } from '@/core/domain/entity';
+import { fetchPaper, parsePaperId } from '@/core/domain/papers';
 import type { Collection, CollectionRecord, FieldDef } from '@/core/domain/types';
 import { insert, patch, softDeleteBatch } from './write';
 
@@ -195,3 +196,25 @@ async function getCollection(id: string): Promise<Collection> {
 }
 
 const cleanList = (xs: string[]) => [...new Set(xs.map((x) => x.trim()).filter(Boolean))];
+
+/** Your Papers list (the first one), made from the template the first time it's needed. */
+export async function papersList(): Promise<Collection> {
+  const lists = await db.collections.filter((c) => c.templateKey === 'papers' && !c.deletedAt).toArray();
+  return lists.sort((a, b) => (a.order < b.order ? -1 : 1))[0] ?? createCollection({ templateKey: 'papers' });
+}
+
+/** Add to a Papers list. A DOI or arXiv ID/link is looked up and filled in; one already there is returned. */
+export async function addPaper(
+  collectionId: string,
+  text: string,
+): Promise<{ record: CollectionRecord; existed: boolean }> {
+  const id = parsePaperId(text);
+  if (!id) return { record: await createRecord(collectionId, { title: text }), existed: false };
+  const p = await fetchPaper(id);
+  const there = (await db.records.where('collectionId').equals(collectionId).toArray()).find(
+    (r) => !r.deletedAt && r.custom.link === p.link,
+  );
+  if (there) return { record: there, existed: true };
+  const { title, ...custom } = p;
+  return { record: await createRecord(collectionId, { title, custom }), existed: false };
+}

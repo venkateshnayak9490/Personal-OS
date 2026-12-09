@@ -10,9 +10,9 @@ import { Button, EmptyState, Input, Loading, Segmented } from '@/components/ui';
 import { useCollections, useRecords } from '@/core/hooks';
 import { download, recordsCsv } from '@/core/backup';
 import { expenseSummary, gradeSummary } from '@/core/domain/collections';
-import { fetchPaper, parsePaperId, toBibTeX } from '@/core/domain/papers';
+import { parsePaperId, toBibTeX } from '@/core/domain/papers';
 import type { CollectionRecord } from '@/core/domain/types';
-import { createRecord, deleteCollection, updateCollection } from '@/core/repos/collections';
+import { addPaper, createRecord, deleteCollection, updateCollection } from '@/core/repos/collections';
 import { restoreFromTrash } from '@/core/repos/trash';
 import { ListSettings } from '@/features/collections/ListSettings';
 import { RecordSheet } from '@/features/collections/RecordSheet';
@@ -86,14 +86,8 @@ export function CollectionPage({ id, embedded }: { id?: string; embedded?: boole
       }
       setBusy(true);
       try {
-        const p = await fetchPaper(paperId);
-        if (records.some((r) => r.custom.link === p.link)) {
-          toast(`“${p.title}” is already in ${c.name}`);
-        } else {
-          const { title: t, ...custom } = p;
-          await createRecord(c.id, { title: t, custom });
-          toast(`Imported “${t}”`);
-        }
+        const { record, existed } = await addPaper(c.id, title);
+        toast(existed ? `“${record.title}” is already in ${c.name}` : `Imported “${record.title}”`);
         setTitle('');
       } finally {
         setBusy(false);
