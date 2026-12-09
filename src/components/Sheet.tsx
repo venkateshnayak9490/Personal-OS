@@ -123,6 +123,8 @@ interface ConfirmProps {
   confirmLabel: string;
   danger?: boolean;
   onConfirm: () => void | Promise<void>;
+  /** Keep the confirm button off until something is filled in (e.g. a typed count). */
+  confirmDisabled?: boolean;
 }
 
 /** Confirmation for destructive or irreversible actions. */
@@ -134,6 +136,7 @@ export function Confirm({
   confirmLabel,
   danger,
   onConfirm,
+  confirmDisabled,
 }: ConfirmProps) {
   return (
     <AlertDialog.Root open={open} onOpenChange={onOpenChange}>
@@ -149,7 +152,11 @@ export function Confirm({
               <Button>Cancel</Button>
             </AlertDialog.Cancel>
             <AlertDialog.Action asChild>
-              <Button variant={danger ? 'danger' : 'primary'} onClick={() => void onConfirm()}>
+              <Button
+                variant={danger ? 'danger' : 'primary'}
+                disabled={confirmDisabled}
+                onClick={() => void onConfirm()}
+              >
                 {confirmLabel}
               </Button>
             </AlertDialog.Action>
