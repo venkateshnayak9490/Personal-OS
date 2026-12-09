@@ -1,15 +1,16 @@
 import { format, parseISO } from 'date-fns';
 import { Link } from 'react-router';
 import { useNodeTree } from '@/features/structure/use-tree';
-import { VIEW } from './island';
-import { BUILDING_NAMES, describeState, placeOf, type PlaceState } from './realm';
+import { VIEW, type Painting } from './island';
+import { IslandPicture } from './IslandPicture';
+import { BUILDING_NAMES, describeState, placeOf, type PlaceState, type Region } from './realm';
 import { BANNER_AT, LANDMARK_PLACES, REGION_NAMES, useIsland, type LandmarkId } from './use-island';
 
 /** The banner's narrowest shape (width / height: 2/1 on phones, 12/5 wider) and its zoom into the island. */
 const MIN_ASPECT = 2;
-const ZOOM = { building: 2.4, region: 1.5 };
+export const ZOOM = { building: 2.4, region: 1.5 };
 /** Anchors sit just above a roof; the building's middle is a little lower. */
-const ROOF_TO_MIDDLE = 26;
+export const ROOF_TO_MIDDLE = 26;
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 
@@ -17,11 +18,19 @@ const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v
  * The island zoomed into a point, which sits a little above the banner's middle (the caption is below).
  * Clamped for the narrowest shape, so the painting always covers the banner.
  */
-function cropStyle([x, y]: [number, number], zoom: number) {
+export function cropStyle([x, y]: [number, number], zoom: number) {
   const tall = (zoom * MIN_ASPECT * VIEW.h) / VIEW.w; // the image's height in banner heights
   const fx = clamp((x - VIEW.x) / VIEW.w, 0.5 / zoom, 1 - 0.5 / zoom);
   const fy = clamp((y - VIEW.y) / VIEW.h, 0.45 / tall, 1 - 0.55 / tall);
   return { width: `${zoom * 100}%`, transform: `translate(${-fx * 100}%, ${-fy * 100}%)` };
+}
+
+/** The middle of a region's buildings, else its banner spot. */
+export function regionCentre(region: Region, painting: Painting): [number, number] {
+  const spots = region.buildings.map((b) => painting.anchors[b.node.id]).filter((p) => !!p);
+  return spots.length
+    ? [spots.reduce((s, p) => s + p[0], 0) / spots.length, spots.reduce((s, p) => s + p[1], 0) / spots.length]
+    : BANNER_AT[region.slot];
 }
 
 /**
@@ -56,14 +65,7 @@ export function LocationBanner(props: { nodeId: string } | { landmark: LandmarkI
     } else {
       name = REGION_NAMES[region.slot];
       zoom = ZOOM.region;
-      // The middle of the region's buildings, else its banner spot.
-      const spots = region.buildings.map((b) => painting.anchors[b.node.id]).filter((p) => !!p);
-      at = spots.length
-        ? [
-            spots.reduce((s, p) => s + p[0], 0) / spots.length,
-            spots.reduce((s, p) => s + p[1], 0) / spots.length,
-          ]
-        : BANNER_AT[region.slot];
+      at = regionCentre(region, painting);
     }
     // The noticeboard belongs to the place itself, not to a room deeper inside it.
     if (here) notices = noticesFor(building?.state ?? region.state);
@@ -72,12 +74,10 @@ export function LocationBanner(props: { nodeId: string } | { landmark: LandmarkI
 
   return (
     <figure className="relative -mx-4 mb-5 aspect-[2/1] overflow-hidden [view-transition-name:world] md:mx-0 md:aspect-[12/5] md:rounded-3xl md:shadow-lg">
-      <img
-        alt=""
+      <IslandPicture
+        painting={painting}
         src={src}
-        decoding="async"
-        draggable={false}
-        className="absolute top-[45%] left-1/2 h-auto max-w-none select-none"
+        className="absolute top-[45%] left-1/2 max-w-none"
         style={cropStyle([at[0], at[1] + ROOF_TO_MIDDLE], zoom)}
       />
       <Link

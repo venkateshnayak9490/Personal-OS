@@ -114,6 +114,8 @@ export interface Placed {
 export interface Painting {
   /** A whole SVG document, shown as an image: painted once, cheap to scroll and repaint. */
   svg: string;
+  /** The few moving things (smoke, foam, the airship), as SVG content for a light layer over the image. */
+  motion: string;
   /** Label anchors: [x, y] in SVG units, just above each building. */
   anchors: Record<string, Pt>;
 }
@@ -128,6 +130,7 @@ export function paintIsland(placed: Placed[], night: boolean): Painting {
     `<polygon points="${pts(a)}" fill="${fill}" stroke="${fill}" stroke-width=".7" stroke-linejoin="round"/>`;
   const out: string[] = [];
   const lights: string[] = [];
+  const motion: string[] = [];
   const anchors: Record<string, Pt> = {};
   const glow = (x: number, y: number, r = 7) =>
     lights.push(`<circle cx="${x}" cy="${y}" r="${night ? r * 1.7 : r}" fill="url(#w-win)"/>`);
@@ -205,7 +208,7 @@ export function paintIsland(placed: Placed[], night: boolean): Painting {
     out.push(
       `<polygon points="${pts([a, b, [b[0] - 2, b[1] + 170], [a[0] + 2, a[1] + 170]])}" fill="url(#w-fall)"/>`,
     );
-    out.push(
+    motion.push(
       `<g class="w-foam" stroke="rgba(255,255,255,.8)" stroke-width="1.4" stroke-linecap="round"><path d="M${a[0] + 8} ${a[1] + 10}v26M${a[0] + 16} ${a[1] + 30}v30M${a[0] + 26} ${a[1] + 14}v22"/></g>`,
     );
   }
@@ -341,8 +344,12 @@ export function paintIsland(placed: Placed[], night: boolean): Painting {
     `<path d="M${x} ${y}v-18" stroke="#3A2E24" stroke-width="1.4"/><path d="M${x} ${y - 18}l12 3-12 4Z" fill="${col}"/>`;
   const chimney = (x: number, y: number) =>
     `<rect x="${x - 3}" y="${y - 14}" width="6" height="12" fill="#8E6E57"/>`;
-  const smoke = (x: number, y: number) =>
-    `<g class="w-smoke" fill="rgba(235,228,220,.85)"><circle cx="${x}" cy="${y}" r="4"/><circle cx="${x}" cy="${y}" r="4"/><circle cx="${x}" cy="${y}" r="4"/></g>`;
+  const smoke = (x: number, y: number) => {
+    motion.push(
+      `<g class="w-smoke" fill="rgba(235,228,220,.85)"><circle cx="${x}" cy="${y}" r="4"/><circle cx="${x}" cy="${y}" r="4"/><circle cx="${x}" cy="${y}" r="4"/></g>`,
+    );
+    return '';
+  };
   /** A lantern on a post by the door: lit when something is due today. */
   const lantern = (x: number, y: number) => {
     glow(x, y - 22, 14);
@@ -424,10 +431,12 @@ export function paintIsland(placed: Placed[], night: boolean): Painting {
     airship: (i, j, e, roof) => {
       const a = P(i + 0.2, j + 0.1, e);
       const b = P(i + 1.4, j + 0.1, e);
-      let s = poly([a, b, [b[0] - 30, b[1] + 15], [a[0] - 30, a[1] + 15]], '#A8754A');
+      const s = poly([a, b, [b[0] - 30, b[1] + 15], [a[0] - 30, a[1] + 15]], '#A8754A');
       const x = a[0] - 44;
       const y = a[1] - 40;
-      s += `<g class="w-bob"><ellipse cx="${x}" cy="${y}" rx="34" ry="15" fill="${roof[0]}"/><path d="M${x - 30} ${y + 4}a34 15 0 0 0 60 0Z" fill="${roof[1]}"/><path d="M${x - 14} ${y + 13}l-4 12M${x + 14} ${y + 13}l4 12" stroke="#4B3D33"/><rect x="${x - 20}" y="${y + 24}" width="40" height="10" rx="2" fill="#A8754A"/><path d="M${x - 34} ${y}l-10 -6v12Z" fill="${roof[1]}"/></g>`;
+      motion.push(
+        `<g class="w-bob"><ellipse cx="${x}" cy="${y}" rx="34" ry="15" fill="${roof[0]}"/><path d="M${x - 30} ${y + 4}a34 15 0 0 0 60 0Z" fill="${roof[1]}"/><path d="M${x - 14} ${y + 13}l-4 12M${x + 14} ${y + 13}l4 12" stroke="#4B3D33"/><rect x="${x - 20}" y="${y + 24}" width="40" height="10" rx="2" fill="#A8754A"/><path d="M${x - 34} ${y}l-10 -6v12Z" fill="${roof[1]}"/></g>`,
+      );
       return { s, top: y - 20, x };
     },
     market: (i, j, e, roof) => {
@@ -601,16 +610,13 @@ export function paintIsland(placed: Placed[], night: boolean): Painting {
           `<circle cx="${(hash(k, 1, 20) * VIEW.w + VIEW.x).toFixed(0)}" cy="${(hash(k, 2, 21) * 300 + VIEW.y).toFixed(0)}" r="${(0.6 + hash(k, 3, 22)).toFixed(1)}" fill="#FFF8E6" opacity="${(0.35 + 0.5 * hash(k, 4, 23)).toFixed(2)}"/>`,
       ).join('')
     : '';
-  // Ambient motion lives inside the image, and stops for reduced motion.
-  const style = `<style>@keyframes s{0%{transform:translate(0,0) scale(.6);opacity:0}25%{opacity:.7}100%{transform:translate(8px,-30px) scale(1.6);opacity:0}}.w-smoke circle{animation:s 3.6s linear infinite;transform-box:fill-box;transform-origin:center}.w-smoke circle:nth-child(2){animation-delay:1.2s}.w-smoke circle:nth-child(3){animation-delay:2.4s}@keyframes b{50%{transform:translateY(-4px)}}.w-bob{animation:b 4s ease-in-out infinite}@keyframes f{to{stroke-dashoffset:-20}}.w-foam path{stroke-dasharray:6 6;animation:f 1s linear infinite}@media (prefers-reduced-motion:reduce){.w-smoke circle,.w-bob,.w-foam path{animation:none}}</style>`;
   const svg =
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${VIEW.x} ${VIEW.y} ${VIEW.w} ${VIEW.h}" width="${VIEW.w}" height="${VIEW.h}">` +
-    style +
     defs +
     `<rect x="${VIEW.x}" y="${VIEW.y}" width="${VIEW.w}" height="${VIEW.h}" fill="url(#w-sky)"/><rect x="${VIEW.x}" y="${VIEW.y}" width="${VIEW.w}" height="${VIEW.h}" fill="url(#w-sun)"/>` +
     stars +
     out.join('') +
     objs.map((o) => o.s).join('') +
     `<g style="mix-blend-mode:screen">${lights.join('')}</g></svg>`;
-  return { svg, anchors };
+  return { svg, motion: motion.join(''), anchors };
 }

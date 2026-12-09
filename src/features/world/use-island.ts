@@ -1,8 +1,8 @@
 import { useMemo } from 'react';
-import { resolveTheme, useThemeStore } from '@/app/theme';
 import { useNow } from '@/app/use-now';
 import { useAllTasks, useProfile } from '@/core/hooks';
 import { toLocalDate } from '@/core/domain/tasks';
+import { DEFAULT_PLAN, planOf } from '@/core/domain/health';
 import { useNodeTree } from '@/features/structure/use-tree';
 import { paintIsland, type Painting, type Placed } from './island';
 import { buildRealm, type Realm, type RegionSlot } from './realm';
@@ -30,6 +30,24 @@ export const LANDMARK_PLACES = [
 ] as const;
 export type LandmarkId = (typeof LANDMARK_PLACES)[number]['id'];
 
+const minutesOf = (hhmm: string) => {
+  const [h = 0, m = 0] = hhmm.split(':').map(Number);
+  return h * 60 + m;
+};
+
+/**
+ * Night on the island: from three hours before your bedtime until you wake (your Health plan's times).
+ * Works across midnight, e.g. bed at 01:00 means night from 22:00.
+ */
+export function islandNight(now: Date, wake: string, bed: string): boolean {
+  const m = now.getHours() * 60 + now.getMinutes();
+  const dayStart = minutesOf(wake);
+  const dark = (minutesOf(bed) - 180 + 1440) % 1440;
+  if (dayStart === dark) return false;
+  const inDay = dayStart < dark ? m >= dayStart && m < dark : m >= dayStart || m < dark;
+  return !inDay;
+}
+
 // One image URL for the whole app: the map and a location's banner show the same, already decoded,
 // picture, so entering a place never waits for a repaint.
 let shown: { svg: string; url: string } | undefined;
@@ -50,9 +68,10 @@ export function useIsland(): { realm: Realm; painting: Painting; src: string } |
   const tasks = useAllTasks();
   const profile = useProfile();
   const now = useNow();
-  const night = resolveTheme(useThemeStore((s) => s.theme)) === 'dark';
   const today = toLocalDate(now);
   const tz = profile?.timezone;
+  const plan = planOf(profile?.settings) ?? DEFAULT_PLAN;
+  const night = islandNight(new Date(now), plan.wake, plan.bed);
 
   const realm = useMemo(
     () => (tree && tasks ? buildRealm(tree.visibleTree, tasks, now, today, tz) : undefined),

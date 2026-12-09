@@ -308,6 +308,56 @@
   }
 }
 
+/* The island's ambient motion: a light layer over the painted image (stops for reduced motion). */
+@keyframes w-smoke {
+  0% {
+    transform: translate(0, 0) scale(0.6);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate(8px, -30px) scale(1.6);
+    opacity: 0;
+  }
+}
+@keyframes w-bob {
+  50% {
+    transform: translateY(-4px);
+  }
+}
+@keyframes w-foam {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+.w-smoke circle {
+  animation: w-smoke 3.6s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.w-smoke circle:nth-child(2) {
+  animation-delay: 1.2s;
+}
+.w-smoke circle:nth-child(3) {
+  animation-delay: 2.4s;
+}
+.w-bob {
+  animation: w-bob 4s ease-in-out infinite;
+}
+.w-foam path {
+  stroke-dasharray: 6 6;
+  animation: w-foam 1s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .w-smoke circle,
+  .w-bob,
+  .w-foam path {
+    animation: none;
+  }
+}
+
 /* Entering a place from the map, and leaving it: the island zooms between the map and the banner. */
 ::view-transition-group(world) {
   overflow: hidden;

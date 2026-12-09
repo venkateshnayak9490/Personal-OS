@@ -43,7 +43,7 @@ function Row({
 
 /**
  * The game menu (RPG world, stage R5), opened by Esc on the map: resume, save a backup, Lost & Found,
- * settings, lock, and the look (day or night, realm or plain). Each does what its Settings twin does.
+ * settings, lock, and the look (light or dark, realm or plain). Each does what its Settings twin does.
  */
 export function GameMenuPanel() {
   const lastBackup = useMeta<number>(LAST_BACKUP_KEY);
@@ -103,10 +103,10 @@ export function GameMenuPanel() {
       </nav>
       <div className="border-line mt-4 flex flex-wrap items-center gap-x-6 gap-y-3 border-t px-3 pt-4">
         <Segmented
-          label="Day or night"
+          label="Theme"
           options={[
-            { value: 'light', label: 'Day' },
-            { value: 'dark', label: 'Night' },
+            { value: 'light', label: 'Light' },
+            { value: 'dark', label: 'Dark' },
           ]}
           value={night ? 'dark' : 'light'}
           onChange={setTheme}
