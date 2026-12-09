@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { db, ENTITY_TABLES } from '@/core/db';
 import { pathTo } from '@/core/domain/tree';
 import { PRIORITY_LABEL, STATUS_LABEL } from '@/core/domain/tasks';
-import type { BaseEntity } from '@/core/domain/types';
+import type { BaseEntity, Collection, CollectionRecord } from '@/core/domain/types';
 
 /**
  * Full backup / restore (build.md §8.5, §15). The file is plain JSON so it is readable
@@ -126,8 +126,8 @@ export function backupFileName(now = new Date()): string {
   return `personal-os-backup-${d}.json`;
 }
 
-export function download(content: string, filename: string, mime: string): void {
-  const blob = new Blob([content], { type: mime });
+export function download(content: string | Blob, filename: string, mime: string): void {
+  const blob = content instanceof Blob ? content : new Blob([content], { type: mime });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
@@ -195,6 +195,26 @@ export async function tasksCsv(): Promise<string> {
       t.parentTaskId ? titles.get(t.parentTaskId) : '',
       t.description,
       t.id,
+    ]);
+  return [header, ...rows].map((r) => r.map(csvCell).join(',')).join('\r\n');
+}
+
+/** One list (Papers, Deadlines, People…) as CSV: title, status, every field, tags. */
+export async function recordsCsv(c: Collection, records: CollectionRecord[]): Promise<string> {
+  const tagName = new Map((await db.tags.toArray()).map((t) => [t.id, t.name]));
+  const cell = (v: unknown) =>
+    Array.isArray(v) ? v.join(', ') : v && typeof v === 'object' ? JSON.stringify(v) : v;
+  const header = ['Title', c.statusName ?? 'Status', ...c.fields.map((f) => f.name), 'Tags'];
+  const rows = records
+    .filter((r) => !r.deletedAt)
+    .map((r) => [
+      r.title,
+      r.status,
+      ...c.fields.map((f) => cell(r.custom[f.key])),
+      r.tags
+        .map((id) => tagName.get(id))
+        .filter(Boolean)
+        .join(' '),
     ]);
   return [header, ...rows].map((r) => r.map(csvCell).join(',')).join('\r\n');
 }

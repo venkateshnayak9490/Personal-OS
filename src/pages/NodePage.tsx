@@ -273,7 +273,7 @@ export function NodePage() {
         title={`Delete “${node.title}”?`}
         description={
           <>
-            It moves to Trash with its subsections and tasks. You can restore it for 30 days. To keep it but
+            It moves to Trash with its subsections and tasks. You can restore it from there. To keep it but
             stop seeing it, use <b>Hide from navigation</b> instead.
           </>
         }

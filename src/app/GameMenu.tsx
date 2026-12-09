@@ -8,8 +8,9 @@ import { Segmented } from '@/components/ui';
 import { downloadBackup, LAST_BACKUP_KEY } from '@/core/backup';
 import { useVaultSession } from '@/core/crypto/session';
 import { db } from '@/core/db';
-import { useMeta } from '@/core/hooks';
+import { useMeta, useProfile } from '@/core/hooks';
 import { PIN_KEY, useAppLock } from '@/core/repos/pin';
+import { retentionOf } from '@/core/repos/trash';
 import { cn } from '@/lib/cn';
 import { ago, stale } from '@/pages/SettingsPage';
 import { resolveTheme, useThemeStore } from './theme';
@@ -47,6 +48,7 @@ function Row({
  */
 export function GameMenuPanel() {
   const lastBackup = useMeta<number>(LAST_BACKUP_KEY);
+  const keep = retentionOf(useProfile()?.settings);
   const hasPin = useLiveQuery(async () => !!(await db.meta.get(PIN_KEY)), []);
   const { theme, setTheme, plain, setPlain } = useThemeStore();
   const night = resolveTheme(theme) === 'dark';
@@ -83,7 +85,7 @@ export function GameMenuPanel() {
           <Row
             icon={Undo2}
             title="Lost & Found"
-            hint="What you deleted, kept for 30 days"
+            hint={`What you deleted, kept for ${keep} days`}
             end={<ChevronRight aria-hidden className="text-muted size-4" />}
           />
         </Link>
