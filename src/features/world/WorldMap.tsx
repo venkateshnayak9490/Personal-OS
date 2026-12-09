@@ -11,7 +11,9 @@ import { compareTasks, isClosed, isOverdue, toLocalDate } from '@/core/domain/ta
 import { useNodeTree } from '@/features/structure/use-tree';
 import { TaskList } from '@/features/tasks/TaskList';
 import { cn } from '@/lib/cn';
-import { VIEW } from './island';
+import { VIEW, type Painting } from './island';
+import { cropStyle, regionCentre, ZOOM } from './LocationBanner';
+import { IslandPicture } from './IslandPicture';
 import { BUILDING_NAMES, describeState, hotbarOf, type PlaceState, type Realm } from './realm';
 import { BANNER_AT, LANDMARK_PLACES, REGION_NAMES, useIsland } from './use-island';
 
@@ -152,15 +154,7 @@ export function WorldMap() {
           ref={frame}
           className="relative -mx-4 overflow-hidden [view-transition-name:world] md:mx-0 md:rounded-3xl md:shadow-lg"
         >
-          <img
-            alt=""
-            src={island.src}
-            width={VIEW.w}
-            height={VIEW.h}
-            decoding="async"
-            className="block h-auto w-full select-none"
-            draggable={false}
-          />
+          <IslandPicture painting={island.painting} src={island.src} className="relative" />
           {/* Labels are links over the painting; phones get the list below instead. */}
           <div className="max-md:hidden">
             {realm.regions.map((r) => (
@@ -190,7 +184,7 @@ export function WorldMap() {
         <QuestTracker />
       </div>
       <ActionBar />
-      <PlaceList realm={realm} />
+      <PlaceList realm={realm} painting={island.painting} src={island.src} />
     </section>
   );
 }
@@ -287,7 +281,7 @@ function ActionBar() {
 }
 
 /** The map as a list: how phones reach the buildings, and where sections past the map's plots live. */
-function PlaceList({ realm }: { realm: Realm }) {
+function PlaceList({ realm, painting, src }: { realm: Realm; painting: Painting; src: string }) {
   const extra = realm.regions.some((r) => r.overflow.length) || realm.beyond.length > 0;
   return (
     <div className={cn('mt-6 grid gap-x-6 gap-y-5 sm:grid-cols-2', !extra && 'md:hidden')}>
@@ -302,6 +296,20 @@ function PlaceList({ realm }: { realm: Realm }) {
         ];
         return (
           <div key={r.node.id} className={cn(!r.overflow.length && 'md:hidden')}>
+            {/* Phones: an atlas page per region, the island zoomed into it. */}
+            <Link
+              to={nodePath(r.node.id)}
+              tabIndex={-1}
+              aria-hidden
+              className="relative mb-2 block aspect-[2/1] overflow-hidden rounded-2xl md:hidden"
+            >
+              <IslandPicture
+                painting={painting}
+                src={src}
+                className="absolute top-[45%] left-1/2 max-w-none"
+                style={cropStyle(regionCentre(r, painting), ZOOM.region)}
+              />
+            </Link>
             <Link
               to={nodePath(r.node.id)}
               viewTransition
