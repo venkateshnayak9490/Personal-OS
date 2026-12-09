@@ -15,7 +15,14 @@ import {
   setTaskStatus,
   updateTask,
 } from './tasks';
-import { autoPurgeTrash, deleteForever, listTrash, restoreFromTrash } from './trash';
+import {
+  autoPurgeTrash,
+  deleteForever,
+  deleteManyForever,
+  listTrash,
+  restoreFromTrash,
+  restoreManyFromTrash,
+} from './trash';
 import { savePage } from './pages';
 import { purge } from './write';
 
@@ -184,6 +191,28 @@ describe('sections tree', () => {
     expect(await autoPurgeTrash()).toBe(1);
     expect(await db.tasks.get(oldTask.id)).toBeUndefined();
     expect(await db.tasks.get(newTask.id)).toBeDefined();
+  });
+
+  it('keeps deleted items as long as you chose', async () => {
+    await completeOnboarding({ profileTypes: ['other'] });
+    await db.profile.update(PROFILE_ID, { settings: { trashDays: 60 } });
+    const t = await createTask({ title: 'kept' });
+    await deleteTask(t.id);
+    await db.tasks.update(t.id, { deletedAt: Date.now() - 45 * 86_400_000 });
+    expect(await autoPurgeTrash()).toBe(0);
+    await db.tasks.update(t.id, { deletedAt: Date.now() - 61 * 86_400_000 });
+    expect(await autoPurgeTrash()).toBe(1);
+  });
+
+  it('restores or deletes several items at once', async () => {
+    const [a, b, c] = await Promise.all(['a', 'b', 'c'].map((title) => createTask({ title })));
+    for (const t of [a, b, c]) await deleteTask(t!.id);
+    await restoreManyFromTrash([a!.id, b!.id]);
+    expect((await listTrash()).map((e) => e.root.id)).toEqual([c!.id]);
+    await deleteTask(a!.id);
+    await deleteManyForever([a!.id, c!.id]);
+    expect(await listTrash()).toEqual([]);
+    expect(await db.tasks.get(b!.id)).toMatchObject({ title: 'b' });
   });
 
   it('undoing a create purges it', async () => {

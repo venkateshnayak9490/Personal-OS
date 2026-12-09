@@ -21,7 +21,7 @@ listenForInstallPrompt();
 
 // Open the local database early and make sure this device has an id.
 void getDeviceId(db)
-  // Remove anything that has been in the Trash for more than 30 days.
+  // Remove anything that has been in the Trash longer than you chose to keep it (30 days by default).
   .then(() => autoPurgeTrash())
   .catch((err: unknown) => {
     console.error('Could not open local database', err);

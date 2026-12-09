@@ -70,6 +70,7 @@ import { timezoneOptions, updateProfile, updateProfileSettings } from '@/core/re
 import { tabChoices, useBottomTabs } from '@/app/BottomNav';
 import { GAME_MENUS, keyFor, keyProblem } from '@/app/menus';
 import { allNavItems } from '@/app/nav';
+import { RETENTION_CHOICES, retentionOf } from '@/core/repos/trash';
 import { useUIStore } from '@/app/ui-store';
 import { cn } from '@/lib/cn';
 
@@ -508,6 +509,17 @@ export function SettingsPage() {
               <Button size="sm" variant="primary" onClick={() => void attempt(downloadBackup)}>
                 <Download className="size-4" /> Download backup
               </Button>
+            </SettingRow>
+            <SettingRow
+              label="Keep deleted items"
+              hint="How long Trash (Lost & Found) keeps things before removing them for good, on every device."
+            >
+              <Segmented
+                label="Keep deleted items"
+                options={RETENTION_CHOICES.map((d) => ({ value: String(d), label: `${d} days` }))}
+                value={String(retentionOf(profile?.settings))}
+                onChange={(v) => void attempt(() => updateProfileSettings({ trashDays: Number(v) }))}
+              />
             </SettingRow>
             <SettingRow label="Restore / import" hint="Load a backup file (merge or replace).">
               <>
