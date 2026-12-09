@@ -8,6 +8,7 @@ export const COMMANDS = [
   { name: 'event', label: 'Event', hint: 'On the calendar: "standup tomorrow 10am"' },
   { name: 'meeting', label: 'Meeting', hint: 'Meeting notes, with action items' },
   { name: 'diary', label: 'Diary', hint: 'Open today’s journal entry' },
+  { name: 'idea', label: 'Idea', hint: 'Catch an idea or link in the Inbox, sort it later' },
 ] as const;
 
 export type CommandName = (typeof COMMANDS)[number]['name'];

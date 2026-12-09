@@ -9,12 +9,15 @@ test('Inbox: Move to a new note keeps the words; Undo brings the task back', asy
   await page.keyboard.press('Enter');
   await main.getByLabel('Move Thoughts on RT-2 to a section').selectOption({ label: 'A new note' });
   await expect(page.getByText('Turned into a note')).toBeVisible();
-  await expect(main.getByText('Thoughts on RT-2', { exact: true })).toBeHidden();
+  // The task row is gone (the new note is listed under "Notes not in a section" until you file it).
+  const moveTask = main.getByLabel('Move Thoughts on RT-2 to a section');
+  await expect(moveTask).toBeHidden();
+  await expect(main.getByRole('link', { name: 'Thoughts on RT-2' })).toBeVisible();
 
   await page.getByRole('button', { name: 'Undo' }).click();
-  await expect(main.getByText('Thoughts on RT-2', { exact: true })).toBeVisible();
+  await expect(moveTask).toBeVisible();
 
-  await main.getByLabel('Move Thoughts on RT-2 to a section').selectOption({ label: 'A new note' });
+  await moveTask.selectOption({ label: 'A new note' });
   await page.goto('/notes');
   await expect(page.getByRole('main').getByText('Thoughts on RT-2').first()).toBeVisible();
 });

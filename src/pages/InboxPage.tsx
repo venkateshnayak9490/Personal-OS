@@ -1,7 +1,8 @@
 import { Inbox } from 'lucide-react';
 import { useMemo } from 'react';
 import { PageHeader } from '@/components/PageHeader';
-import { Loading } from '@/components/ui';
+import { BlockHeader, Loading } from '@/components/ui';
+import { Courier } from '@/features/inbox/Courier';
 import { useAllTasks, useCollections, useProjects } from '@/core/hooks';
 import { useNodeTree } from '@/features/structure/use-tree';
 import { useComposerContext } from '@/features/tasks/composer-context';
@@ -29,8 +30,9 @@ export function InboxPage() {
       <PageHeader
         title="Inbox"
         icon={Inbox}
-        subtitle="Capture anything fast, then move it to a section, project, list or note."
+        subtitle="Capture anything fast, then sort it: tasks into sections, ideas and links into tasks, notes or Papers."
       />
+      <BlockHeader title="Tasks" />
       <div className="mb-4">
         <TaskComposer
           variant="inline"
@@ -43,6 +45,9 @@ export function InboxPage() {
         moveTo={moveTo}
         emptyText="Inbox zero. Anything you add without a section lands here."
       />
+      <div className="mt-8">
+        <Courier />
+      </div>
     </>
   );
 }
