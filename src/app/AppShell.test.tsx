@@ -34,6 +34,8 @@ afterEach(() => {
     editingTaskId: null,
     expandedSections: [],
     keyMap: {},
+    paletteOpen: false,
+    recent: [],
   });
   useToasts.setState({ toasts: [] });
 });
@@ -273,5 +275,42 @@ describe('app shell (after onboarding)', () => {
     await userEvent.click(screen.getByRole('radio', { name: 'Realm' }));
     expect(document.documentElement.classList.contains('plain')).toBe(false);
     expect(useThemeStore.getState().plain).toBe(false);
+  });
+});
+
+describe('spellbook (Ctrl+K)', () => {
+  it('lists spells after a slash and makes a real note', async () => {
+    await onboard();
+    const router = renderAt('/home');
+    const user = userEvent.setup();
+    await screen.findByRole('heading', { name: 'Home' });
+    await user.keyboard('{Control>}k{/Control}');
+    const box = await screen.findByRole('combobox', { name: 'Search' });
+    await user.type(box, '/');
+    expect(await screen.findByRole('option', { name: /\/meeting/ })).toBeInTheDocument();
+    await user.type(box, 'no');
+    await user.keyboard('{Enter}');
+    expect(box).toHaveValue('/note ');
+    await user.type(box, 'Ideas for RT-2');
+    expect(screen.getByRole('combobox', { name: 'Save to' })).toHaveValue('');
+    expect(screen.getByRole('option', { name: /New note: Ideas for RT-2/ })).toBeInTheDocument();
+    await user.keyboard('{Enter}');
+    await waitFor(() => expect(router.state.location.pathname).toMatch(/^\/notes\//));
+    expect((await db.notes.toArray()).map((n) => n.title)).toEqual(['Ideas for RT-2']);
+  });
+
+  it('remembers what you opened under Recent', async () => {
+    await onboard();
+    const router = renderAt('/home');
+    const user = userEvent.setup();
+    await screen.findByRole('heading', { name: 'Home' });
+    await user.keyboard('{Control>}k{/Control}');
+    await user.type(await screen.findByRole('combobox', { name: 'Search' }), 'Work');
+    await user.click(await screen.findByRole('option', { name: /^Work/ }));
+    await waitFor(() => expect(router.state.location.pathname).toMatch(/^\/s\//));
+    await user.keyboard('{Control>}k{/Control}');
+    const list = await screen.findByRole('listbox', { name: 'Results' });
+    expect(within(list).getByText('Recent')).toBeInTheDocument();
+    expect(within(list).getAllByRole('option')[0]).toHaveTextContent('Work');
   });
 });

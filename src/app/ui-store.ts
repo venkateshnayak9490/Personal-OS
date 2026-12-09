@@ -2,6 +2,17 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import type { NodeDialogState } from '@/features/structure/NodeDialog';
 
+/** Something the Spellbook can open again: a page by path, or a task by id. */
+export interface RecentItem {
+  key: string;
+  label: string;
+  detail?: string;
+  to?: string;
+  taskId?: string;
+}
+
+const MAX_RECENT = 6;
+
 export interface ComposerContext {
   nodeId?: string;
   /** On a project page: new tasks join that project. */
@@ -29,6 +40,9 @@ interface UIState {
   composerContext: ComposerContext;
   /** Ctrl+K search & commands. */
   paletteOpen: boolean;
+  /** Spellbook: what you opened or ran lately (this device only), newest first. */
+  recent: RecentItem[];
+  addRecent: (item: RecentItem) => void;
   /** Create/edit-section dialog (opened from the sidebar, section pages and Settings). */
   nodeDialog: NodeDialogState;
   /** Task editor: id of the task being edited. */
@@ -92,6 +106,7 @@ export const useUIStore = create<UIState>()(
       composerOpen: false,
       composerContext: {},
       paletteOpen: false,
+      recent: [],
       nodeDialog: null,
       editingTaskId: null,
       toggleSidebar: () => set((s) => ({ sidebarCollapsed: !s.sidebarCollapsed })),
@@ -104,6 +119,8 @@ export const useUIStore = create<UIState>()(
       setComposerOpen: (composerOpen) => set({ composerOpen }),
       setComposerContext: (composerContext) => set({ composerContext }),
       setPaletteOpen: (paletteOpen) => set({ paletteOpen }),
+      addRecent: (item) =>
+        set((s) => ({ recent: [item, ...s.recent.filter((r) => r.key !== item.key)].slice(0, MAX_RECENT) })),
       setNodeDialog: (nodeDialog) => set({ nodeDialog }),
       setEditingTaskId: (editingTaskId) => set({ editingTaskId }),
       keyMap: {},
@@ -128,6 +145,7 @@ export const useUIStore = create<UIState>()(
         calendarHidden: s.calendarHidden,
         keyMap: s.keyMap,
         progression: s.progression,
+        recent: s.recent,
       }),
     },
   ),

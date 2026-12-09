@@ -1,10 +1,30 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { CornerDownLeft, FileText, Plus, Search, type LucideIcon } from 'lucide-react';
+import {
+  BookOpen,
+  CalendarDays,
+  CircleCheck,
+  CornerDownLeft,
+  FileText,
+  History,
+  NotebookPen,
+  Plus,
+  Repeat,
+  Search,
+  StickyNote,
+  Users,
+  type LucideIcon,
+} from 'lucide-react';
 import { Dialog } from 'radix-ui';
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { db } from '@/core/db';
 import { useAllTasks, useCollections, useJournal, useMeetings, useNotes, useRecords } from '@/core/hooks';
+import { commandsMatching, parseCommand, type CommandName } from '@/core/domain/command';
+import { addPaper, papersList } from '@/core/repos/collections';
+import { createEvent } from '@/core/repos/events';
+import { createMeeting } from '@/core/repos/meetings';
+import { createNote } from '@/core/repos/notes';
+import { createHabit } from '@/core/repos/plans';
 import { noteTitle } from '@/core/repos/notes';
 import { parseCapture } from '@/core/domain/capture';
 import { isClosed, toLocalDate } from '@/core/domain/tasks';
@@ -12,12 +32,13 @@ import { listPath } from '@/features/collections/ListsSection';
 import { meetingPath } from '@/features/meetings/MeetingsSection';
 import { useNodeTree } from '@/features/structure/use-tree';
 import { addCapturedTask } from '@/features/tasks/actions';
+import { Select } from '@/components/ui';
 import { cn } from '@/lib/cn';
 import { NodeIcon } from '@/lib/NodeIcon';
 import { colorFor } from '@/lib/palette';
 import { allNavItems, isBuilt, nodePath, SETTINGS_NAV, TRASH_NAV } from './nav';
-import { toast } from './toast';
-import { useUIStore } from './ui-store';
+import { attempt, toast } from './toast';
+import { useUIStore, type RecentItem } from './ui-store';
 
 interface Item {
   id: string;
@@ -27,8 +48,28 @@ interface Item {
   icon?: LucideIcon;
   nodeIcon?: { name?: string; className: string };
   muted?: boolean;
+  /** Keep the palette open after running (picking a spell fills the box). */
+  keep?: boolean;
+  /** Remembered under Recent when run. */
+  recent?: RecentItem;
   run: () => void | Promise<void>;
 }
+
+const SPELL_ICON: Record<CommandName, LucideIcon> = {
+  task: CircleCheck,
+  note: StickyNote,
+  paper: BookOpen,
+  habit: Repeat,
+  event: CalendarDays,
+  meeting: Users,
+  diary: NotebookPen,
+};
+/** Spells whose result can belong to a section: these show the "Save to" picker. */
+const SECTIONED: ReadonlySet<CommandName> = new Set(['task', 'note', 'habit', 'event', 'meeting']);
+
+/** "2026-12-09" + optional "15:00" as epoch ms, local time. */
+const at = (date: string, time = '00:00') => new Date(`${date}T${time}`).getTime();
+const now = () => Date.now();
 
 const MAX_PER_GROUP = 8;
 
@@ -52,9 +93,23 @@ function Palette({ onClose }: { onClose: () => void }) {
   const ctx = useUIStore((s) => s.composerContext);
   const openTask = useUIStore((s) => s.setEditingTaskId);
   const openNodeDialog = useUIStore((s) => s.setNodeDialog);
+  const recent = useUIStore((s) => s.recent);
+  const addRecent = useUIStore((s) => s.addRecent);
   const [query, setQuery] = useState('');
   const [index, setIndex] = useState(0);
+  /** "Save to" chosen by hand; undefined follows @section, then the page you're on. */
+  const [saveTo, setSaveTo] = useState<string>();
+  // The palette lives only while open, so today is read once.
+  const [today] = useState(() => toLocalDate(Date.now()));
   const q = query.trim().toLowerCase();
+  const cmd = parseCommand(query);
+  const spell = cmd?.chosen ? cmd.command : undefined;
+  const parsedRest = useMemo(
+    () => parseCapture(spell ? (cmd?.rest ?? '') : query, new Date(), tree?.nodes ?? []),
+    [spell, cmd?.rest, query, tree],
+  );
+  // '' in the picker means no section on purpose.
+  const target = (saveTo ?? parsedRest.nodeId ?? ctx.nodeId) || undefined;
 
   const items = useMemo<Item[]>(() => {
     const go = (path: string) => () => navigate(path);
@@ -96,9 +151,146 @@ function Palette({ onClose }: { onClose: () => void }) {
         .join(' / '),
       nodeIcon: { name: n.icon, className: colorFor(tree!.colorOf(n.id)).text },
       muted: n.hidden,
+      recent: { key: `node-${n.id}`, label: n.title, to: nodePath(n.id) },
       run: go(nodePath(n.id)),
     }));
-    if (!q) return [...nav, ...sections.filter((s) => !s.detail)];
+
+    // Add a task: plain text, or /task. Goes where "Save to" says (only shown for spells).
+    const auto = saveTo === undefined && !parsedRest.nodeId;
+    const where = target ? tree?.byId.get(target)?.title : undefined;
+    const addTask: Item = {
+      id: 'add-task',
+      group: spell ? 'Spells' : 'Actions',
+      label: `Add task: ${parsedRest.title}`,
+      detail: [parsedRest.dueDate ?? (ctx.due === 'today' ? 'today' : undefined), where ?? 'Inbox']
+        .filter(Boolean)
+        .join(' · '),
+      icon: Plus,
+      run: async () => {
+        const t = await addCapturedTask(
+          {
+            title: parsedRest.title,
+            nodeId: target,
+            ...(ctx.projectId && auto ? { projectId: ctx.projectId } : {}),
+            ...(parsedRest.priority ? { priority: parsedRest.priority } : {}),
+            ...(parsedRest.dueDate || ctx.due === 'today'
+              ? { dueDate: parsedRest.dueDate ?? toLocalDate(Date.now()) }
+              : {}),
+            ...(parsedRest.dueTime ? { dueTime: parsedRest.dueTime } : {}),
+            ...(parsedRest.timezone ? { timezone: parsedRest.timezone } : {}),
+          },
+          parsedRest.tagNames,
+          parsedRest.repeat,
+        );
+        if (t) toast(`Added “${t.title}” to ${where ?? 'Inbox'}`);
+      },
+    };
+
+    // Spells: "/" lists them; "/name text" makes the real record.
+    if (cmd) {
+      if (!spell) {
+        const list = commandsMatching(cmd.chosen ? '' : cmd.word);
+        return (list.length ? list : commandsMatching('')).map((c) => ({
+          id: `spell-${c.name}`,
+          group: 'Spells',
+          label: `/${c.name}`,
+          detail: c.hint,
+          icon: SPELL_ICON[c.name],
+          keep: true,
+          run: () => {
+            setQuery(`/${c.name} `);
+            setIndex(0);
+          },
+        }));
+      }
+      const title = parsedRest.title;
+      const icon = SPELL_ICON[spell];
+      const needsTitle = spell !== 'diary' && !(spell === 'paper' ? cmd.rest : title);
+      if (needsTitle)
+        return [
+          {
+            id: `spell-${spell}-empty`,
+            group: 'Spells',
+            label: `Type what to add after /${spell}`,
+            detail: commandsMatching(spell)[0]?.hint,
+            icon,
+            muted: true,
+            keep: true,
+            run: () => {},
+          },
+        ];
+      const date = parsedRest.dueDate ?? today;
+      const time = parsedRest.dueTime;
+      const section = where ?? 'No section';
+      const make = (label: string, detail: string, run: () => Promise<unknown>): Item[] => [
+        { id: `spell-${spell}`, group: 'Spells', label, detail, icon, run: () => void attempt(run) },
+      ];
+      switch (spell) {
+        case 'task':
+          return [addTask];
+        case 'note':
+          return make(`New note: ${title}`, section, async () => {
+            const n = await createNote({ title, nodeId: target });
+            navigate(`/notes/${n.id}`);
+          });
+        case 'paper':
+          return make(`Add to Papers: ${cmd.rest}`, 'A DOI or arXiv link is filled in', async () => {
+            const c = await papersList();
+            const { record, existed } = await addPaper(c.id, cmd.rest);
+            toast(
+              existed ? `“${record.title}” is already in ${c.name}` : `Added “${record.title}” to ${c.name}`,
+            );
+            navigate(`${listPath(c.id)}?item=${record.id}`);
+          });
+        case 'habit':
+          return make(`New habit: ${title}`, `Daily · ${section}`, async () => {
+            await createHabit({ title, target: { type: 'daily' }, nodeId: target });
+            toast(`Added the habit “${title}”. Change its days on Habits.`);
+          });
+        case 'event':
+          return make(`New event: ${title}`, `${date} · ${time ?? 'all day'} · ${section}`, async () => {
+            const start = at(date, time);
+            const [y, m, d] = date.split('-').map(Number) as [number, number, number];
+            await createEvent({
+              title,
+              start,
+              end: time ? start + 60 * 60_000 : new Date(y, m - 1, d + 1).getTime(),
+              allDay: !time,
+              reminderOffsetsMin: time ? [10] : [],
+              nodeId: target,
+            });
+            toast(`“${title}” is on your calendar`);
+          });
+        case 'meeting':
+          return make(
+            `New meeting: ${title}`,
+            `${parsedRest.dueDate ? `${date} · ${time ?? '09:00'}` : 'now'} · ${section}`,
+            async () => {
+              const start = parsedRest.dueDate ? at(date, time ?? '09:00') : now();
+              const m = await createMeeting({ title, start, nodeId: target });
+              navigate(meetingPath(m.id));
+            },
+          );
+        case 'diary':
+          return make('Open today’s journal', 'Diary', async () => navigate('/journal'));
+      }
+    }
+
+    if (!q) {
+      // Recent first: what you opened lately on this device (a deleted task drops out).
+      const recents: Item[] = recent
+        .filter((r) => !r.taskId || (tasks ?? []).some((t) => t.id === r.taskId))
+        .map((r) => ({
+          id: `recent-${r.key}`,
+          group: 'Recent',
+          label: r.label,
+          detail: r.detail,
+          icon: History,
+          recent: r,
+          run: r.taskId ? () => openTask(r.taskId!) : go(r.to ?? '/home'),
+        }));
+      return [...recents, ...nav, ...sections.filter((s) => !s.detail)];
+    }
 
     const has = (s: string | undefined) => !!s && s.toLowerCase().includes(q);
     const matchedTasks: Item[] = (tasks ?? [])
@@ -111,6 +303,7 @@ function Palette({ onClose }: { onClose: () => void }) {
         label: t.title,
         detail: t.nodeId ? tree?.byId.get(t.nodeId)?.title : 'Inbox',
         muted: isClosed(t.status),
+        recent: { key: `task-${t.id}`, label: t.title, taskId: t.id },
         run: () => openTask(t.id),
       }));
     const matchedPages: Item[] = (pages ?? [])
@@ -122,6 +315,7 @@ function Palette({ onClose }: { onClose: () => void }) {
         label: tree!.byId.get(p.nodeId)!.title,
         detail: snippet(p.text, q),
         icon: FileText,
+        recent: { key: `node-${p.nodeId}`, label: tree!.byId.get(p.nodeId)!.title, to: nodePath(p.nodeId) },
         run: go(nodePath(p.nodeId)),
       }));
     // Lists by name, and their items by title or any text value (authors, notes, summary…).
@@ -133,6 +327,7 @@ function Palette({ onClose }: { onClose: () => void }) {
         group: 'Lists',
         label: c.name,
         icon: FileText,
+        recent: { key: `list-${c.id}`, label: c.name, to: listPath(c.id) },
         run: go(listPath(c.id)),
       }));
     const matchedRecords: Item[] = (records ?? [])
@@ -147,6 +342,12 @@ function Palette({ onClose }: { onClose: () => void }) {
         group: 'In lists',
         label: r.title,
         detail: `${listById.get(r.collectionId)!.name} · ${r.status}`,
+        recent: {
+          key: `rec-${r.id}`,
+          label: r.title,
+          detail: listById.get(r.collectionId)!.name,
+          to: `${listPath(r.collectionId)}?item=${r.id}`,
+        },
         run: go(`${listPath(r.collectionId)}?item=${r.id}`),
       }));
     const matchedMeetings: Item[] = (meetings ?? [])
@@ -158,6 +359,7 @@ function Palette({ onClose }: { onClose: () => void }) {
         label: m.title,
         detail: has(m.text) ? snippet(m.text!, q) : new Date(m.start).toLocaleDateString(),
         icon: FileText,
+        recent: { key: `meeting-${m.id}`, label: m.title, to: meetingPath(m.id) },
         run: go(meetingPath(m.id)),
       }));
     const matchedNotes: Item[] = (notes ?? [])
@@ -169,6 +371,7 @@ function Palette({ onClose }: { onClose: () => void }) {
         label: noteTitle(n),
         detail: has(n.text) ? snippet(n.text, q) : undefined,
         icon: FileText,
+        recent: { key: `note-${n.id}`, label: noteTitle(n), to: `/notes/${n.id}` },
         run: go(`/notes/${n.id}`),
       }));
     // Private entries never show up in search.
@@ -183,39 +386,6 @@ function Palette({ onClose }: { onClose: () => void }) {
         icon: FileText,
         run: go(`/journal?date=${e.date}`),
       }));
-    const parsed = parseCapture(query, new Date(), tree?.nodes ?? []);
-    const add: Item = {
-      id: 'add-task',
-      group: 'Actions',
-      label: `Add task: ${parsed.title}`,
-      detail: [
-        parsed.dueDate ?? (ctx.due === 'today' ? 'today' : undefined),
-        parsed.nodeTitle ?? (ctx.nodeId ? tree?.byId.get(ctx.nodeId)?.title : 'Inbox'),
-      ]
-        .filter(Boolean)
-        .join(' · '),
-      icon: Plus,
-      run: async () => {
-        const where =
-          parsed.nodeTitle ?? (ctx.nodeId ? tree?.byId.get(ctx.nodeId)?.title : undefined) ?? 'Inbox';
-        const t = await addCapturedTask(
-          {
-            title: parsed.title,
-            nodeId: parsed.nodeId ?? ctx.nodeId,
-            ...(ctx.projectId && !parsed.nodeId ? { projectId: ctx.projectId } : {}),
-            ...(parsed.priority ? { priority: parsed.priority } : {}),
-            ...(parsed.dueDate || ctx.due === 'today'
-              ? { dueDate: parsed.dueDate ?? toLocalDate(Date.now()) }
-              : {}),
-            ...(parsed.dueTime ? { dueTime: parsed.dueTime } : {}),
-            ...(parsed.timezone ? { timezone: parsed.timezone } : {}),
-          },
-          parsed.tagNames,
-          parsed.repeat,
-        );
-        if (t) toast(`Added “${t.title}” to ${where}`);
-      },
-    };
     return [
       ...matchedTasks,
       ...sections.filter((s) => has(s.label)).slice(0, MAX_PER_GROUP),
@@ -226,11 +396,17 @@ function Palette({ onClose }: { onClose: () => void }) {
       ...matchedNotes,
       ...matchedJournal,
       ...nav.filter((n) => has(n.label)),
-      add,
+      addTask,
     ];
   }, [
     q,
-    query,
+    cmd,
+    spell,
+    parsedRest,
+    target,
+    saveTo,
+    recent,
+    today,
     tasks,
     tree,
     pages,
@@ -248,11 +424,11 @@ function Palette({ onClose }: { onClose: () => void }) {
   const active = Math.min(index, Math.max(items.length - 1, 0));
   const run = (item: Item | undefined) => {
     if (!item) return;
-    onClose();
+    if (item.recent) addRecent(item.recent);
+    if (!item.keep) onClose();
     void item.run();
   };
 
-  let lastGroup = '';
   return (
     <>
       <div className="border-line flex items-center gap-3 border-b px-4">
@@ -276,7 +452,7 @@ function Palette({ onClose }: { onClose: () => void }) {
               run(items[active]);
             }
           }}
-          placeholder="Search, jump to a section, or type a task to add it"
+          placeholder="Search, jump anywhere, type a task, or / for spells"
           aria-label="Search"
           role="combobox"
           aria-expanded="true"
@@ -285,6 +461,29 @@ function Palette({ onClose }: { onClose: () => void }) {
         />
         <kbd className="border-line text-muted rounded border px-1.5 text-[11px]">Esc</kbd>
       </div>
+      {spell && SECTIONED.has(spell) && (
+        <label className="border-line text-meta text-muted flex items-center gap-3 border-b px-4 py-1.5">
+          Save to
+          <Select
+            aria-label="Save to"
+            value={target ?? ''}
+            onChange={(e) => setSaveTo(e.target.value)}
+            className="h-11 flex-1 md:h-9"
+          >
+            <option value="">{spell === 'task' ? 'Inbox' : 'No section'}</option>
+            {(tree?.nodes ?? [])
+              .filter((n) => !n.hidden)
+              .map((n) => (
+                <option key={n.id} value={n.id}>
+                  {tree!
+                    .path(n.id)
+                    .map((p) => p.title)
+                    .join(' / ')}
+                </option>
+              ))}
+          </Select>
+        </label>
+      )}
       <div
         id="palette-list"
         role="listbox"
@@ -292,8 +491,7 @@ function Palette({ onClose }: { onClose: () => void }) {
         className="max-h-[55dvh] overflow-y-auto p-2"
       >
         {items.map((it, i) => {
-          const header = it.group !== lastGroup ? it.group : null;
-          lastGroup = it.group;
+          const header = i === 0 || items[i - 1]!.group !== it.group ? it.group : null;
           const Icon = it.icon;
           return (
             <div key={it.id}>
@@ -343,7 +541,8 @@ export function CommandPalette() {
         <Dialog.Content className="anim-pop border-line bg-surface-3 fixed top-[12vh] left-1/2 z-50 w-[calc(100%-2rem)] max-w-xl -translate-x-1/2 overflow-hidden rounded-2xl border shadow-2xl focus:outline-none">
           <Dialog.Title className="sr-only">Search</Dialog.Title>
           <Dialog.Description className="sr-only">
-            Search tasks, sections and pages, or add a task
+            Search everything, jump anywhere, add a task, or type / for spells that create notes, papers,
+            habits, events and meetings
           </Dialog.Description>
           {open && <Palette onClose={() => setOpen(false)} />}
         </Dialog.Content>
