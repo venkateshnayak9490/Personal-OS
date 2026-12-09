@@ -1,5 +1,5 @@
 import { format } from 'date-fns';
-import { Columns3, Download, Ellipsis, Plus, Settings2, Table2, Trash } from 'lucide-react';
+import { Columns3, Download, Ellipsis, FileSpreadsheet, Plus, Settings2, Table2, Trash } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import { nodePath } from '@/app/nav';
@@ -8,7 +8,7 @@ import { Menu } from '@/components/Menu';
 import { Confirm } from '@/components/Sheet';
 import { Button, EmptyState, Input, Loading, Segmented } from '@/components/ui';
 import { useCollections, useRecords } from '@/core/hooks';
-import { download } from '@/core/backup';
+import { download, recordsCsv } from '@/core/backup';
 import { expenseSummary, gradeSummary } from '@/core/domain/collections';
 import { fetchPaper, parsePaperId, toBibTeX } from '@/core/domain/papers';
 import type { CollectionRecord } from '@/core/domain/types';
@@ -149,6 +149,15 @@ export function CollectionPage({ id, embedded }: { id?: string; embedded?: boole
                   onSelect: () => download(toBibTeX(records), `${c.name}.bib`, 'application/x-bibtex'),
                 }
               : null,
+            {
+              label: 'Export CSV',
+              icon: FileSpreadsheet,
+              disabled: !records.length,
+              onSelect: () =>
+                void attempt(async () =>
+                  download(await recordsCsv(c, records), `${c.name}.csv`, 'text/csv;charset=utf-8'),
+                ),
+            },
             { label: 'Delete list…', icon: Trash, danger: true, onSelect: () => setConfirmDelete(true) },
           ]}
         />
@@ -215,7 +224,7 @@ export function CollectionPage({ id, embedded }: { id?: string; embedded?: boole
         open={confirmDelete}
         onOpenChange={setConfirmDelete}
         title={`Delete “${c.name}”?`}
-        description="It moves to Trash with all its items. You can restore it for 30 days."
+        description="It moves to Trash with all its items. You can restore it from there."
         confirmLabel="Move to Trash"
         danger
         onConfirm={remove}

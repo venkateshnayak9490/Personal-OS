@@ -6,6 +6,7 @@ import {
   Database,
   Download,
   FileSpreadsheet,
+  FileText,
   FolderTree,
   Hash,
   Monitor,
@@ -23,6 +24,7 @@ import { Link, useParams } from 'react-router';
 import { diagnosticsReport } from '@/app/diagnostics';
 import { useInstallStore } from '@/app/pwa-install';
 import { attempt, toast } from '@/app/toast';
+import { notesMarkdownZip } from '@/core/markdown-export';
 import { useThemeStore } from '@/app/theme';
 import { useOnline } from '@/app/use-media-query';
 import { Card, PageHeader } from '@/components/PageHeader';
@@ -258,6 +260,78 @@ export function ago(ms: number | undefined): string {
 /** No backup yet, or the last one is over a week old. */
 export const stale = (ms: number | undefined) => !ms || Date.now() - ms > 7 * 86_400_000;
 
+/** Inside the confirm for something risky: when you last backed up, and a backup in one click. */
+export function BackupFirst() {
+  const last = useMeta<number>(LAST_BACKUP_KEY);
+  return (
+    <div className="border-line mt-3 flex flex-wrap items-center justify-between gap-2 border-t pt-3">
+      <span className="text-meta">
+        Last backup: <b className="text-fg">{ago(last)}</b>
+      </span>
+      <Button
+        size="sm"
+        onClick={() =>
+          void attempt(async () => {
+            await downloadBackup();
+            toast('Backup saved');
+          })
+        }
+      >
+        <Download className="size-4" /> Download backup first
+      </Button>
+    </div>
+  );
+}
+
+/** Notes, section pages and journal entries as Markdown files, for Obsidian or any editor. */
+function MarkdownExportRow() {
+  const [withPrivate, setWithPrivate] = useState(false);
+  const unlocked = useVaultSession((v) => !!v.key);
+  return (
+    <SettingRow
+      label="Notes as Markdown"
+      hint={
+        <>
+          A zip of your notes, section pages and journal, one .md file each.
+          <label className="text-fg mt-2 flex min-h-11 items-center gap-2.5 md:min-h-8">
+            <input
+              type="checkbox"
+              className="accent-accent size-4"
+              checked={withPrivate}
+              onChange={(e) => setWithPrivate(e.target.checked)}
+            />
+            Include private journal entries
+          </label>
+          {withPrivate && !unlocked && (
+            <span className="block">
+              Private entries are encrypted: unlock the Vault first, or they are left out.
+            </span>
+          )}
+        </>
+      }
+    >
+      <Button
+        size="sm"
+        onClick={() =>
+          void attempt(async () => {
+            const { blob, files, skippedPrivate } = await notesMarkdownZip(withPrivate);
+            if (!files) return toast('Nothing to export yet: no notes, pages or journal entries.');
+            download(blob, 'personal-os-notes.zip', 'application/zip');
+            toast(
+              `Exported ${files} file${files === 1 ? '' : 's'}` +
+                (skippedPrivate
+                  ? `. ${skippedPrivate} private journal entr${skippedPrivate === 1 ? 'y' : 'ies'} left out`
+                  : ''),
+            );
+          })
+        }
+      >
+        <FileText className="size-4" /> Export Markdown
+      </Button>
+    </SettingRow>
+  );
+}
+
 function ImportDialog({ file, onClose }: { file: BackupFile; onClose: () => void }) {
   const [busy, setBusy] = useState(false);
   const counts = Object.entries(file.tables)
@@ -407,7 +481,12 @@ export function SettingsPage() {
               hint="Add, rename, reorder, nest, hide, recolor"
             />
             <LinkRow to="/settings/tags" icon={Hash} label="Tags" hint="Rename, recolor or delete tags" />
-            <LinkRow to="/trash" icon={Trash} label="Trash" hint="Restore deleted items (kept 30 days)" />
+            <LinkRow
+              to="/trash"
+              icon={Trash}
+              label="Trash"
+              hint={`Restore deleted items (kept ${retentionOf(profile?.settings)} days)`}
+            />
           </Block>
 
           <Block id="set-messages" title="Messages">
@@ -536,6 +615,7 @@ export function SettingsPage() {
                 </Button>
               </>
             </SettingRow>
+            <MarkdownExportRow />
             <SettingRow label="Tasks spreadsheet" hint="CSV for Excel or Google Sheets.">
               <Button
                 size="sm"
@@ -737,8 +817,8 @@ export function SettingsPage() {
         description={
           <>
             All sections, tasks, tags, history and settings on this device are deleted and you start again
-            from setup. This can’t be undone — <b>download a backup first</b> if you might want your data
-            back.
+            from setup. This can’t be undone.
+            <BackupFirst />
           </>
         }
         confirmLabel="Erase this device"

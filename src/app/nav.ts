@@ -177,7 +177,7 @@ export const TRASH_NAV: NavItem = {
   path: '/trash',
   icon: Trash,
   milestone: 'M1',
-  summary: 'Deleted items stay here for 30 days.',
+  summary: 'Deleted items stay here for 30 days, or as long as you choose in Settings.',
 };
 
 export function allNavItems(): NavItem[] {

@@ -159,7 +159,7 @@ export function StructurePage() {
       )}
       <p className="text-meta text-muted mt-3">
         Tip: use <b>Edit</b> to move a section inside another one. Deleting moves it (with its subsections and
-        tasks) to Trash for 30 days.
+        tasks) to Trash, where you can restore it.
       </p>
     </>
   );

@@ -205,7 +205,7 @@ export function MeetingPage() {
         open={confirmDelete}
         onOpenChange={setConfirmDelete}
         title={`Delete “${m.title}”?`}
-        description="The notes move to Trash for 30 days. Its action items stay in your tasks."
+        description="The notes move to Trash. Its action items stay in your tasks."
         confirmLabel="Move to Trash"
         danger
         onConfirm={remove}

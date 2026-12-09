@@ -8,6 +8,7 @@ import { Confirm } from '@/components/Sheet';
 import { Button, EmptyState, Input, Select } from '@/components/ui';
 import { db } from '@/core/db';
 import { useProfile } from '@/core/hooks';
+import { BackupFirst } from '@/pages/SettingsPage';
 import {
   deleteForever,
   deleteManyForever,
@@ -244,6 +245,7 @@ export function TrashPage() {
                 />
               </label>
             )}
+            {asking?.kind !== 'one' && <BackupFirst />}
           </>
         }
         confirmLabel="Delete forever"
