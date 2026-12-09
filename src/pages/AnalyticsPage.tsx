@@ -6,6 +6,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { useMemo, useState } from 'react';
 import { useNow } from '@/app/use-now';
 import { Card, PageHeader } from '@/components/PageHeader';
+import { CharacterSheet } from '@/features/progress/CharacterSheet';
 import { BlockHeader, Button, Loading, ProgressBar, Segmented } from '@/components/ui';
 import { db } from '@/core/db';
 import {
@@ -180,6 +181,7 @@ export function AnalyticsPage() {
         icon={ChartColumn}
         subtitle="Only completed counts as done. Skipped and missed are shown, never hidden."
       />
+      <CharacterSheet />
 
       <div className="mb-6 flex flex-wrap items-center gap-2">
         <Segmented

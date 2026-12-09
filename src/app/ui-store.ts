@@ -44,6 +44,9 @@ interface UIState {
   keyMap: Record<string, string>;
   /** Bind a letter to a menu; null restores its default. */
   setMenuKey: (menuId: string, key: string | null) => void;
+  /** Experience, levels and achievements (on by default); off keeps only the world. Per device. */
+  progression: boolean;
+  setProgression: (on: boolean) => void;
 }
 
 const safeStorage = createJSONStorage(() => ({
@@ -111,6 +114,8 @@ export const useUIStore = create<UIState>()(
           else delete keyMap[menuId];
           return { keyMap };
         }),
+      progression: true,
+      setProgression: (progression) => set({ progression }),
     }),
     {
       name: 'pos-ui',
@@ -122,6 +127,7 @@ export const useUIStore = create<UIState>()(
         homeMapHidden: s.homeMapHidden,
         calendarHidden: s.calendarHidden,
         keyMap: s.keyMap,
+        progression: s.progression,
       }),
     },
   ),

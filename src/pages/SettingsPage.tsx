@@ -222,6 +222,28 @@ function LinkRow({
   );
 }
 
+/** Experience and levels on or off (per device); off keeps the world without the numbers. */
+function ProgressionRow() {
+  const on = useUIStore((s) => s.progression);
+  const setOn = useUIStore((s) => s.setProgression);
+  return (
+    <SettingRow
+      label="Progression"
+      hint="Experience, levels and achievements, counted only from what you really did. Off keeps just the world."
+    >
+      <Segmented
+        label="Progression"
+        options={[
+          { value: 'on', label: 'On' },
+          { value: 'off', label: 'Off' },
+        ]}
+        value={on ? 'on' : 'off'}
+        onChange={(v) => setOn(v === 'on')}
+      />
+    </SettingRow>
+  );
+}
+
 export function ago(ms: number | undefined): string {
   if (!ms) return 'Never';
   const d = new Date(ms);
@@ -403,6 +425,7 @@ export function SettingsPage() {
                 onChange={(v) => setPlain(v === 'plain')}
               />
             </SettingRow>
+            <ProgressionRow />
             <BottomTabsRow />
           </Block>
 
