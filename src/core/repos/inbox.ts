@@ -1,6 +1,6 @@
 import type { InboxItem } from '@/core/domain/types';
 import { addPaper, papersList } from './collections';
-import { createNote, saveNoteBody } from './notes';
+import { createNoteFromText, splitText } from './notes';
 import { createTask } from './tasks';
 import { insert, patch, softDeleteBatch } from './write';
 
@@ -22,24 +22,12 @@ export type InboxTarget = 'task' | 'note' | 'paper';
 
 /** Make the real record from an idea, and mark the idea as done with a link to what it became. */
 export async function turnInto(item: InboxItem, into: InboxTarget): Promise<{ table: string; id: string }> {
-  const firstLine = item.text.split('\n')[0]!.slice(0, 120).trim();
-  // The first line becomes the title; the rest (if any) the body, so nothing is lost or repeated.
-  const rest = item.text.slice(item.text.indexOf(firstLine) + firstLine.length).trim();
   let ref: { table: string; id: string };
   if (into === 'task') {
-    ref = { table: 'tasks', id: (await createTask({ title: firstLine, description: rest || undefined })).id };
+    const { title, body } = splitText(item.text);
+    ref = { table: 'tasks', id: (await createTask({ title, description: body || undefined })).id };
   } else if (into === 'note') {
-    const n = await createNote({ title: firstLine });
-    if (rest) {
-      const doc = {
-        type: 'doc',
-        content: rest
-          .split('\n')
-          .map((line) => ({ type: 'paragraph', content: line ? [{ type: 'text', text: line }] : [] })),
-      };
-      await saveNoteBody(n.id, doc, rest);
-    }
-    ref = { table: 'notes', id: n.id };
+    ref = { table: 'notes', id: (await createNoteFromText(item.text)).id };
   } else {
     const c = await papersList();
     ref = { table: 'records', id: (await addPaper(c.id, item.url ?? item.text)).record.id };

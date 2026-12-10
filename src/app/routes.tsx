@@ -18,6 +18,7 @@ import { ProjectPage } from '@/pages/ProjectPage';
 import { ProjectsPage } from '@/pages/ProjectsPage';
 import { TrashPage } from '@/pages/TrashPage';
 import { SharePage } from '@/features/share/SharePage';
+import { CapturePage } from '@/features/capture/CapturePage';
 import { CollectionPage } from '@/pages/CollectionPage';
 import { MeetingPage } from '@/pages/MeetingPage';
 import { PeoplePage } from '@/pages/PeoplePage';
@@ -63,6 +64,8 @@ const BUILT: Record<string, React.ReactNode> = {
 
 export const routes: RouteObject[] = [
   { path: '/welcome', element: <OnboardingPage />, errorElement: <RouteError /> },
+  // Desktop quick capture (a hotkey opens it in a small window): no app frame, nothing else on show.
+  { path: '/capture', element: <CapturePage />, errorElement: <RouteError /> },
   {
     path: '/',
     element: <AppShell />,

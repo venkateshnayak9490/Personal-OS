@@ -114,7 +114,8 @@ describe('app shell (after onboarding)', () => {
       expect(await screen.findByRole('heading', { level: 1 })).toBeInTheDocument();
       unmount();
     }
-  });
+    // Renders every page in turn: about 3 s alone, slower when the whole suite runs in parallel.
+  }, 15_000);
 
   it('adds a task in a section, completes it with undo, and logs history', async () => {
     const research = (await db.nodes.toArray()).find((n) => n.moduleKey === 'research')!;
