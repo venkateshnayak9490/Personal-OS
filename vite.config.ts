@@ -51,7 +51,6 @@ export default defineConfig({
           params: { title: 'title', text: 'text', url: 'url' },
         },
         // Long press the app icon: the four most frequent actions (handled by LaunchActions).
-        // Quick capture is its own small app (public/capture.webmanifest), so its window size is its own.
         shortcuts: [
           { name: 'New task', url: '/?do=task', icons: [{ src: 'pwa-192x192.png', sizes: '192x192' }] },
           { name: 'I’m up', url: '/?do=wake', icons: [{ src: 'pwa-192x192.png', sizes: '192x192' }] },

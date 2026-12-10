@@ -1,32 +1,13 @@
 /**
- * Quick capture runs as its own small installed app, "Personal OS Capture" (public/capture.webmanifest,
- * scope /capture). Chrome remembers window size per app, so the capture window stays small and the
- * main app keeps its own size, maximized or not. Ctrl+Alt+T/N/I start it (scripts/quick-capture-hotkeys.ps1).
+ * Quick capture opens in a Chrome app window of its own (chrome.exe --app=<url>/capture, from the hotkeys
+ * that scripts/quick-capture-hotkeys.ps1 makes), not in the installed Personal OS window. Chrome keeps that
+ * window's size apart from the installed app's, so the main app stays maximized if you keep it that way.
+ * Same browser profile, so the same data.
  */
 export const CAPTURE_SIZE = { w: 500, h: 340 };
-export const CAPTURE_MANIFEST = '/capture.webmanifest';
 
 const standalone = () =>
   typeof window.matchMedia === 'function' && window.matchMedia('(display-mode: standalone)').matches;
-
-/**
- * Point the page at the capture app's manifest, so Chrome offers to install "Personal OS Capture" from a
- * /capture tab. index.html always links the main app's manifest; Chrome notices the change.
- * Returns the undo.
- */
-export function linkCaptureManifest(): () => void {
-  // The production build links the main manifest; the dev server links none, so add one there.
-  const found = document.querySelector<HTMLLinkElement>('link[rel="manifest"]');
-  const link =
-    found ?? document.head.appendChild(Object.assign(document.createElement('link'), { rel: 'manifest' }));
-  const before = found?.getAttribute('href');
-  link.setAttribute('href', CAPTURE_MANIFEST);
-  // Leaving /capture in a tab: the rest of the app is the main app again.
-  return () => {
-    if (before) link.setAttribute('href', before);
-    else link.remove();
-  };
-}
 
 /** Small and centred in the upper part of the screen. Only in an app window, never in a browser tab. */
 export function shrinkToCapture(): void {

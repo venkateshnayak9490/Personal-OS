@@ -54,20 +54,6 @@ describe('quick capture (/capture)', () => {
     );
   });
 
-  it('offers its own small app to install, and gives the main app its manifest back on leaving', async () => {
-    const link = Object.assign(document.createElement('link'), {
-      rel: 'manifest',
-      href: '/manifest.webmanifest',
-    });
-    document.head.append(link);
-    const router = open('idea');
-    await screen.findByRole('textbox', { name: 'Idea or link' });
-    expect(link.getAttribute('href')).toBe('/capture.webmanifest');
-    await router.navigate('/welcome');
-    await waitFor(() => expect(link.getAttribute('href')).toBe('/manifest.webmanifest'));
-    link.remove();
-  });
-
   it('switches kind with the tabs', async () => {
     const router = open('task');
     await userEvent.click(await screen.findByRole('tab', { name: /Idea/ }));
