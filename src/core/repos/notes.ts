@@ -21,6 +21,28 @@ export async function createNote(
   });
 }
 
+/** First line as the title (up to 120 characters), the rest as the body, so nothing is lost or repeated. */
+export function splitText(text: string): { title: string; body: string } {
+  const title = text.split('\n')[0]!.slice(0, 120).trim();
+  return { title, body: text.slice(text.indexOf(title) + title.length).trim() };
+}
+
+/** A note from plain text: its first line is the title, each further line a paragraph. */
+export async function createNoteFromText(text: string, nodeId?: string): Promise<Note> {
+  const { title, body } = splitText(text);
+  const n = await createNote({ title, nodeId });
+  if (body) {
+    const doc = {
+      type: 'doc',
+      content: body
+        .split('\n')
+        .map((line) => ({ type: 'paragraph', content: line ? [{ type: 'text', text: line }] : [] })),
+    };
+    await saveNoteBody(n.id, doc, body);
+  }
+  return n;
+}
+
 export async function updateNote(
   id: string,
   changes: Partial<Pick<Note, 'title' | 'nodeId' | 'projectId' | 'pinned'>>,
