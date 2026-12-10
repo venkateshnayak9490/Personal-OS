@@ -41,6 +41,7 @@ export interface Panel {
 export const PANELS: readonly Panel[] = [
   { id: 'game', title: 'Game menu', navKey: 'game', plain: 'Backup, Lost & Found, settings' },
   { id: 'lost', title: 'Lost & Found', navKey: 'trash' },
+  { id: 'sage', title: 'The Sage', navKey: 'sage', plain: 'AI advisor' },
 ];
 
 /** N (new task) is fixed; the rest of the alphabet can be bound. */
