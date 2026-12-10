@@ -4,12 +4,14 @@
 
 .DESCRIPTION
   A web app can't hear keys while it's closed, but Windows can: a Start menu shortcut with a hotkey runs
-  from anywhere. This makes three such shortcuts. Each opens the installed Personal OS app (Chrome) at
-  /capture in a small window, ready to type.
+  from anywhere. This makes three such shortcuts. Each opens "Personal OS Capture", a small separate app
+  (same data as Personal OS), in a small window ready to type. Being its own app, its window size never
+  touches the main app's (which stays maximized if you keep it that way).
 
-  Needs: Personal OS installed from Chrome on this computer (Install app). Run it once, in your own
-  PowerShell (not from inside another app):
+  Run it once, in your own PowerShell (not from inside another app):
       powershell -ExecutionPolicy Bypass -File scripts\quick-capture-hotkeys.ps1
+  The first time, it opens the capture page in Chrome: click Install (the icon at the right of the address
+  bar, or menu > Cast, save and share > Install), close that window, then run the script again.
   Undo:
       powershell -ExecutionPolicy Bypass -File scripts\quick-capture-hotkeys.ps1 -Remove
 
@@ -31,13 +33,17 @@ if ($Remove) {
 }
 
 $shell = New-Object -ComObject WScript.Shell
-# The shortcut Chrome made when you installed the app: it knows how to start it (chrome_proxy.exe --app-id=...).
-$app = Get-ChildItem -Path $programs -Recurse -Filter 'Personal OS.lnk' -ErrorAction SilentlyContinue |
+# The shortcut Chrome made when you installed the capture app: it knows how to start it (chrome_proxy.exe --app-id=...).
+$app = Get-ChildItem -Path $programs -Recurse -Filter 'Personal OS Capture.lnk' -ErrorAction SilentlyContinue |
   ForEach-Object { $shell.CreateShortcut($_.FullName) } |
   Where-Object { $_.Arguments -match '--app-id=' } |
   Select-Object -First 1
 if (-not $app) {
-  throw 'Personal OS is not installed as an app here. Open it in Chrome, choose Install app, then run this again.'
+  Start-Process chrome.exe -ArgumentList "$Origin/capture"
+  'First, install the small capture app: Chrome is open at the capture page.'
+  'Click Install (the icon at the right of the address bar, or menu > Cast, save and share > Install),'
+  'close the window that opens, then run this script again.'
+  return
 }
 
 New-Item -ItemType Directory -Force -Path $folder | Out-Null
