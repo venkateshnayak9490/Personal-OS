@@ -43,7 +43,7 @@ export function Sheet({
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
-        <Dialog.Overlay className="anim-overlay fixed inset-0 z-40 bg-black/50" />
+        <Dialog.Overlay className="anim-overlay bg-scrim fixed inset-0 z-40" />
         <Dialog.Content
           // Menu keys still work inside a game menu (L switches from the Scroll to the Log).
           data-game-menu={variant === 'menu' ? '' : undefined}
@@ -141,7 +141,7 @@ export function Confirm({
   return (
     <AlertDialog.Root open={open} onOpenChange={onOpenChange}>
       <AlertDialog.Portal>
-        <AlertDialog.Overlay className="anim-overlay fixed inset-0 z-50 bg-black/50" />
+        <AlertDialog.Overlay className="anim-overlay bg-scrim fixed inset-0 z-50" />
         <AlertDialog.Content className="anim-pop border-line bg-surface-3 fixed top-1/2 left-1/2 z-50 w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-2xl border p-5 shadow-2xl">
           <AlertDialog.Title className="title-block">{title}</AlertDialog.Title>
           <AlertDialog.Description asChild>

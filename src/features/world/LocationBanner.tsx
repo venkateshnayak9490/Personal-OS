@@ -83,7 +83,7 @@ export function LocationBanner(props: { nodeId: string } | { landmark: LandmarkI
       <Link
         to="/home"
         viewTransition
-        className="bg-shell/85 hover:bg-shell absolute top-3 left-3 flex h-8 items-center gap-1.5 rounded-full px-3 text-[12.5px] font-medium text-white shadow-md"
+        className="bg-shell/85 hover:bg-shell text-shell-strong absolute top-3 left-3 flex h-8 items-center gap-1.5 rounded-full px-3 text-[12.5px] font-medium shadow-md"
       >
         World map
         <kbd className="rounded-sm border border-white/40 px-1 font-sans text-[10.5px] max-md:hidden">
@@ -91,7 +91,7 @@ export function LocationBanner(props: { nodeId: string } | { landmark: LandmarkI
         </kbd>
       </Link>
       <figcaption className="from-shell/85 absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-x-4 gap-y-2 bg-gradient-to-t to-transparent px-4 pt-10 pb-3">
-        <span className="text-white">
+        <span className="text-shell-strong">
           <span className="font-display block text-[22px] leading-7 font-semibold tracking-wide">{name}</span>
           {sub && <span className="text-shell-fg block text-[12.5px] leading-4">{sub}</span>}
         </span>

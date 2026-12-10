@@ -1,55 +1,59 @@
 ---
 name: Personal OS
-description: Life kept in an indie painted realm, a parchment sheet in ink floating over a dusk sky, with gold for ornament.
+description: Life kept in an indie painted realm, a mint-white sheet in deep-teal ink floating over a sea-glass morning sky, with apricot for ornament.
 colors:
-  ink: '#26202c'
-  ink-2: '#463b4a'
-  muted-plum: '#675b63'
-  parchment: '#fcf7ec'
-  surface: '#fffcf5'
-  surface-sunken: '#f3e9d4'
-  surface-raised: '#fffcf5'
-  hairline: '#e5d8bd'
-  rule-strong: '#8c7e6c'
-  accent: '#26202c'
-  accent-fg: '#fcf7ec'
-  gold: '#c08a2e'
-  focus-blue: '#4058a8'
-  shell: '#2c3358'
-  shell-2: '#414a7a'
-  shell-fg: '#ebe6f0'
-  shell-muted: '#aaa5c2'
-  seal-red: '#b4442f'
-  seal-red-fg: '#fcf7ec'
-  warning-amber: '#9a5a0c'
-  success-teal: '#2c7464'
-  info-slate: '#56608a'
-  area-work: '#4f62a0'
-  area-self: '#557a3c'
-  area-personal: '#b0573e'
-  area-misc: '#9c7016'
-  night-ink: '#f2ead9'
-  night-ink-2: '#d6cdbc'
-  night-muted: '#a69eb3'
-  night-ground: '#141a35'
-  night-surface: '#1a2142'
-  night-surface-sunken: '#222a4e'
-  night-surface-raised: '#232c52'
-  night-hairline: '#2e375e'
-  night-rule-strong: '#6e7699'
-  night-accent: '#f2ead9'
-  night-accent-fg: '#141a35'
-  night-gold: '#e2b45e'
-  night-focus: '#a3b4f4'
-  night-shell: '#0b1026'
-  night-shell-2: '#1e2648'
-  night-shell-fg: '#ddd7e7'
-  night-shell-muted: '#918caa'
+  ink: '#0f2d2b'
+  ink-2: '#2a4946'
+  muted-teal: '#4c6b67'
+  mint-sheet: '#f6fbf9'
+  surface: '#ffffff'
+  surface-sunken: '#e6f3ef'
+  surface-raised: '#ffffff'
+  hairline: '#d3e6e0'
+  rule-strong: '#6a8b85'
+  accent: '#0b6e66'
+  accent-fg: '#f3fffb'
+  gold: '#d08a55'
+  focus-teal: '#0a7f8c'
+  shell: '#e2f2ed'
+  shell-2: '#cde8e0'
+  shell-fg: '#173b37'
+  shell-muted: '#466762'
+  shell-strong: '#062420'
+  scrim: 'rgb(4 32 30 / 0.42)'
+  seal-red: '#b03f2b'
+  seal-red-fg: '#fff8f4'
+  warning-amber: '#94570b'
+  success-green: '#2b7a45'
+  info-blue: '#3a6890'
+  area-work: '#4a5fa3'
+  area-self: '#4f7a37'
+  area-personal: '#b0533a'
+  area-misc: '#8f6610'
+  night-ink: '#e4f3ee'
+  night-ink-2: '#c0d9d3'
+  night-muted: '#8eb0aa'
+  night-ground: '#0b1d1e'
+  night-surface: '#102526'
+  night-surface-sunken: '#163030'
+  night-surface-raised: '#193535'
+  night-hairline: '#234140'
+  night-rule-strong: '#5e8784'
+  night-accent: '#7ddcc3'
+  night-accent-fg: '#062120'
+  night-gold: '#e6ac78'
+  night-focus: '#86e0dc'
+  night-shell: '#061415'
+  night-shell-2: '#133031'
+  night-shell-fg: '#d3ebe5'
+  night-shell-muted: '#86a9a3'
+  night-shell-strong: '#ffffff'
+  night-scrim: 'rgb(1 10 10 / 0.6)'
   night-seal-red: '#f08a6c'
-  night-seal-red-fg: '#141a35'
+  night-seal-red-fg: '#0b1d1e'
   night-warning: '#ebb05a'
-  night-success: '#72c8b1'
-  night-info: '#a9b4d6'
+  night-success: '#8bd49c'
+  night-info: '#9cc4e2'
   night-area-work: '#9cadea'
   night-area-self: '#a8cc89'
   night-area-personal: '#ec9d83'
@@ -121,7 +125,7 @@ components:
   button-secondary-hover:
     backgroundColor: '{colors.surface-sunken}'
   button-ghost:
-    textColor: '{colors.muted-plum}'
+    textColor: '{colors.muted-teal}'
     rounded: '{rounded.md}'
     padding: '0 10px'
     height: '32px'
@@ -141,7 +145,7 @@ components:
     padding: '0 12px'
     height: '40px'
   badge:
-    textColor: '{colors.muted-plum}'
+    textColor: '{colors.muted-teal}'
     typography: '{typography.label}'
     rounded: '{rounded.sm}'
     padding: '0 6px'
@@ -168,7 +172,7 @@ components:
     rounded: '{rounded.2xl}'
     padding: '16px'
   sheet:
-    backgroundColor: '{colors.parchment}'
+    backgroundColor: '{colors.mint-sheet}'
     rounded: '{rounded.3xl}'
     padding: '32px'
   time-cell:
@@ -183,7 +187,7 @@ components:
 
 **Creative North Star: "The Realm"**
 
-Personal OS is becoming an indie painted world: a floating island at dusk, drawn in code, where the owner's areas of life are regions and their modules are buildings. What ships today is only the first stage, R1: the Realm's tokens and type. The page is a cream parchment sheet in plum-black ink. From 768px it floats over a dusk sky with soft corners and a warm, diffuse shadow, like a panel in a calm strategy game. At night the sheet turns deep indigo under a night sky and the ink turns cream. The shell (sidebar on desktop, tab bar on the phone) is the deep dusk at the top of that sky. Gold is the ornament, seal red is danger.
+Personal OS is becoming an indie painted world: a floating island, drawn in code, where the owner's areas of life are regions and their modules are buildings. What ships today is only the first stage, R1: the Realm's tokens and type. The palette is Tidewater, and light is the default theme. By day the page is a mint-white sheet in deep-teal ink. From 768px it floats over a morning sky that runs from sea-glass at the top to warm sand at the horizon, with a soft apricot glow low on the right, on soft corners and a diffuse, teal-tinted shadow, like a panel in a calm strategy game. The shell (sidebar on desktop, tab bar on the phone) is pale mint with a faint sheen. The primary action is deep teal, apricot is the ornament, seal red is danger. At night the world turns to deep tide water: a dark teal sheet with mint-white text, a mint key, and a faint mint rim around the sheet under a deep-sea sky.
 
 The layouts are the ones the Timetable built, and they still hold. Every task row has its time column ruled in its area colour, the day's periods sit on a time axis, and habits sit in a register where each day is marked, not filled. Pages divide by block heads and rules; bordered panels hold one object or a table. Titles are set in Alegreya, a storybook serif; everything you read and tap is in its sans sibling, Alegreya Sans, with tabular figures. The fantasy lives in the world behind the page; the panels stay calm and readable. Plain view (Settings, General, Appearance, Backdrop) removes the sky and the sheet's shadow and leaves the same app, fully usable.
 
@@ -193,45 +197,47 @@ Not shipped yet, so not part of this system: the key registry and overlay menus 
 
 **Key Characteristics:**
 
-- A parchment sheet in ink, floating over a dusk sky from 768px
-- Night: indigo panels and cream ink under a night sky
+- A mint-white sheet in deep-teal ink, floating over a sea-glass-to-sand morning sky from 768px; light is the default
+- Night: deep tide-teal panels and mint-white text under a deep-sea sky
 - Alegreya for titles, Alegreya Sans for everything else, tabular figures everywhere
-- Soft corners (8px controls, 14px panels, 18px sheets) and warm, diffuse shadows
+- Soft corners (8px controls, 14px panels, 18px sheets) and diffuse, teal-tinted shadows
 - Colour means life area; status is a mark or a word first
-- Done is an ink tick; the primary action is ink; gold is only ornament
+- Done is an ink tick; the primary action is deep teal (mint at night); apricot is only ornament
 - Plain view always leaves the whole app usable
 - Phone targets of at least 44px; denser pointer sizes from 768px
 
 ## Colors
 
-Ink on parchment, a dusk-indigo shell, gold for ornament, four region colours that only ever name a part of life, and a small status set led by seal red. Day and night both ship; every role has a night counterpart in the frontmatter.
+Tidewater: deep-teal ink on a mint-white sheet, a pale mint shell, a deep-teal key, apricot for ornament, four region colours that only ever name a part of life, and a small status set led by seal red. Light is the default theme; night is deep tide teal, and every role has a night counterpart in the frontmatter. Every text pair is checked to WCAG AA.
 
 ### Primary
 
-- **Ink** (`ink`): primary text, the 2px rule under every page title, day head and table head, done ticks, progress fills, and the primary button.
-- **Dusk Shell** (`shell`, with `shell-2` for the lit row): the sidebar and the phone tab bar. The New task button sits on it in reversed light ink (`shell-fg` ground, `shell` text). The browser's theme colour matches it.
-- **Gold** (`gold`): ornament only. Today it edges the current sidebar row (a 1px inset ring at 55%) and, at night, rims the floating sheet at 16%. At about 2.8:1 on parchment it is too faint for text or for a control's outline.
+- **Deep Teal Ink** (`ink`): primary text, the 2px rule under every page title, day head and table head, done ticks and progress fills.
+- **Deep Teal Key** (`accent`, text `accent-fg`): the primary action. Primary buttons, and the New task key at the top of the sidebar and in the centre of the phone tab bar. At night it turns mint (`night-accent`) with deep-teal text.
+- **Pale Mint Shell** (`shell`, with `shell-2` for the lit row, `shell-fg` for text, `shell-muted` for labels and idle icons, and `shell-strong` for the current row, the wordmark and hovered items): the sidebar and the phone tab bar. The sidebar lays a soft vertical sheen over the shell (`--shell-sheen`). The browser's theme colour matches the shell. At night the shell is the deepest tide teal and `shell-strong` is white.
+- **Apricot** (`gold`; the token keeps its old name): ornament only, teal's complement. It edges the current sidebar row (a 1px inset ring at 55%) and marks a menu's title with a small diamond. It is too faint on the sheet for text or for a control's outline.
 
 ### Secondary
 
-- **Region colours** (`area-work` blue, `area-self` green, `area-personal` terracotta, `area-misc` ochre): the region roofs of the island, deepened to read on parchment. They name which part of life something belongs to: 8px soft-square chips (sidebar sections, habit rows, period blocks, section labels), thin rules (the right rule of a task's time column, a short period's tick, the rule under a section-map head), and a section page's header icon. They never mean status and never fill a surface.
+- **Region colours** (`area-work` blue, `area-self` green, `area-personal` terracotta, `area-misc` ochre): the region roofs of the island, deep enough to read on the mint sheet. They name which part of life something belongs to: 8px soft-square chips (sidebar sections, habit rows, period blocks, section labels), thin rules (the right rule of a task's time column, a short period's tick, the rule under a section-map head), and a section page's header icon. They never mean status and never fill a surface.
 
 ### Tertiary
 
 - **Seal Red** (`seal-red`): overdue (the word and the Overdue day head and its rule), missed, destructive actions, and the now-line.
 - **Amber** (`warning-amber`): needs a look; why Save is off.
-- **Teal** (`success-teal`): saved, on time, a weekly target met.
-- **Slate** (`info-slate`): neutral notices.
+- **Leaf Green** (`success-green`): saved, on time, a weekly target met. Green rather than teal, so success never reads as the primary key.
+- **Harbour Blue** (`info-blue`): neutral notices.
 
 ### Neutral
 
-- **Parchment** (`parchment`): the page sheet. Task rows sit directly on it.
-- **Surface** (`surface`): tables, panels, inputs; a lighter cream than the sheet.
-- **Sunken Track** (`surface-sunken`): segmented tracks, row hover, skeletons, period blocks.
+- **Mint-White Sheet** (`mint-sheet`): the page sheet. Task rows sit directly on it.
+- **Surface** (`surface`): tables, panels, inputs; pure white, a step brighter than the sheet.
+- **Sunken Mint** (`surface-sunken`): segmented tracks, row hover, skeletons, period blocks.
 - **Raised Surface** (`surface-raised`): menus, sheets, dialogs, the reminder stack.
 - **Hairline** (`hairline`) and **Strong Rule** (`rule-strong`): hairlines between rows and around panels; the strong rule under block heads and around inputs and secondary buttons, at 3:1 or more on every ground.
-- **Ink 2** (`ink-2`) and **Muted Plum** (`muted-plum`): secondary text, then meta, labels and placeholders.
-- **Focus Blue** (`focus-blue`): focus outlines, focused input borders, and text selection at 28%.
+- **Ink 2** (`ink-2`) and **Muted Teal** (`muted-teal`): secondary text, then meta, labels and placeholders.
+- **Focus Teal** (`focus-teal`): focus outlines, focused input borders, and text selection at 28%.
+- **Tide Scrim** (`scrim`): behind sheets, dialogs and the command palette; deep tide water, never plain black.
 
 ### Named Rules
 
@@ -239,9 +245,9 @@ Ink on parchment, a dusk-indigo shell, gold for ornament, four region colours th
 
 **The Ink Tick Rule.** Done is an ink tick. Never fill a completed thing with green, and never let a status colour stand alone without its word or mark.
 
-**The Ink Key Rule.** The primary action stays ink on the sheet (cream on indigo at night). It never turns gold or takes an area colour.
+**The Ink Key Rule.** The primary action is deep teal on the sheet (mint with deep-teal text at night): every primary button and the New task key in the sidebar and the phone tab bar. It never turns apricot or takes an area colour.
 
-**The Gold Is Ornament Rule.** Gold edges, rims and decorates. It never carries a state, a count, a warning or text. If removing the gold would lose information, the design is wrong.
+**The Apricot Is Ornament Rule.** Apricot (the `gold` token, which keeps its old name) edges and decorates: the current sidebar row's inset ring, the small diamond before a menu title. It never carries a state, a count, a warning or text. If removing the apricot would lose information, the design is wrong.
 
 ## Typography
 
@@ -269,7 +275,7 @@ Ink on parchment, a dusk-indigo shell, gold for ornament, four region colours th
 
 ## Layout
 
-The desktop shell is a dusk sidebar (236px by default, resizable from 200 to 420px, a 64px icon rail below 1024px or when collapsed) beside the page. From 768px the page column shows the sky, and the page itself is a parchment sheet inset 1rem from the sky on each side (`width: calc(100% - 2rem)`, at least the viewport height less 2rem). Reading pages are centred at up to 1040px; wide pages (Calendar, lists and boards, Analytics) open to 1600px. Gutters are 16px on the phone and 32px from 768px. Below 768px there is no sky: the page is plain parchment, and a fixed 64px tab bar holds Home, Today, a central New task key, Tasks, More.
+The desktop shell is a pale mint sidebar (236px by default, resizable from 200 to 420px, a 64px icon rail below 1024px or when collapsed) beside the page. From 768px the page column shows the sky, and the page itself is a mint-white sheet inset 1rem from the sky on each side (`width: calc(100% - 2rem)`, at least the viewport height less 2rem). Reading pages are centred at up to 1040px; wide pages (Calendar, lists and boards, Analytics) open to 1600px. Gutters are 16px on the phone and 32px from 768px. Below 768px there is no sky: the page is the plain mint sheet, and a fixed 64px tab bar holds Home, Today, a central New task key, Tasks, More.
 
 Spacing follows a 4px scale: 4 to 6px icon to label, 8 to 12px inside rows, 16px panel padding, 24 to 32px under the page header, 24 to 40px between blocks.
 
@@ -285,19 +291,19 @@ Phone targets are at least 44px (buttons, inputs, segmented keys, calendar butto
 
 ## Elevation & Depth
 
-Two layers of depth. The world: from 768px the page sheet floats over the sky on a warm, two-part shadow (a tight contact shadow plus a long diffuse one; at night a faint gold rim joins them). The page: inside the sheet, rows and blocks still separate by rules; a panel (Card) sits on a soft small shadow; menus, toasts and the reminder stack take the floating shadow; sheets and dialogs take the modal shadow over a 50% black scrim. Shadows are tinted plum, never neutral grey. Plain view removes the sky and the sheet's shadow; everything inside the sheet keeps its own depth.
+Two layers of depth. The world: from 768px the page sheet floats over the sky on a two-part, teal-tinted shadow (a tight contact shadow plus a long diffuse one; at night a faint mint rim joins them). The page: inside the sheet, rows and blocks still separate by rules; a panel (Card) sits on a soft small shadow; menus, toasts and the reminder stack take the floating shadow; sheets and dialogs take the modal shadow over the tide scrim. Shadows are tinted deep teal, never neutral grey. Plain view removes the sky and the sheet's shadow; everything inside the sheet keeps its own depth.
 
 ### Shadow Vocabulary
 
-- **Sheet** (`--sheet-shadow`, day `0 2px 4px rgb(38 32 44 / 0.1), 0 18px 48px -12px rgb(30 24 50 / 0.45)`): the floating page, from 768px.
-- **Key lift** (`0 1px 2px rgb(38 32 44 / 0.08)` with a 1px strong-rule ring): the selected segmented key.
-- **Panel** (`0 1px 3px rgb(38 32 44 / 0.1), 0 4px 12px -6px rgb(38 32 44 / 0.12)`): Card panels at rest.
-- **Floating** (`0 14px 32px -8px rgb(30 24 50 / 0.32)`): menus, popovers, toasts, the reminder stack.
-- **Modal** (`0 22px 52px -12px rgb(30 24 50 / 0.45)`): sheets, dialogs, the command palette.
+- **Sheet** (`--sheet-shadow`, day `0 2px 4px rgb(12 52 48 / 0.06), 0 18px 48px -12px rgb(10 70 62 / 0.3)`): the floating page, from 768px.
+- **Key lift** (`0 1px 2px rgb(12 52 48 / 0.07)`): the selected segmented key (with a 1px strong-rule ring) and the sidebar New task key.
+- **Panel** (`0 1px 3px rgb(12 52 48 / 0.08), 0 4px 12px -6px rgb(12 52 48 / 0.12)`): Card panels at rest; the tab bar's New task key.
+- **Floating** (`0 14px 32px -8px rgb(8 48 44 / 0.28)`): menus, popovers, toasts (tinted `rgb(4 32 30 / 0.3)`), the reminder stack.
+- **Modal** (`0 22px 52px -12px rgb(8 48 44 / 0.4)`): sheets, dialogs, the command palette.
 
 ### Named Rules
 
-**The Floating Sheet Rule.** The page is one parchment sheet over the world. Inside it, separate with a rule first, a panel second, and a strong shadow only when a thing actually floats.
+**The Floating Sheet Rule.** The page is one mint sheet over the world. Inside it, separate with a rule first, a panel second, and a strong shadow only when a thing actually floats.
 
 **The Plain View Rule.** The sky and the sheet's shadow are atmosphere, never information. Plain view must always leave a fully usable app: every state, mark and control readable on the page colour alone.
 
@@ -311,14 +317,14 @@ Rules stay the main form device inside the sheet: a 2px ink rule under the page 
 
 ### Buttons
 
-Calm ink-led keys that press in slightly.
+Calm keys led by one deep-teal action, pressing in slightly.
 
 - **Shape:** softly rounded (10px from 768px, 12px on the phone; small buttons 8px from 768px).
-- **Primary:** ink ground, parchment text, 500 weight; 44px tall on the phone, 40px from 768px. Hover lightens to 88%, press to 80%.
+- **Primary:** deep-teal ground, near-white text, 500 weight (mint ground, deep-teal text at night); 44px tall on the phone, 40px from 768px. Hover lightens to 88%, press to 80%.
 - **Secondary (default):** surface ground, strong-rule border, ink text; hover to the sunken track.
 - **Ghost:** no ground, muted text; hover to the sunken track with ink text.
-- **Danger:** seal-red ground, parchment text, for destructive confirmations only.
-- **Press / Focus:** scale to 0.97 on press (150ms); focus is a 2px focus-blue outline at 2px offset. Disabled drops to 50%.
+- **Danger:** seal-red ground, warm white text, for destructive confirmations only.
+- **Press / Focus:** scale to 0.97 on press (150ms); focus is a 2px focus-teal outline at 2px offset. Disabled drops to 50%.
 
 ### Badges
 
@@ -342,18 +348,18 @@ A block title in Alegreya over a 1px strong rule, with an optional muted count a
 ### Inputs / Fields
 
 - **Style:** surface ground, strong-rule border, 8px corners, 44px on the phone and 40px from 768px. Selects draw their own 14px chevron.
-- **Focus:** the border turns focus blue with a 1px focus ring.
+- **Focus:** the border turns focus teal with a 1px focus ring.
 - **Error / Disabled:** a seal-red border; disabled at 60%.
 
 ### Navigation
 
-- **Sidebar:** dusk indigo, 32px rows at 13.5px in shell text. Hover lights the row to shell-2 at 70%; the current screen is a solid shell-2 row in bold white, edged by a faint gold inset ring. Sections show their area as an 8px soft-square chip. New task is a reversed light key at the top.
-- **Phone tab bar:** solid dusk indigo, 64px, no blur; the current tab is white, others shell-muted.
+- **Sidebar:** pale mint under the shell sheen, 32px rows at 13.5px in shell text. Hover lights the row to shell-2 at 70% with shell-strong text; the current screen is a solid shell-2 row in bold shell-strong, edged by a faint apricot inset ring. Sections show their area as an 8px soft-square chip. New task is the deep-teal key at the top, with the key lift.
+- **Phone tab bar:** solid pale mint, 64px, no blur; the current tab is deep teal, others shell-muted; the central New task key is deep teal with the panel shadow.
 - **Page header:** the Alegreya title over its 2px ink rule; only a section page shows an icon, in its area colour.
 
 ### Sheets, dialogs and menus
 
-Bottom sheets on the phone (18px top corners, grab handle, rising 340ms) become a centred 14px dialog or a right side panel from 768px. Menus are raised surfaces with the floating shadow; destructive items are seal-red text.
+Bottom sheets on the phone (18px top corners, grab handle, rising 340ms) become a centred 14px dialog or a right side panel from 768px. Overlays sit on the tide scrim. Menus are raised surfaces with the floating shadow; destructive items are seal-red text.
 
 ### The register (signature)
 
@@ -373,18 +379,18 @@ Sheets rise 340ms (side panel 320ms) and leave in 180ms; dialogs and menus settl
 - **Do** give every task row its time column, closed by a rule in its area colour.
 - **Do** show area with a soft-square chip or a thin rule, and status with a mark or word first.
 - **Do** mark done with the ink tick, and give every register state its own shape.
-- **Do** keep the primary action ink, and keep gold to edges, rims and ornament.
+- **Do** keep the primary action deep teal (mint at night), and keep apricot to edges and ornament.
 - **Do** check every screen in Plain view, by day and by night; it must work without the sky.
 - **Do** keep phone targets at 44px or more, and let controls tighten only from 768px.
 - **Do** animate only in answer to an action, with exits faster than entrances, and respect reduced motion.
 
 ### Don't:
 
-- **Don't** use gold for a state, a count, a warning or text.
+- **Don't** use apricot (the `gold` token) for a state, a count, a warning or text.
 - **Don't** use an area colour to mean status, or fill a surface with it.
 - **Don't** fill done items green or let colour alone carry a state.
 - **Don't** put information in the sky or the sheet shadow; Plain view removes both.
 - **Don't** set controls, rows or figure columns in the serif, or add a third title size.
-- **Don't** use backdrop blur or hard offset shadows; shadows are warm, soft and plum-tinted.
+- **Don't** use backdrop blur or hard offset shadows; shadows are soft, diffuse and teal-tinted, and scrims are tide water, never plain black.
 - **Don't** wrap every block in a card or stack panels into a dashboard.
 - **Don't** document or design for the world map, interiors, menus or progression until those stages ship.

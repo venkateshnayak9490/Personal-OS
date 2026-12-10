@@ -1,55 +1,59 @@
 ---
 name: Personal OS
-description: Life kept in an indie painted realm, a parchment sheet in ink floating over a dusk sky, with gold for ornament.
+description: Life kept in an indie painted realm, a mint-white sheet in deep-teal ink floating over a sea-glass morning sky, with apricot for ornament.
 colors:
-  ink: '#26202c'
-  ink-2: '#463b4a'
-  muted-plum: '#675b63'
-  parchment: '#fcf7ec'
-  surface: '#fffcf5'
-  surface-sunken: '#f3e9d4'
-  surface-raised: '#fffcf5'
-  hairline: '#e5d8bd'
-  rule-strong: '#8c7e6c'
-  accent: '#26202c'
-  accent-fg: '#fcf7ec'
-  gold: '#c08a2e'
-  focus-blue: '#4058a8'
-  shell: '#2c3358'
-  shell-2: '#414a7a'
-  shell-fg: '#ebe6f0'
-  shell-muted: '#aaa5c2'
-  seal-red: '#b4442f'
-  seal-red-fg: '#fcf7ec'
-  warning-amber: '#9a5a0c'
-  success-teal: '#2c7464'
-  info-slate: '#56608a'
-  area-work: '#4f62a0'
-  area-self: '#557a3c'
-  area-personal: '#b0573e'
-  area-misc: '#9c7016'
-  night-ink: '#f2ead9'
-  night-ink-2: '#d6cdbc'
-  night-muted: '#a69eb3'
-  night-ground: '#141a35'
-  night-surface: '#1a2142'
-  night-surface-sunken: '#222a4e'
-  night-surface-raised: '#232c52'
-  night-hairline: '#2e375e'
-  night-rule-strong: '#6e7699'
-  night-accent: '#f2ead9'
-  night-accent-fg: '#141a35'
-  night-gold: '#e2b45e'
-  night-focus: '#a3b4f4'
-  night-shell: '#0b1026'
-  night-shell-2: '#1e2648'
-  night-shell-fg: '#ddd7e7'
-  night-shell-muted: '#918caa'
+  ink: '#0f2d2b'
+  ink-2: '#2a4946'
+  muted-teal: '#4c6b67'
+  mint-sheet: '#f6fbf9'
+  surface: '#ffffff'
+  surface-sunken: '#e6f3ef'
+  surface-raised: '#ffffff'
+  hairline: '#d3e6e0'
+  rule-strong: '#6a8b85'
+  accent: '#0b6e66'
+  accent-fg: '#f3fffb'
+  gold: '#d08a55'
+  focus-teal: '#0a7f8c'
+  shell: '#e2f2ed'
+  shell-2: '#cde8e0'
+  shell-fg: '#173b37'
+  shell-muted: '#466762'
+  shell-strong: '#062420'
+  scrim: 'rgb(4 32 30 / 0.42)'
+  seal-red: '#b03f2b'
+  seal-red-fg: '#fff8f4'
+  warning-amber: '#94570b'
+  success-green: '#2b7a45'
+  info-blue: '#3a6890'
+  area-work: '#4a5fa3'
+  area-self: '#4f7a37'
+  area-personal: '#b0533a'
+  area-misc: '#8f6610'
+  night-ink: '#e4f3ee'
+  night-ink-2: '#c0d9d3'
+  night-muted: '#8eb0aa'
+  night-ground: '#0b1d1e'
+  night-surface: '#102526'
+  night-surface-sunken: '#163030'
+  night-surface-raised: '#193535'
+  night-hairline: '#234140'
+  night-rule-strong: '#5e8784'
+  night-accent: '#7ddcc3'
+  night-accent-fg: '#062120'
+  night-gold: '#e6ac78'
+  night-focus: '#86e0dc'
+  night-shell: '#061415'
+  night-shell-2: '#133031'
+  night-shell-fg: '#d3ebe5'
+  night-shell-muted: '#86a9a3'
+  night-shell-strong: '#ffffff'
+  night-scrim: 'rgb(1 10 10 / 0.6)'
   night-seal-red: '#f08a6c'
-  night-seal-red-fg: '#141a35'
+  night-seal-red-fg: '#0b1d1e'
   night-warning: '#ebb05a'
-  night-success: '#72c8b1'
-  night-info: '#a9b4d6'
+  night-success: '#8bd49c'
+  night-info: '#9cc4e2'
   night-area-work: '#9cadea'
   night-area-self: '#a8cc89'
   night-area-personal: '#ec9d83'
@@ -121,7 +125,7 @@ components:
   button-secondary-hover:
     backgroundColor: '{colors.surface-sunken}'
   button-ghost:
-    textColor: '{colors.muted-plum}'
+    textColor: '{colors.muted-teal}'
     rounded: '{rounded.md}'
     padding: '0 10px'
     height: '32px'
@@ -141,7 +145,7 @@ components:
     padding: '0 12px'
     height: '40px'
   badge:
-    textColor: '{colors.muted-plum}'
+    textColor: '{colors.muted-teal}'
     typography: '{typography.label}'
     rounded: '{rounded.sm}'
     padding: '0 6px'
@@ -168,7 +172,7 @@ components:
     rounded: '{rounded.2xl}'
     padding: '16px'
   sheet:
-    backgroundColor: '{colors.parchment}'
+    backgroundColor: '{colors.mint-sheet}'
     rounded: '{rounded.3xl}'
     padding: '32px'
   time-cell:
@@ -182,36 +186,36 @@ components:
 <!-- impeccable:design-map -->
 
 Name: Personal OS
-Colors: primary: ink #26202c; secondary: area-work #4f62a0; tertiary: seal-red #b4442f; neutral: ink-2 #463b4a; primary: accent #26202c; primary: accent-fg #fcf7ec; primary: gold #c08a2e (+45 more in the sidecar)
+Colors: primary: ink #0f2d2b; secondary: area-work #4a5fa3; tertiary: seal-red #b03f2b; neutral: ink-2 #2a4946; primary: accent #0b6e66; primary: accent-fg #f3fffb; primary: gold (apricot) #d08a55 (+49 more in the sidecar)
 Fonts: Alegreya Variable (headline, title); Alegreya Sans (body, meta, label, prose)
 Spacing: 1 4px, 2 8px, 3 12px, 4 16px, 6 24px, 8 32px, 10 40px
 Radius: xs 3px (area chips, progress), sm 5px (badges), md 8px (inputs, segmented, nav, small buttons), lg 10px (buttons from 768px), xl 12px (phone buttons), 2xl 14px (panels, dialogs), 3xl 18px (phone sheet top, the floating page)
-Layout: sidebar 236px (200 to 420px), reading sheet 1040px, wide pages 1600px; from 768px the page is a parchment sheet over the sky (Plain view: no sky, no sheet shadow)
+Layout: sidebar 236px (200 to 420px), reading sheet 1040px, wide pages 1600px; light theme by default; from 768px the page is a mint-white sheet over a sea-glass-to-sand morning sky (Plain view: no sky, no sheet shadow)
 North Star: "The Realm"
 Rules:
 
 - The Colour Means Area Rule. Area colour marks which part of life something is in (a chip, a thin rule, a section's header icon) and nothing else.
 - The Ink Tick Rule. Done is an ink tick.
-- The Ink Key Rule. The primary action stays ink on the sheet (cream on indigo at night).
-- The Gold Is Ornament Rule. Gold edges, rims and decorates.
+- The Ink Key Rule. The primary action is deep teal on the sheet (mint with deep-teal text at night).
+- The Apricot Is Ornament Rule. Apricot (the `gold` token) edges and decorates.
 - The Two Faces Rule. Alegreya is for titles only; everything you read in a row or tap is Alegreya Sans.
 - The Weight and Rule Rule. Rank comes from face, weight and the rule under a heading, not from more sizes.
 - The Tabular Rule. Figures are lining and tabular everywhere.
-- The Floating Sheet Rule. The page is one parchment sheet over the world.
+- The Floating Sheet Rule. The page is one mint sheet over the world.
 - The Plain View Rule. The sky and the sheet's shadow are atmosphere, never information.
   Elevation:
 - Sheet: --sheet-shadow
-- Key lift: 0 1px 2px rgb(38 32 44 / 0.08)
-- Panel: 0 1px 3px rgb(38 32 44 / 0.1), 0 4px 12px -6px rgb(38 32 44 / 0.12)
-- Floating: 0 14px 32px -8px rgb(30 24 50 / 0.32)
-- Modal: 0 22px 52px -12px rgb(30 24 50 / 0.45)
+- Key lift: 0 1px 2px rgb(12 52 48 / 0.07)
+- Panel: 0 1px 3px rgb(12 52 48 / 0.08), 0 4px 12px -6px rgb(12 52 48 / 0.12)
+- Floating: 0 14px 32px -8px rgb(8 48 44 / 0.28)
+- Modal: 0 22px 52px -12px rgb(8 48 44 / 0.4), over the tide scrim rgb(4 32 30 / 0.42)
   Don't:
-- Don't use gold for a state, a count, a warning or text.
+- Don't use apricot (the `gold` token) for a state, a count, a warning or text.
 - Don't use an area colour to mean status, or fill a surface with it.
 - Don't fill done items green or let colour alone carry a state.
 - Don't put information in the sky or the sheet shadow; Plain view removes both.
 - Don't set controls, rows or figure columns in the serif, or add a third title size.
-- Don't use backdrop blur or hard offset shadows; shadows are warm, soft and plum-tinted.
+- Don't use backdrop blur or hard offset shadows; shadows are soft, diffuse and teal-tinted, and scrims are tide water, never plain black.
 - Don't wrap every block in a card or stack panels into a dashboard.
 - Don't document or design for the world map, interiors, menus or progression until those stages ship.
   Do:

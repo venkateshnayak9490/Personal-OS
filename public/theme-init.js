@@ -1,7 +1,7 @@
 // Runs before the app loads so the page never flashes the wrong theme.
 // Keep in sync with src/app/theme.ts (storage key + values).
 (function () {
-  var pref = 'dark';
+  var pref = 'light';
   try {
     var saved = localStorage.getItem('pos-theme');
     if (saved === 'light' || saved === 'dark' || saved === 'system') pref = saved;
@@ -18,5 +18,5 @@
   root.classList.toggle('dark', dark);
   root.style.colorScheme = dark ? 'dark' : 'light';
   var meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', dark ? '#0b1026' : '#2c3358');
+  if (meta) meta.setAttribute('content', dark ? '#061415' : '#e2f2ed');
 })();

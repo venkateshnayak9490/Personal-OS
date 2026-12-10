@@ -565,7 +565,7 @@ export function SettingsPage() {
           </Block>
 
           <Block id="set-appearance" title="Appearance">
-            <SettingRow label="Theme" hint="Dark is the default. System follows your device.">
+            <SettingRow label="Theme" hint="Light is the default. System follows your device.">
               <Segmented label="Theme" options={THEMES} value={theme} onChange={setTheme} />
             </SettingRow>
             <SettingRow label="Backdrop" hint="Realm floats the page over a sky. Plain shows just the page.">

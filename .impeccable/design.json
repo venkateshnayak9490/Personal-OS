@@ -1,352 +1,384 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-08T13:54:48.885Z",
+  "generatedAt": "2026-12-10T16:49:50.000Z",
   "title": "Design System: Personal OS",
   "extensions": {
     "colorMeta": {
       "ink": {
         "role": "primary",
-        "displayName": "Ink",
-        "canonical": "#26202c",
+        "displayName": "Deep Teal Ink",
+        "canonical": "#0f2d2b",
         "theme": "light",
-        "purpose": "Primary text, the 2px rule under page titles, day heads and table heads, done ticks, the primary button.",
-        "tonalRamp": ["#26232a", "#433c4b", "#61536e", "#7e6a91", "#9b8da9", "#b8afc0", "#d5d1d9", "#f2f1f3"]
+        "purpose": "Primary text, the 2px rule under page titles, day heads and table heads, done ticks.",
+        "tonalRamp": ["#050d0c", "#192827", "#314745", "#4c6865", "#6c8986", "#92aba9", "#bacecc", "#e4f2f0"]
       },
       "ink-2": {
         "role": "neutral",
         "displayName": "Ink 2",
-        "canonical": "#463b4a",
+        "canonical": "#2a4946",
         "theme": "light",
         "purpose": "Secondary text.",
-        "tonalRamp": ["#272429", "#463e49", "#65576a", "#84708c", "#9f91a5", "#bbb2be", "#d6d2d8", "#f3f2f3"]
+        "tonalRamp": ["#050d0c", "#182927", "#304745", "#4b6865", "#6b8986", "#92aba8", "#bacecc", "#e4f2f0"]
       },
-      "muted-plum": {
+      "muted-teal": {
         "role": "neutral",
-        "displayName": "Muted Plum",
-        "canonical": "#675b63",
+        "displayName": "Muted Teal",
+        "canonical": "#4c6b67",
         "theme": "light",
         "purpose": "Meta text, labels, placeholders, untimed entries in the time column.",
-        "tonalRamp": ["#282527", "#464044", "#665b62", "#857680", "#a0959d", "#bbb5b9", "#d7d3d6", "#f3f2f2"]
+        "tonalRamp": ["#050d0c", "#192927", "#314744", "#4b6864", "#6c8985", "#92aba8", "#bacecb", "#e4f2f0"]
       },
-      "parchment": {
+      "mint-sheet": {
         "role": "neutral",
-        "displayName": "Parchment",
-        "canonical": "#fcf7ec",
+        "displayName": "Mint-White Sheet",
+        "canonical": "#f6fbf9",
         "theme": "light",
         "purpose": "The page sheet; task rows sit directly on it.",
-        "tonalRamp": ["#372d15", "#68511f", "#9d7724", "#d8a023", "#dbb35b", "#dfc791", "#e8dcc2", "#f7f4ee"]
+        "tonalRamp": ["#0a0b0b", "#232625", "#404342", "#5e6261", "#7f8382", "#a2a6a4", "#c7cac9", "#edefee"]
       },
       "surface": {
         "role": "neutral",
         "displayName": "Surface",
-        "canonical": "#fffcf5",
+        "canonical": "#ffffff",
         "theme": "light",
         "purpose": "Tables, panels, inputs.",
-        "tonalRamp": ["#3e300f", "#755711", "#b4820d", "#fab001", "#f3be42", "#eecd82", "#f0e0bb", "#f9f5ec"]
+        "tonalRamp": ["#0b0b0b", "#252525", "#424242", "#616161", "#828282", "#a5a5a5", "#c9c9c9", "#eeeeee"]
       },
       "surface-sunken": {
         "role": "neutral",
-        "displayName": "Sunken Track",
-        "canonical": "#f3e9d4",
+        "displayName": "Sunken Mint",
+        "canonical": "#e6f3ef",
         "theme": "light",
         "purpose": "Segmented tracks, hover, skeletons, period blocks.",
-        "tonalRamp": ["#342b19", "#604d27", "#907131", "#c49737", "#cdac69", "#d6c39a", "#e4dac6", "#f6f4ef"]
+        "tonalRamp": ["#090c0b", "#212625", "#3c4442", "#5a6461", "#7a8582", "#9ea7a5", "#c4cbc9", "#ebf0ee"]
       },
       "surface-raised": {
         "role": "neutral",
         "displayName": "Raised Surface",
-        "canonical": "#fffcf5",
+        "canonical": "#ffffff",
         "theme": "light",
         "purpose": "Menus, sheets, dialogs, the reminder stack.",
-        "tonalRamp": ["#3e300f", "#755711", "#b4820d", "#fab001", "#f3be42", "#eecd82", "#f0e0bb", "#f9f5ec"]
+        "tonalRamp": ["#0b0b0b", "#252525", "#424242", "#616161", "#828282", "#a5a5a5", "#c9c9c9", "#eeeeee"]
       },
       "hairline": {
         "role": "neutral",
         "displayName": "Hairline",
-        "canonical": "#e5d8bd",
+        "canonical": "#d3e6e0",
         "theme": "light",
         "purpose": "Rules between rows; panel borders.",
-        "tonalRamp": ["#302a1c", "#594b2e", "#856d3c", "#b49147", "#c1a874", "#cfc0a1", "#e1d9ca", "#f5f3ef"]
+        "tonalRamp": ["#080c0b", "#1f2725", "#394541", "#566560", "#768681", "#9ba9a4", "#c1ccc8", "#e9f0ee"]
       },
       "rule-strong": {
         "role": "neutral",
         "displayName": "Strong Rule",
-        "canonical": "#8c7e6c",
+        "canonical": "#6a8b85",
         "theme": "light",
         "purpose": "Under block heads; around inputs and secondary buttons (3:1 or more on every ground).",
-        "tonalRamp": ["#292723", "#4a443d", "#6b6256", "#8e806e", "#a69c8f", "#bfb9b1", "#d9d6d2", "#f3f2f1"]
+        "tonalRamp": ["#050d0c", "#182926", "#304743", "#4b6863", "#6b8a84", "#92aba6", "#baceca", "#e4f2ef"]
       },
       "accent": {
         "role": "primary",
-        "displayName": "Ink Key",
-        "canonical": "#26202c",
+        "displayName": "Deep Teal Key",
+        "canonical": "#0b6e66",
         "theme": "light",
-        "purpose": "Primary action ground: ink, never gold or an area colour.",
-        "tonalRamp": ["#26232a", "#433c4b", "#61536e", "#7e6a91", "#9b8da9", "#b8afc0", "#d5d1d9", "#f2f1f3"]
+        "purpose": "Primary action ground: primary buttons and the New task key in the sidebar and tab bar; never apricot or an area colour.",
+        "tonalRamp": ["#000f0d", "#022c28", "#074d47", "#1e6f68", "#469189", "#76b2ab", "#a6d4ce", "#d7f6f2"]
       },
       "accent-fg": {
         "role": "primary",
-        "displayName": "Ink Key Text",
-        "canonical": "#fcf7ec",
+        "displayName": "Teal Key Text",
+        "canonical": "#f3fffb",
         "theme": "light",
         "purpose": "Text on the primary action.",
-        "tonalRamp": ["#372d15", "#68511f", "#9d7724", "#d8a023", "#dbb35b", "#dfc791", "#e8dcc2", "#f7f4ee"]
+        "tonalRamp": ["#090c0b", "#212625", "#3d4441", "#5a6461", "#7b8582", "#9fa7a4", "#c4cbc9", "#ebf0ee"]
       },
       "gold": {
         "role": "primary",
-        "displayName": "Gold",
-        "canonical": "#c08a2e",
+        "displayName": "Apricot",
+        "canonical": "#d08a55",
         "theme": "light",
-        "purpose": "Ornament only: the current sidebar row edge, the night sheet rim. Never a state or text.",
-        "tonalRamp": ["#352a18", "#624b25", "#946e2d", "#ca9231", "#d1a965", "#d9c197", "#e5d9c5", "#f6f3ee"]
+        "purpose": "Ornament only (the token keeps its old name): the current sidebar row edge, the diamond before a menu title. Never a state or text.",
+        "tonalRamp": ["#160700", "#3b1c01", "#63340a", "#8c501e", "#b07241", "#ce9870", "#ebbfa0", "#ffeadc"]
       },
-      "focus-blue": {
+      "focus-teal": {
         "role": "neutral",
-        "displayName": "Focus Blue",
-        "canonical": "#4058a8",
+        "displayName": "Focus Teal",
+        "canonical": "#0a7f8c",
         "theme": "light",
         "purpose": "Focus outlines, focused borders, selection.",
-        "tonalRamp": ["#1c2131", "#2d375a", "#3b4c86", "#4660b6", "#7385c2", "#a0abd0", "#c9cfe1", "#eff1f5"]
+        "tonalRamp": ["#000e11", "#012b30", "#034b53", "#0f6e79", "#37919d", "#6db2bc", "#a0d4dc", "#d3f6fb"]
       },
       "shell": {
         "role": "primary",
-        "displayName": "Dusk Shell",
-        "canonical": "#2c3358",
+        "displayName": "Pale Mint Shell",
+        "canonical": "#e2f2ed",
         "theme": "light",
-        "purpose": "Sidebar, phone tab bar and browser theme colour.",
-        "tonalRamp": ["#1e212e", "#333854", "#454e7c", "#5461a7", "#7d87b8", "#a6acca", "#cccfde", "#f0f1f4"]
+        "purpose": "Sidebar, phone tab bar and browser theme colour; the sidebar lays the shell sheen over it.",
+        "tonalRamp": ["#080c0b", "#202725", "#3b4542", "#586461", "#788682", "#9da8a4", "#c2ccc9", "#eaf0ee"]
       },
       "shell-2": {
         "role": "primary",
         "displayName": "Lit Shell Row",
-        "canonical": "#414a7a",
+        "canonical": "#cde8e0",
         "theme": "light",
         "purpose": "Hover and current row in the shell.",
-        "tonalRamp": ["#1f212d", "#343953", "#474f7a", "#5864a4", "#8088b6", "#a8adc8", "#cdd0dd", "#f0f1f4"]
+        "tonalRamp": ["#060d0b", "#1c2825", "#354641", "#516760", "#718882", "#97aaa4", "#becdc8", "#e6f1ee"]
       },
       "shell-fg": {
         "role": "primary",
         "displayName": "Shell Text",
-        "canonical": "#ebe6f0",
+        "canonical": "#173b37",
         "theme": "light",
-        "purpose": "Text on the shell; New task key ground.",
-        "tonalRamp": ["#26202c", "#433750", "#614c75", "#7e5f9d", "#9b85b1", "#b8abc5", "#d5cfdc", "#f2f1f4"]
+        "purpose": "Text and icons on the shell.",
+        "tonalRamp": ["#040d0c", "#162927", "#2e4844", "#486964", "#688a86", "#8faca8", "#b8cfcb", "#e3f2f0"]
       },
       "shell-muted": {
         "role": "primary",
         "displayName": "Shell Muted",
-        "canonical": "#aaa5c2",
+        "canonical": "#466762",
         "theme": "light",
         "purpose": "Group labels and idle icons on the shell.",
-        "tonalRamp": ["#23222b", "#3d3a4d", "#565071", "#6e6696", "#908aac", "#b1aec2", "#d2d0da", "#f1f1f3"]
+        "tonalRamp": ["#040d0c", "#182926", "#304744", "#4a6864", "#6a8a85", "#91aca7", "#b9cecb", "#e4f2f0"]
+      },
+      "shell-strong": {
+        "role": "primary",
+        "displayName": "Shell Strong",
+        "canonical": "#062420",
+        "theme": "light",
+        "purpose": "The current row, the wordmark, hovered shell icons and labels, map and location labels on the shell.",
+        "tonalRamp": ["#050d0c", "#192926", "#314743", "#4c6863", "#6d8984", "#93aba6", "#bbceca", "#e5f2ef"]
+      },
+      "scrim": {
+        "role": "neutral",
+        "displayName": "Tide Scrim",
+        "canonical": "rgb(4 32 30 / 0.42)",
+        "theme": "light",
+        "purpose": "Behind sheets, dialogs and the command palette: deep tide water, not grey.",
+        "tonalRamp": ["#050d0c", "#192827", "#324745", "#4d6765", "#6d8986", "#93aba8", "#bbcecc", "#e5f2f0"]
       },
       "seal-red": {
         "role": "tertiary",
         "displayName": "Seal Red",
-        "canonical": "#b4442f",
+        "canonical": "#b03f2b",
         "theme": "light",
         "purpose": "Overdue (word and day head), missed, destructive, the now-line.",
-        "tonalRamp": ["#341d18", "#612f26", "#923f30", "#c74c35", "#cf7767", "#d7a298", "#e5cbc6", "#f6f0ee"]
+        "tonalRamp": ["#1e0100", "#470c04", "#732214", "#a13b28", "#c85e4a", "#e48976", "#feb4a4", "#fee9e4"]
       },
       "seal-red-fg": {
         "role": "tertiary",
         "displayName": "Seal Red Text",
-        "canonical": "#fcf7ec",
+        "canonical": "#fff8f4",
         "theme": "light",
         "purpose": "Text on seal red.",
-        "tonalRamp": ["#372d15", "#68511f", "#9d7724", "#d8a023", "#dbb35b", "#dfc791", "#e8dcc2", "#f7f4ee"]
+        "tonalRamp": ["#0c0b0a", "#272423", "#45413f", "#65605d", "#87817e", "#a9a4a1", "#ccc8c6", "#f1eeec"]
       },
       "warning-amber": {
         "role": "tertiary",
         "displayName": "Amber",
-        "canonical": "#9a5a0c",
+        "canonical": "#94570b",
         "theme": "light",
         "purpose": "Needs a look; why Save is off.",
-        "tonalRamp": ["#3a2812", "#6e4819", "#a86819", "#e88813", "#e6a24f", "#e6bc8a", "#ecd7bf", "#f8f3ed"]
+        "tonalRamp": ["#150700", "#381e01", "#603705", "#8a5211", "#ae7439", "#cc996b", "#e9c09c", "#ffebd9"]
       },
-      "success-teal": {
+      "success-green": {
         "role": "tertiary",
-        "displayName": "Teal",
-        "canonical": "#2c7464",
+        "displayName": "Leaf Green",
+        "canonical": "#2b7a45",
         "theme": "light",
         "purpose": "Saved, on time, target met.",
-        "tonalRamp": ["#1c312c", "#2d5a50", "#3b8675", "#46b69d", "#73c3b1", "#a0d0c5", "#c9e1dc", "#eff5f4"]
+        "tonalRamp": ["#001003", "#032e13", "#154f29", "#2a7241", "#4e9461", "#7cb589", "#aad6b3", "#d9f8df"]
       },
-      "info-slate": {
+      "info-blue": {
         "role": "tertiary",
-        "displayName": "Info Slate",
-        "canonical": "#56608a",
+        "displayName": "Harbour Blue",
+        "canonical": "#3a6890",
         "theme": "light",
         "purpose": "Neutral notices.",
-        "tonalRamp": ["#21232c", "#383c4f", "#4d5574", "#616c9b", "#868eaf", "#abb0c4", "#cfd1db", "#f1f1f4"]
+        "tonalRamp": ["#010c18", "#0f273b", "#244562", "#3b658a", "#5c87ad", "#85a9cb", "#b0cde8", "#e2f1fe"]
       },
       "area-work": {
         "role": "secondary",
         "displayName": "Work Roof Blue",
-        "canonical": "#4f62a0",
+        "canonical": "#4a5fa3",
         "theme": "light",
         "purpose": "Area colour: Work (chips, the time-column rule, period ticks, section icon).",
-        "tonalRamp": ["#1e222e", "#323a54", "#44517d", "#5367a8", "#7d8bb9", "#a6aeca", "#ccd0de", "#f0f1f4"]
+        "tonalRamp": ["#05091e", "#182245", "#303f6f", "#495d9c", "#697fc0", "#8fa3dc", "#b7c8f6", "#e8eeff"]
       },
       "area-self": {
         "role": "secondary",
         "displayName": "Self Roof Green",
-        "canonical": "#557a3c",
+        "canonical": "#4f7a37",
         "theme": "light",
         "purpose": "Area colour: Self-Improvement (chips, the time-column rule, period ticks, section icon).",
-        "tonalRamp": ["#252e1e", "#405432", "#5b7d44", "#75a853", "#95b97d", "#b4caa6", "#d3decc", "#f2f4f0"]
+        "tonalRamp": ["#040f00", "#162c08", "#2d4c1b", "#476e31", "#679052", "#8eb17d", "#b7d3a9", "#e2f6d9"]
       },
       "area-personal": {
         "role": "secondary",
         "displayName": "Personal Roof Terracotta",
-        "canonical": "#b0573e",
+        "canonical": "#b0533a",
         "theme": "light",
         "purpose": "Area colour: Personal Life (chips, the time-column rule, period ticks, section icon).",
-        "tonalRamp": ["#32201b", "#5b362b", "#894a38", "#b95c42", "#c58370", "#d2aa9e", "#e2cec8", "#f5f1ef"]
+        "tonalRamp": ["#1c0200", "#431307", "#6c2b19", "#98442e", "#be664f", "#db8f7a", "#f6b8a7", "#ffe9e3"]
       },
       "area-misc": {
         "role": "secondary",
         "displayName": "Misc Roof Ochre",
-        "canonical": "#9c7016",
+        "canonical": "#8f6610",
         "theme": "light",
         "purpose": "Area colour: Miscellaneous (chips, the time-column rule, period ticks, section icon).",
-        "tonalRamp": ["#382c15", "#69501e", "#a07622", "#dc9e20", "#ddb258", "#e0c690", "#e9dcc1", "#f7f4ed"]
+        "tonalRamp": ["#120900", "#332100", "#583c01", "#7f5a09", "#a27b36", "#c19f69", "#e0c59a", "#feeccf"]
       },
       "night-ink": {
         "role": "primary",
         "displayName": "Ink (night)",
-        "canonical": "#f2ead9",
+        "canonical": "#e4f3ee",
         "theme": "dark",
-        "purpose": "Primary text, the 2px rule under page titles, day heads and table heads, done ticks, the primary button.",
-        "tonalRamp": ["#322a1b", "#5c4c2b", "#8a6f38", "#bb9441", "#c6aa70", "#d2c19e", "#e2dac8", "#f5f3ef"]
+        "purpose": "Primary text, the 2px rule under page titles, day heads and table heads, done ticks.",
+        "tonalRamp": ["#080c0b", "#202725", "#3b4441", "#586460", "#798681", "#9da8a4", "#c3cbc8", "#eaf0ee"]
       },
       "night-ink-2": {
         "role": "neutral",
         "displayName": "Ink 2 (night)",
-        "canonical": "#d6cdbc",
+        "canonical": "#c0d9d3",
         "theme": "dark",
         "purpose": "Secondary text.",
-        "tonalRamp": ["#2c2821", "#4f4737", "#75674c", "#9c8760", "#b0a186", "#c5bcab", "#dbd7cf", "#f4f3f1"]
+        "tonalRamp": ["#060d0b", "#1c2825", "#364642", "#526662", "#728883", "#97aaa5", "#becdc9", "#e7f1ef"]
       },
       "night-muted": {
         "role": "neutral",
-        "displayName": "Muted Plum (night)",
-        "canonical": "#a69eb3",
+        "displayName": "Muted Teal (night)",
+        "canonical": "#8eb0aa",
         "theme": "dark",
         "purpose": "Meta text, labels, placeholders, untimed entries in the time column.",
-        "tonalRamp": ["#262329", "#423d49", "#5e566b", "#7a6f8d", "#9890a6", "#b6b1be", "#d4d2d8", "#f2f1f3"]
+        "tonalRamp": ["#050d0c", "#182926", "#304743", "#4b6863", "#6b8a84", "#92aba7", "#baceca", "#e4f2ef"]
       },
       "night-ground": {
         "role": "neutral",
-        "displayName": "Indigo Panel (night)",
-        "canonical": "#141a35",
+        "displayName": "Deep Tide Sheet (night)",
+        "canonical": "#0b1d1e",
         "theme": "dark",
         "purpose": "The page sheet; task rows sit directly on it.",
-        "tonalRamp": ["#1c1f31", "#2d355a", "#3b4886", "#455ab6", "#7381c3", "#a0a9d0", "#c9cee1", "#eff0f5"]
+        "tonalRamp": ["#070c0d", "#1d2728", "#374546", "#536566", "#748788", "#98a9aa", "#bfcccd", "#e7f1f1"]
       },
       "night-surface": {
         "role": "neutral",
         "displayName": "Surface (night)",
-        "canonical": "#1a2142",
+        "canonical": "#102526",
         "theme": "dark",
         "purpose": "Tables, panels, inputs.",
-        "tonalRamp": ["#1c2030", "#2e3559", "#3c4985", "#475ab4", "#7482c1", "#a1a9cf", "#cacee1", "#eff0f5"]
+        "tonalRamp": ["#060d0d", "#1c2828", "#354646", "#516667", "#718788", "#97a9aa", "#becdcd", "#e7f1f1"]
       },
       "night-surface-sunken": {
         "role": "neutral",
         "displayName": "Sunken Track (night)",
-        "canonical": "#222a4e",
+        "canonical": "#163030",
         "theme": "dark",
         "purpose": "Segmented tracks, hover, skeletons, period blocks.",
-        "tonalRamp": ["#1d202f", "#303757", "#404c81", "#4d5faf", "#7885be", "#a3abcd", "#cbcfdf", "#f0f1f5"]
+        "tonalRamp": ["#050d0d", "#1a2828", "#334646", "#4e6767", "#6e8888", "#94aaaa", "#bccdcd", "#e5f1f1"]
       },
       "night-surface-raised": {
         "role": "neutral",
         "displayName": "Raised Surface (night)",
-        "canonical": "#232c52",
+        "canonical": "#193535",
         "theme": "dark",
         "purpose": "Menus, sheets, dialogs, the reminder stack.",
-        "tonalRamp": ["#1d2030", "#2f3757", "#3f4c82", "#4c5fb0", "#7785be", "#a2abce", "#cacfe0", "#f0f1f5"]
+        "tonalRamp": ["#050d0d", "#192828", "#324746", "#4c6767", "#6d8988", "#93aaaa", "#bbcecd", "#e5f2f1"]
       },
       "night-hairline": {
         "role": "neutral",
         "displayName": "Hairline (night)",
-        "canonical": "#2e375e",
+        "canonical": "#234140",
         "theme": "dark",
         "purpose": "Rules between rows; panel borders.",
-        "tonalRamp": ["#1e212e", "#323955", "#444f7d", "#5363a8", "#7d88b9", "#a6acca", "#cccfde", "#f0f1f4"]
+        "tonalRamp": ["#050d0d", "#182828", "#314746", "#4b6766", "#6c8988", "#92abaa", "#bacecd", "#e4f2f1"]
       },
       "night-rule-strong": {
         "role": "neutral",
         "displayName": "Strong Rule (night)",
-        "canonical": "#6e7699",
+        "canonical": "#5e8784",
         "theme": "dark",
         "purpose": "Under block heads; around inputs and secondary buttons (3:1 or more on every ground).",
-        "tonalRamp": ["#22242a", "#3b3e4c", "#52576f", "#687093", "#8b91aa", "#afb2c1", "#d1d2da", "#f1f2f3"]
+        "tonalRamp": ["#030e0d", "#142928", "#2b4846", "#446967", "#658b88", "#8dacaa", "#b6cfcd", "#e1f3f1"]
       },
       "night-accent": {
         "role": "primary",
-        "displayName": "Ink Key (night)",
-        "canonical": "#f2ead9",
+        "displayName": "Mint Key (night)",
+        "canonical": "#7ddcc3",
         "theme": "dark",
-        "purpose": "Primary action ground: ink, never gold or an area colour.",
-        "tonalRamp": ["#322a1b", "#5c4c2b", "#8a6f38", "#bb9441", "#c6aa70", "#d2c19e", "#e2dac8", "#f5f3ef"]
+        "purpose": "Primary action ground at night: mint, never apricot or an area colour.",
+        "tonalRamp": ["#000f0a", "#022c24", "#084e40", "#09725e", "#3c947f", "#70b5a2", "#a2d6c7", "#d4f8ed"]
       },
       "night-accent-fg": {
         "role": "primary",
-        "displayName": "Ink Key Text (night)",
-        "canonical": "#141a35",
+        "displayName": "Mint Key Text (night)",
+        "canonical": "#062120",
         "theme": "dark",
         "purpose": "Text on the primary action.",
-        "tonalRamp": ["#1c1f31", "#2d355a", "#3b4886", "#455ab6", "#7381c3", "#a0a9d0", "#c9cee1", "#eff0f5"]
+        "tonalRamp": ["#050d0d", "#1a2827", "#334645", "#4e6765", "#6e8887", "#94aaa9", "#bccdcc", "#e5f1f1"]
       },
       "night-gold": {
         "role": "primary",
-        "displayName": "Gold (night)",
-        "canonical": "#e2b45e",
+        "displayName": "Apricot (night)",
+        "canonical": "#e6ac78",
         "theme": "dark",
-        "purpose": "Ornament only: the current sidebar row edge, the night sheet rim. Never a state or text.",
-        "tonalRamp": ["#372b16", "#664e21", "#9b7226", "#d49827", "#d8ad5d", "#ddc393", "#e7dbc3", "#f7f4ee"]
+        "purpose": "Ornament only: the current sidebar row edge, the diamond before a menu title. Never a state or text.",
+        "tonalRamp": ["#150700", "#381e02", "#5d3811", "#855526", "#a87647", "#c79b75", "#e5c2a3", "#ffead9"]
       },
       "night-focus": {
         "role": "neutral",
-        "displayName": "Focus Blue (night)",
-        "canonical": "#a3b4f4",
+        "displayName": "Focus Teal (night)",
+        "canonical": "#86e0dc",
         "theme": "dark",
         "purpose": "Focus outlines, focused borders, selection.",
-        "tonalRamp": ["#141c39", "#1c2d6b", "#1f3aa2", "#1c45e0", "#5572e0", "#8e9fe2", "#c0c9ea", "#edeff7"]
+        "tonalRamp": ["#000e0e", "#012c2b", "#044c4b", "#116f6d", "#3e928f", "#72b3b0", "#a2d4d2", "#d5f6f4"]
       },
       "night-shell": {
         "role": "primary",
-        "displayName": "Dusk Shell (night)",
-        "canonical": "#0b1026",
+        "displayName": "Deep Tide Shell (night)",
+        "canonical": "#061415",
         "theme": "dark",
         "purpose": "Sidebar, phone tab bar and browser theme colour.",
-        "tonalRamp": ["#191e33", "#28325f", "#32448f", "#3952c2", "#6a7ccc", "#9aa5d6", "#c7cce4", "#eff0f6"]
+        "tonalRamp": ["#070c0d", "#1e2727", "#394545", "#556566", "#768687", "#9aa8a9", "#c1cccc", "#e9f0f1"]
       },
       "night-shell-2": {
         "role": "primary",
         "displayName": "Lit Shell Row (night)",
-        "canonical": "#1e2648",
+        "canonical": "#133031",
         "theme": "dark",
         "purpose": "Hover and current row in the shell.",
-        "tonalRamp": ["#1d2030", "#2f3758", "#3e4b83", "#4a5eb1", "#7684bf", "#a2aace", "#cacee0", "#f0f1f5"]
+        "tonalRamp": ["#050d0d", "#192829", "#314747", "#4c6768", "#6c8989", "#92abab", "#bacece", "#e4f2f2"]
       },
       "night-shell-fg": {
         "role": "primary",
         "displayName": "Shell Text (night)",
-        "canonical": "#ddd7e7",
+        "canonical": "#d3ebe5",
         "theme": "dark",
-        "purpose": "Text on the shell; New task key ground.",
-        "tonalRamp": ["#25202c", "#403750", "#5b4c75", "#765f9d", "#9585b1", "#b5abc5", "#d3cfdc", "#f2f1f4"]
+        "purpose": "Text and icons on the shell.",
+        "tonalRamp": ["#070d0b", "#1d2825", "#374642", "#536661", "#738782", "#98a9a5", "#bfcdc9", "#e7f1ee"]
       },
       "night-shell-muted": {
         "role": "primary",
         "displayName": "Shell Muted (night)",
-        "canonical": "#918caa",
+        "canonical": "#86a9a3",
         "theme": "dark",
         "purpose": "Group labels and idle icons on the shell.",
-        "tonalRamp": ["#24232a", "#3e3c4b", "#58546d", "#716b90", "#928ea8", "#b3b0c0", "#d2d1d9", "#f2f1f3"]
+        "tonalRamp": ["#040d0c", "#182926", "#304744", "#4a6863", "#6a8a84", "#91aca7", "#b9cecb", "#e4f2ef"]
+      },
+      "night-shell-strong": {
+        "role": "primary",
+        "displayName": "Shell Strong (night)",
+        "canonical": "#ffffff",
+        "theme": "dark",
+        "purpose": "The current row, the wordmark, hovered shell icons and labels.",
+        "tonalRamp": ["#0b0b0b", "#252525", "#424242", "#616161", "#828282", "#a5a5a5", "#c9c9c9", "#eeeeee"]
+      },
+      "night-scrim": {
+        "role": "neutral",
+        "displayName": "Tide Scrim (night)",
+        "canonical": "rgb(1 10 10 / 0.6)",
+        "theme": "dark",
+        "purpose": "Behind sheets, dialogs and the command palette.",
+        "tonalRamp": ["#080c0c", "#1f2727", "#394544", "#566564", "#768686", "#9ba8a8", "#c1cccb", "#e9f0f0"]
       },
       "night-seal-red": {
         "role": "tertiary",
@@ -354,15 +386,15 @@
         "canonical": "#f08a6c",
         "theme": "dark",
         "purpose": "Overdue (word and day head), missed, destructive, the now-line.",
-        "tonalRamp": ["#391c13", "#6c2d1b", "#a53b1c", "#e34618", "#e37453", "#e4a08c", "#ebc9c0", "#f7efed"]
+        "tonalRamp": ["#1c0300", "#431304", "#6d2a15", "#9a432a", "#bf654b", "#dc8e77", "#f7b8a5", "#fee9e3"]
       },
       "night-seal-red-fg": {
         "role": "tertiary",
         "displayName": "Seal Red Text (night)",
-        "canonical": "#141a35",
+        "canonical": "#0b1d1e",
         "theme": "dark",
         "purpose": "Text on seal red.",
-        "tonalRamp": ["#1c1f31", "#2d355a", "#3b4886", "#455ab6", "#7381c3", "#a0a9d0", "#c9cee1", "#eff0f5"]
+        "tonalRamp": ["#070c0d", "#1d2728", "#374546", "#536566", "#748788", "#98a9aa", "#bfcccd", "#e7f1f1"]
       },
       "night-warning": {
         "role": "tertiary",
@@ -370,23 +402,23 @@
         "canonical": "#ebb05a",
         "theme": "dark",
         "purpose": "Needs a look; why Save is off.",
-        "tonalRamp": ["#392a14", "#6b4b1c", "#a26d1f", "#df901c", "#e0a856", "#e2c08e", "#ead9c0", "#f7f3ed"]
+        "tonalRamp": ["#130900", "#342001", "#5a3b04", "#835702", "#aa7724", "#c89c5e", "#e6c393", "#feebd3"]
       },
       "night-success": {
         "role": "tertiary",
-        "displayName": "Teal (night)",
-        "canonical": "#72c8b1",
+        "displayName": "Leaf Green (night)",
+        "canonical": "#8bd49c",
         "theme": "dark",
         "purpose": "Saved, on time, target met.",
-        "tonalRamp": ["#1c312b", "#2d594e", "#3c8572", "#47b497", "#74c2ad", "#a0d0c3", "#cae1da", "#eff5f4"]
+        "tonalRamp": ["#001003", "#062d14", "#194e2a", "#2f7143", "#529363", "#7eb48a", "#abd6b4", "#dbf7e0"]
       },
       "night-info": {
         "role": "tertiary",
-        "displayName": "Info Slate (night)",
-        "canonical": "#a9b4d6",
+        "displayName": "Harbour Blue (night)",
+        "canonical": "#9cc4e2",
         "theme": "dark",
         "purpose": "Neutral notices.",
-        "tonalRamp": ["#1e222f", "#323a55", "#43517e", "#5167aa", "#7c8bba", "#a5aecb", "#ccd0de", "#f0f1f5"]
+        "tonalRamp": ["#030c14", "#142735", "#2b4558", "#44667e", "#6487a1", "#8ca9c0", "#b5cddf", "#e1f1fe"]
       },
       "night-area-work": {
         "role": "secondary",
@@ -394,7 +426,7 @@
         "canonical": "#9cadea",
         "theme": "dark",
         "purpose": "Area colour: Work (chips, the time-column rule, period ticks, section icon).",
-        "tonalRamp": ["#171e36", "#233164", "#2a4297", "#2d50cf", "#617ad4", "#95a4db", "#c4cbe6", "#eef0f6"]
+        "tonalRamp": ["#060a1a", "#1c233f", "#353f67", "#515e91", "#717fb5", "#96a3d1", "#bdc8ed", "#e9eefe"]
       },
       "night-area-self": {
         "role": "secondary",
@@ -402,7 +434,7 @@
         "canonical": "#a8cc89",
         "theme": "dark",
         "purpose": "Area colour: Self-Improvement (chips, the time-column rule, period ticks, section icon).",
-        "tonalRamp": ["#26301d", "#425730", "#5e823f", "#7aaf4c", "#98be78", "#b6cda3", "#d4e0cb", "#f2f5f0"]
+        "tonalRamp": ["#060e00", "#1a2b09", "#334a1c", "#4e6c32", "#6f8e53", "#94af7d", "#bcd2aa", "#e5f5d9"]
       },
       "night-area-personal": {
         "role": "secondary",
@@ -410,7 +442,7 @@
         "canonical": "#ec9d83",
         "theme": "dark",
         "purpose": "Area colour: Personal Life (chips, the time-column rule, period ticks, section icon).",
-        "tonalRamp": ["#381e15", "#68311f", "#9e4223", "#d94f22", "#dc7a5a", "#dfa491", "#e9cbc2", "#f7f0ee"]
+        "tonalRamp": ["#190501", "#3d190d", "#643221", "#8e4d37", "#b36e57", "#d19481", "#edbcac", "#ffe9e2"]
       },
       "night-area-misc": {
         "role": "secondary",
@@ -418,7 +450,7 @@
         "canonical": "#e6be6a",
         "theme": "dark",
         "purpose": "Area colour: Miscellaneous (chips, the time-column rule, period ticks, section icon).",
-        "tonalRamp": ["#372c15", "#675020", "#9c7625", "#d79d25", "#dab15c", "#dec692", "#e8dcc2", "#f7f4ee"]
+        "tonalRamp": ["#110a00", "#312202", "#543e05", "#7b5c05", "#9f7d2e", "#bea164", "#dec697", "#fdedcd"]
       }
     },
     "typographyMeta": {
@@ -450,55 +482,70 @@
     "shadows": [
       {
         "name": "sheet",
-        "value": "0 2px 4px rgb(38 32 44 / 0.1), 0 18px 48px -12px rgb(30 24 50 / 0.45)",
+        "value": "0 2px 4px rgb(12 52 48 / 0.06), 0 18px 48px -12px rgb(10 70 62 / 0.3)",
         "purpose": "The floating page from 768px (--sheet-shadow, day). Removed in Plain view."
       },
       {
         "name": "sheet-night",
-        "value": "0 0 0 1px rgb(226 180 94 / 0.16), 0 2px 4px rgb(0 0 0 / 0.25), 0 18px 48px -12px rgb(0 0 0 / 0.6)",
-        "purpose": "The floating page at night, with a faint gold rim. Removed in Plain view."
+        "value": "0 0 0 1px rgb(125 220 195 / 0.12), 0 2px 4px rgb(0 0 0 / 0.25), 0 18px 48px -12px rgb(0 0 0 / 0.6)",
+        "purpose": "The floating page at night, with a faint mint rim. Removed in Plain view."
       },
       {
         "name": "xs",
-        "value": "0 1px 2px rgb(38 32 44 / 0.08)",
-        "purpose": "Key lift: the selected segmented key, with a 1px strong-rule ring."
+        "value": "0 1px 2px rgb(12 52 48 / 0.07)",
+        "purpose": "Key lift: the selected segmented key (with a 1px strong-rule ring) and the sidebar New task key."
       },
       {
         "name": "sm",
-        "value": "0 1px 3px rgb(38 32 44 / 0.1), 0 4px 12px -6px rgb(38 32 44 / 0.12)",
-        "purpose": "Panel (Card) at rest."
+        "value": "0 1px 3px rgb(12 52 48 / 0.08), 0 4px 12px -6px rgb(12 52 48 / 0.12)",
+        "purpose": "Panel (Card) at rest; the phone tab bar New task key."
       },
       {
         "name": "md",
-        "value": "0 4px 12px -2px rgb(38 32 44 / 0.16)",
-        "purpose": "Scale step; rarely used."
+        "value": "0 4px 12px -2px rgb(12 52 48 / 0.14)",
+        "purpose": "Scale step; labels on the world map."
       },
       {
         "name": "lg",
-        "value": "0 10px 24px -6px rgb(38 32 44 / 0.22)",
+        "value": "0 10px 24px -6px rgb(12 52 48 / 0.2)",
         "purpose": "Scale step; rarely used."
       },
       {
         "name": "xl",
-        "value": "0 14px 32px -8px rgb(30 24 50 / 0.32)",
-        "purpose": "Floating: menus, popovers, toasts, the reminder stack."
+        "value": "0 14px 32px -8px rgb(8 48 44 / 0.28)",
+        "purpose": "Floating: menus, popovers, toasts (tinted rgb(4 32 30 / 0.3)), the reminder stack."
       },
       {
         "name": "2xl",
-        "value": "0 22px 52px -12px rgb(30 24 50 / 0.45)",
-        "purpose": "Modal: sheets, dialogs, palette, over a black/50 scrim."
+        "value": "0 22px 52px -12px rgb(8 48 44 / 0.4)",
+        "purpose": "Modal: sheets, dialogs, palette, over the tide scrim."
       }
     ],
     "backdrops": [
       {
         "name": "sky-day",
-        "value": "linear-gradient(180deg, #3b4870 0%, #6d6390 38%, #9c7fa0 62%, #e7a98a 88%, #f6cf9a 100%)",
-        "purpose": "Dusk sky behind the sheet from 768px (--sky)."
+        "value": "radial-gradient(120% 70% at 85% 100%, rgb(250 214 176 / 0.55) 0%, transparent 60%), linear-gradient(180deg, #9fd8ce 0%, #c4e9e1 34%, #e1f4ee 68%, #f5f2e6 100%)",
+        "purpose": "Morning sky behind the sheet from 768px (--sky): sea-glass to warm sand, an apricot glow low on the right."
       },
       {
         "name": "sky-night",
-        "value": "linear-gradient(180deg, #0e1530 0%, #1d2a4f 100%)",
-        "purpose": "Night sky behind the sheet."
+        "value": "radial-gradient(90% 60% at 80% 100%, rgb(125 220 195 / 0.12) 0%, transparent 65%), linear-gradient(180deg, #041011 0%, #0b2324 55%, #113131 100%)",
+        "purpose": "Deep-sea night sky behind the sheet, with a faint mint glow."
+      },
+      {
+        "name": "shell-sheen",
+        "value": "linear-gradient(180deg, #e9f7f2 0%, #dcf0ea 55%, #d4ece5 100%)",
+        "purpose": "Soft sheen over the pale mint sidebar (--shell-sheen)."
+      },
+      {
+        "name": "shell-sheen-night",
+        "value": "linear-gradient(180deg, #082021 0%, #061617 60%, #051213 100%)",
+        "purpose": "The same sheen at night."
+      },
+      {
+        "name": "scrim",
+        "value": "rgb(4 32 30 / 0.42); night rgb(1 10 10 / 0.6)",
+        "purpose": "Behind sheets, dialogs and the command palette (--scrim)."
       },
       {
         "name": "plain",
@@ -576,12 +623,12 @@
       }
     ],
     "layout": {
-      "sidebar": "236px default, resizable 200 to 420px; 64px icon rail below 1024px or when collapsed",
+      "sidebar": "236px default, resizable 200 to 420px; 64px icon rail below 1024px or when collapsed; pale mint shell under the shell sheen",
       "realmSheet": "from 768px: width calc(100% - 2rem), margin-block 1rem, radius 18px, min-height 100dvh - 2rem, --sheet-shadow",
       "readingPage": "max 1040px, centred",
       "widePage": "max 1600px (Calendar, lists and boards, Analytics)",
       "gutter": "16px phone, 32px from 768px",
-      "tabBar": "64px, solid shell, no blur",
+      "tabBar": "64px, solid shell, no blur; the current tab in deep teal, a deep-teal New task key in the centre",
       "timeColumn": "64px per task row; right rule 2px in the area colour",
       "timeAxis": "08:00 to 21:00 (stretches), 34px lanes, items under 75 minutes draw as a tick",
       "reminders": "stack floats bottom right; page reserves its height through --reminders-h"
@@ -593,9 +640,9 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "The one ink action per view; never gold.",
+      "description": "The one deep-teal action per view (mint at night); never apricot.",
       "html": "<button class=\"ds-btn-primary\">New habit</button>",
-      "css": ".ds-btn-primary { display:inline-flex; align-items:center; gap:8px; height:40px; padding:0 16px; border:0; border-radius:10px; background:var(--accent,#26202c); color:var(--accent-fg,#fcf7ec); font:500 14px/1 \"Alegreya Sans\",system-ui,sans-serif; cursor:pointer; transition:background-color 150ms, transform 150ms; } .ds-btn-primary:hover { background:color-mix(in srgb, var(--accent,#26202c) 88%, transparent); } .ds-btn-primary:active { background:color-mix(in srgb, var(--accent,#26202c) 80%, transparent); transform:scale(0.97); } .ds-btn-primary:focus-visible { outline:2px solid var(--focus,#4058a8); outline-offset:2px; }"
+      "css": ".ds-btn-primary { display:inline-flex; align-items:center; gap:8px; height:40px; padding:0 16px; border:0; border-radius:10px; background:var(--accent,#0b6e66); color:var(--accent-fg,#f3fffb); font:500 14px/1 \"Alegreya Sans\",system-ui,sans-serif; cursor:pointer; transition:background-color 150ms, transform 150ms; } .ds-btn-primary:hover { background:color-mix(in srgb, var(--accent,#0b6e66) 88%, transparent); } .ds-btn-primary:active { background:color-mix(in srgb, var(--accent,#0b6e66) 80%, transparent); transform:scale(0.97); } .ds-btn-primary:focus-visible { outline:2px solid var(--focus,#0a7f8c); outline-offset:2px; }"
     },
     {
       "name": "Secondary Button",
@@ -603,7 +650,7 @@
       "refersTo": "button-secondary",
       "description": "The default button: a ruled key on the surface.",
       "html": "<button class=\"ds-btn-secondary\">Cancel</button>",
-      "css": ".ds-btn-secondary { display:inline-flex; align-items:center; height:40px; padding:0 16px; border:1px solid var(--line-strong,#8c7e6c); border-radius:10px; background:var(--surface,#fffcf5); color:var(--fg,#26202c); font:500 14px/1 \"Alegreya Sans\",system-ui,sans-serif; cursor:pointer; transition:background-color 150ms, transform 150ms; } .ds-btn-secondary:hover { background:var(--surface-2,#f3e9d4); } .ds-btn-secondary:active { transform:scale(0.97); } .ds-btn-secondary:focus-visible { outline:2px solid var(--focus,#4058a8); outline-offset:2px; }"
+      "css": ".ds-btn-secondary { display:inline-flex; align-items:center; height:40px; padding:0 16px; border:1px solid var(--line-strong,#6a8b85); border-radius:10px; background:var(--surface,#ffffff); color:var(--fg,#0f2d2b); font:500 14px/1 \"Alegreya Sans\",system-ui,sans-serif; cursor:pointer; transition:background-color 150ms, transform 150ms; } .ds-btn-secondary:hover { background:var(--surface-2,#e6f3ef); } .ds-btn-secondary:active { transform:scale(0.97); } .ds-btn-secondary:focus-visible { outline:2px solid var(--focus,#0a7f8c); outline-offset:2px; }"
     },
     {
       "name": "Ghost Button",
@@ -611,15 +658,15 @@
       "refersTo": "button-ghost",
       "description": "Quiet actions in block heads and rows.",
       "html": "<button class=\"ds-btn-ghost\">Show</button>",
-      "css": ".ds-btn-ghost { display:inline-flex; align-items:center; height:32px; padding:0 10px; border:0; border-radius:8px; background:transparent; color:var(--muted,#675b63); font:500 12px/1 \"Alegreya Sans\",system-ui,sans-serif; cursor:pointer; transition:background-color 150ms, color 150ms; } .ds-btn-ghost:hover { background:var(--surface-2,#f3e9d4); color:var(--fg,#26202c); } .ds-btn-ghost:focus-visible { outline:2px solid var(--focus,#4058a8); outline-offset:2px; }"
+      "css": ".ds-btn-ghost { display:inline-flex; align-items:center; height:32px; padding:0 10px; border:0; border-radius:8px; background:transparent; color:var(--muted,#4c6b67); font:500 12px/1 \"Alegreya Sans\",system-ui,sans-serif; cursor:pointer; transition:background-color 150ms, color 150ms; } .ds-btn-ghost:hover { background:var(--surface-2,#e6f3ef); color:var(--fg,#0f2d2b); } .ds-btn-ghost:focus-visible { outline:2px solid var(--focus,#0a7f8c); outline-offset:2px; }"
     },
     {
       "name": "Text Input",
       "kind": "input",
       "refersTo": "input",
-      "description": "A ruled box with 8px corners; focus turns the border blue with a 1px ring.",
+      "description": "A ruled box with 8px corners; focus turns the border focus teal with a 1px ring.",
       "html": "<input class=\"ds-input\" placeholder=\"Task title\" />",
-      "css": ".ds-input { width:100%; height:40px; padding:0 12px; border:1px solid var(--line-strong,#8c7e6c); border-radius:8px; background:var(--surface,#fffcf5); color:var(--fg,#26202c); font:400 14px \"Alegreya Sans\",system-ui,sans-serif; } .ds-input::placeholder { color:var(--muted,#675b63); } .ds-input:focus { outline:none; border-color:var(--focus,#4058a8); box-shadow:0 0 0 1px var(--focus,#4058a8); } .ds-input[aria-invalid=\"true\"] { border-color:var(--danger,#b4442f); }"
+      "css": ".ds-input { width:100%; height:40px; padding:0 12px; border:1px solid var(--line-strong,#6a8b85); border-radius:8px; background:var(--surface,#ffffff); color:var(--fg,#0f2d2b); font:400 14px \"Alegreya Sans\",system-ui,sans-serif; } .ds-input::placeholder { color:var(--muted,#4c6b67); } .ds-input:focus { outline:none; border-color:var(--focus,#0a7f8c); box-shadow:0 0 0 1px var(--focus,#0a7f8c); } .ds-input[aria-invalid=\"true\"] { border-color:var(--danger,#b03f2b); }"
     },
     {
       "name": "Badge",
@@ -627,7 +674,7 @@
       "refersTo": "badge",
       "description": "An outlined label; the word carries the meaning.",
       "html": "<span class=\"ds-badge\">Private</span> <span class=\"ds-badge ds-badge-danger\">Overdue</span>",
-      "css": ".ds-badge { display:inline-flex; align-items:center; height:20px; padding:0 6px; border:1px solid var(--line-strong,#8c7e6c); border-radius:5px; color:var(--muted,#675b63); font:700 11.5px/1 \"Alegreya Sans\",system-ui,sans-serif; white-space:nowrap; } .ds-badge-danger { color:var(--danger,#b4442f); border-color:color-mix(in srgb, var(--danger,#b4442f) 50%, transparent); }"
+      "css": ".ds-badge { display:inline-flex; align-items:center; height:20px; padding:0 6px; border:1px solid var(--line-strong,#6a8b85); border-radius:5px; color:var(--muted,#4c6b67); font:700 11.5px/1 \"Alegreya Sans\",system-ui,sans-serif; white-space:nowrap; } .ds-badge-danger { color:var(--danger,#b03f2b); border-color:color-mix(in srgb, var(--danger,#b03f2b) 50%, transparent); }"
     },
     {
       "name": "Segmented Control",
@@ -635,31 +682,31 @@
       "refersTo": "segmented-on",
       "description": "Every pick-one switch, the Backdrop setting (Realm / Plain) included.",
       "html": "<div class=\"ds-seg\" role=\"radiogroup\"><button class=\"ds-seg-key\" aria-checked=\"true\">Realm</button><button class=\"ds-seg-key\" aria-checked=\"false\">Plain</button></div>",
-      "css": ".ds-seg { display:inline-flex; gap:2px; padding:2px; border-radius:8px; background:var(--surface-2,#f3e9d4); } .ds-seg-key { height:28px; padding:0 12px; border:0; border-radius:8px; background:transparent; color:var(--muted,#675b63); font:500 12px/1 \"Alegreya Sans\",system-ui,sans-serif; cursor:pointer; transition:color 150ms; } .ds-seg-key:hover { color:var(--fg,#26202c); } .ds-seg-key[aria-checked=\"true\"] { background:var(--surface,#fffcf5); color:var(--fg,#26202c); box-shadow:0 0 0 1px var(--line-strong,#8c7e6c), 0 1px 2px rgb(38 32 44 / 0.08); } .ds-seg-key:focus-visible { outline:2px solid var(--focus,#4058a8); outline-offset:2px; }"
+      "css": ".ds-seg { display:inline-flex; gap:2px; padding:2px; border-radius:8px; background:var(--surface-2,#e6f3ef); } .ds-seg-key { height:28px; padding:0 12px; border:0; border-radius:8px; background:transparent; color:var(--muted,#4c6b67); font:500 12px/1 \"Alegreya Sans\",system-ui,sans-serif; cursor:pointer; transition:color 150ms; } .ds-seg-key:hover { color:var(--fg,#0f2d2b); } .ds-seg-key[aria-checked=\"true\"] { background:var(--surface,#ffffff); color:var(--fg,#0f2d2b); box-shadow:0 0 0 1px var(--line-strong,#6a8b85), 0 1px 2px rgb(12 52 48 / 0.07); } .ds-seg-key:focus-visible { outline:2px solid var(--focus,#0a7f8c); outline-offset:2px; }"
     },
     {
       "name": "Sidebar Navigation",
       "kind": "nav",
       "refersTo": "nav-item-active",
-      "description": "The dusk shell: a lit row edged in faint gold for the current screen, soft-square area chips for sections.",
-      "html": "<nav class=\"ds-nav\"><button class=\"ds-nav-new\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\"><path d=\"M12 5v14M5 12h14\"/></svg>New task</button><a class=\"ds-nav-item ds-nav-on\">Today</a><a class=\"ds-nav-item\">Tasks</a><div class=\"ds-nav-label\">Sections</div><a class=\"ds-nav-item\"><span class=\"ds-chip\" style=\"background:#4f62a0\"></span>Work</a><a class=\"ds-nav-item\"><span class=\"ds-chip\" style=\"background:#557a3c\"></span>Self</a></nav>",
-      "css": ".ds-nav { width:236px; padding:12px; background:var(--shell,#2c3358); color:var(--shell-fg,#ebe6f0); font:400 13.5px \"Alegreya Sans\",system-ui,sans-serif; display:flex; flex-direction:column; gap:2px; } .ds-nav-new { display:flex; align-items:center; gap:8px; height:36px; padding:0 12px; margin-bottom:8px; border:0; border-radius:8px; background:var(--shell-fg,#ebe6f0); color:var(--shell,#2c3358); font:700 14px \"Alegreya Sans\",system-ui,sans-serif; cursor:pointer; transition:background-color 150ms; } .ds-nav-new:hover { background:#fff; } .ds-nav-item { display:flex; align-items:center; gap:10px; min-height:32px; padding:0 10px; border-radius:8px; color:var(--shell-fg,#ebe6f0); text-decoration:none; cursor:pointer; transition:background-color 150ms, color 150ms; } .ds-nav-item:hover { background:color-mix(in srgb, var(--shell-2,#414a7a) 70%, transparent); color:#fff; } .ds-nav-on { background:var(--shell-2,#414a7a); color:#fff; font-weight:700; box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--gold,#c08a2e) 55%, transparent); } .ds-nav-label { padding:16px 10px 4px; color:var(--shell-muted,#aaa5c2); font-size:12px; font-weight:700; } .ds-chip { width:8px; height:8px; margin:0 5px; border-radius:3px; flex-shrink:0; }"
+      "description": "The pale mint shell: a lit row in shell-strong text edged in faint apricot for the current screen, a deep-teal New task key, soft-square area chips for sections.",
+      "html": "<nav class=\"ds-nav\"><button class=\"ds-nav-new\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\"><path d=\"M12 5v14M5 12h14\"/></svg>New task</button><a class=\"ds-nav-item ds-nav-on\">Today</a><a class=\"ds-nav-item\">Tasks</a><div class=\"ds-nav-label\">Sections</div><a class=\"ds-nav-item\"><span class=\"ds-chip\" style=\"background:#4a5fa3\"></span>Work</a><a class=\"ds-nav-item\"><span class=\"ds-chip\" style=\"background:#4f7a37\"></span>Self</a></nav>",
+      "css": ".ds-nav { width:236px; padding:12px; background:var(--shell,#e2f2ed); background-image:var(--shell-sheen,linear-gradient(180deg,#e9f7f2 0%,#dcf0ea 55%,#d4ece5 100%)); color:var(--shell-fg,#173b37); font:400 13.5px \"Alegreya Sans\",system-ui,sans-serif; display:flex; flex-direction:column; gap:2px; } .ds-nav-new { display:flex; align-items:center; gap:8px; height:36px; padding:0 12px; margin-bottom:8px; border:0; border-radius:8px; background:var(--accent,#0b6e66); color:var(--accent-fg,#f3fffb); font:700 14px \"Alegreya Sans\",system-ui,sans-serif; box-shadow:0 1px 2px rgb(12 52 48 / 0.07); cursor:pointer; transition:background-color 150ms; } .ds-nav-new:hover { background:color-mix(in srgb, var(--accent,#0b6e66) 90%, transparent); } .ds-nav-item { display:flex; align-items:center; gap:10px; min-height:32px; padding:0 10px; border-radius:8px; color:var(--shell-fg,#173b37); text-decoration:none; cursor:pointer; transition:background-color 150ms, color 150ms; } .ds-nav-item:hover { background:color-mix(in srgb, var(--shell-2,#cde8e0) 70%, transparent); color:var(--shell-strong,#062420); } .ds-nav-on { background:var(--shell-2,#cde8e0); color:var(--shell-strong,#062420); font-weight:700; box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--gold,#d08a55) 55%, transparent); } .ds-nav-label { padding:16px 10px 4px; color:var(--shell-muted,#466762); font-size:12px; font-weight:700; } .ds-chip { width:8px; height:8px; margin:0 5px; border-radius:3px; flex-shrink:0; }"
     },
     {
       "name": "Realm Sheet and Page Head",
       "kind": "custom",
       "refersTo": "sheet",
-      "description": "From 768px the page is a parchment sheet over the dusk sky; the Alegreya title sits over a 2px ink rule, a block head over the strong rule.",
+      "description": "From 768px the page is a mint-white sheet over the morning sky; the Alegreya title sits over a 2px ink rule, a block head over the strong rule.",
       "html": "<div class=\"ds-sky\"><div class=\"ds-sheet\"><header><h1 class=\"ds-h1\">Good morning</h1><p class=\"ds-sub\">Tuesday 8 December</p></header><div class=\"ds-block\"><h2 class=\"ds-h2\">This week’s priorities</h2><span class=\"ds-act\">Edit</span></div><div class=\"ds-row\">Finish chapter 3 draft</div></div></div>",
-      "css": ".ds-sky { padding:16px; background:var(--sky,linear-gradient(180deg,#3b4870 0%,#6d6390 38%,#9c7fa0 62%,#e7a98a 88%,#f6cf9a 100%)); } .ds-sheet { padding:32px; border-radius:18px; background:var(--bg,#fcf7ec); box-shadow:var(--sheet-shadow,0 2px 4px rgb(38 32 44 / 0.1), 0 18px 48px -12px rgb(30 24 50 / 0.45)); color:var(--fg,#26202c); font-family:\"Alegreya Sans\",system-ui,sans-serif; font-variant-numeric:lining-nums tabular-nums; } .ds-h1 { display:inline-block; margin:0; padding-bottom:8px; border-bottom:2px solid var(--fg,#26202c); font:700 24px/1.2 \"Alegreya Variable\",Alegreya,Georgia,serif; letter-spacing:-0.01em; } .ds-sub { margin:8px 0 24px; color:var(--muted,#675b63); font-size:14px; } .ds-block { display:flex; align-items:baseline; gap:8px; margin:16px 0 8px; padding-bottom:6px; border-bottom:1px solid var(--line-strong,#8c7e6c); } .ds-h2 { margin:0; font:700 15px/1.4 \"Alegreya Variable\",Alegreya,Georgia,serif; } .ds-act { margin-left:auto; font-size:12.5px; color:var(--muted,#675b63); } .ds-row { padding:10px 0; border-bottom:1px solid var(--line,#e5d8bd); font-size:14px; }"
+      "css": ".ds-sky { padding:16px; background:var(--sky,radial-gradient(120% 70% at 85% 100%,rgb(250 214 176 / 0.55) 0%,transparent 60%),linear-gradient(180deg,#9fd8ce 0%,#c4e9e1 34%,#e1f4ee 68%,#f5f2e6 100%)); } .ds-sheet { padding:32px; border-radius:18px; background:var(--bg,#f6fbf9); box-shadow:var(--sheet-shadow,0 2px 4px rgb(12 52 48 / 0.06), 0 18px 48px -12px rgb(10 70 62 / 0.3)); color:var(--fg,#0f2d2b); font-family:\"Alegreya Sans\",system-ui,sans-serif; font-variant-numeric:lining-nums tabular-nums; } .ds-h1 { display:inline-block; margin:0; padding-bottom:8px; border-bottom:2px solid var(--fg,#0f2d2b); font:700 24px/1.2 \"Alegreya Variable\",Alegreya,Georgia,serif; letter-spacing:-0.01em; } .ds-sub { margin:8px 0 24px; color:var(--muted,#4c6b67); font-size:14px; } .ds-block { display:flex; align-items:baseline; gap:8px; margin:16px 0 8px; padding-bottom:6px; border-bottom:1px solid var(--line-strong,#6a8b85); } .ds-h2 { margin:0; font:700 15px/1.4 \"Alegreya Variable\",Alegreya,Georgia,serif; } .ds-act { margin-left:auto; font-size:12.5px; color:var(--muted,#4c6b67); } .ds-row { padding:10px 0; border-bottom:1px solid var(--line,#d3e6e0); font-size:14px; }"
     },
     {
       "name": "Task Row",
       "kind": "custom",
       "refersTo": "time-cell",
       "description": "A 64px time column closed by an area-coloured rule, the check, then title and meta.",
-      "html": "<ul class=\"ds-tasks\"><li class=\"ds-task\"><span class=\"ds-time ds-timed\">14:00<i style=\"background:#4f62a0\"></i></span><button class=\"ds-check\" aria-label=\"Complete\"></button><span class=\"ds-title\">Adviser meeting</span></li><li class=\"ds-task\"><span class=\"ds-time\">Mon 7<i style=\"background:#b0573e\"></i></span><button class=\"ds-check\" aria-label=\"Complete\"></button><span class=\"ds-body\"><span class=\"ds-title\">Call the landlord</span><span class=\"ds-late\">Overdue</span></span></li></ul>",
-      "css": ".ds-tasks { list-style:none; margin:0; padding:0; font-family:\"Alegreya Sans\",system-ui,sans-serif; font-variant-numeric:lining-nums tabular-nums; color:var(--fg,#26202c); } .ds-task { display:flex; align-items:flex-start; gap:12px; padding:10px 0; border-bottom:1px solid var(--line,#e5d8bd); } .ds-time { position:relative; flex:0 0 64px; align-self:stretch; padding-right:10px; font-size:12.5px; color:var(--muted,#675b63); } .ds-timed { color:var(--fg,#26202c); font-weight:700; } .ds-time i { position:absolute; top:2px; bottom:2px; right:0; width:2px; } .ds-check { flex-shrink:0; width:20px; height:20px; border:2px solid var(--fg-2,#463b4a); border-radius:5px; background:transparent; cursor:pointer; } .ds-check:focus-visible { outline:2px solid var(--focus,#4058a8); outline-offset:2px; } .ds-body { display:flex; flex-direction:column; gap:2px; } .ds-title { font-size:14px; } .ds-late { font-size:12.5px; color:var(--danger,#b4442f); font-weight:500; }"
+      "html": "<ul class=\"ds-tasks\"><li class=\"ds-task\"><span class=\"ds-time ds-timed\">14:00<i style=\"background:#4a5fa3\"></i></span><button class=\"ds-check\" aria-label=\"Complete\"></button><span class=\"ds-title\">Adviser meeting</span></li><li class=\"ds-task\"><span class=\"ds-time\">Mon 7<i style=\"background:#b0533a\"></i></span><button class=\"ds-check\" aria-label=\"Complete\"></button><span class=\"ds-body\"><span class=\"ds-title\">Call the landlord</span><span class=\"ds-late\">Overdue</span></span></li></ul>",
+      "css": ".ds-tasks { list-style:none; margin:0; padding:0; font-family:\"Alegreya Sans\",system-ui,sans-serif; font-variant-numeric:lining-nums tabular-nums; color:var(--fg,#0f2d2b); } .ds-task { display:flex; align-items:flex-start; gap:12px; padding:10px 0; border-bottom:1px solid var(--line,#d3e6e0); } .ds-time { position:relative; flex:0 0 64px; align-self:stretch; padding-right:10px; font-size:12.5px; color:var(--muted,#4c6b67); } .ds-timed { color:var(--fg,#0f2d2b); font-weight:700; } .ds-time i { position:absolute; top:2px; bottom:2px; right:0; width:2px; } .ds-check { flex-shrink:0; width:20px; height:20px; border:2px solid var(--fg-2,#2a4946); border-radius:5px; background:transparent; cursor:pointer; } .ds-check:focus-visible { outline:2px solid var(--focus,#0a7f8c); outline-offset:2px; } .ds-body { display:flex; flex-direction:column; gap:2px; } .ds-title { font-size:14px; } .ds-late { font-size:12.5px; color:var(--danger,#b03f2b); font-weight:500; }"
     },
     {
       "name": "Register Marks",
@@ -667,19 +714,19 @@
       "refersTo": "badge",
       "description": "One shape per habit state, readable without colour; done is an ink tick.",
       "html": "<div class=\"ds-reg\"><span class=\"ds-cell\" title=\"Done\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\"/></svg></span><span class=\"ds-cell ds-mute\" title=\"Skipped\">S</span><span class=\"ds-cell ds-mute\" title=\"Rest day\">R</span><span class=\"ds-cell ds-miss\" title=\"Missed\">–</span><span class=\"ds-cell\" title=\"Due\"><span class=\"ds-ring\"></span></span><span class=\"ds-cell\" title=\"Not yet\"></span></div>",
-      "css": ".ds-reg { display:flex; gap:6px; font:700 13px \"Alegreya Sans\",system-ui,sans-serif; } .ds-cell { display:grid; place-items:center; width:36px; height:36px; border:1px solid var(--line-strong,#8c7e6c); border-radius:5px; color:var(--fg,#26202c); background:var(--surface,#fffcf5); } .ds-mute { color:var(--muted,#675b63); } .ds-miss { color:var(--danger,#b4442f); } .ds-ring { width:14px; height:14px; border:1.5px solid var(--muted,#675b63); border-radius:50%; }"
+      "css": ".ds-reg { display:flex; gap:6px; font:700 13px \"Alegreya Sans\",system-ui,sans-serif; } .ds-cell { display:grid; place-items:center; width:36px; height:36px; border:1px solid var(--line-strong,#6a8b85); border-radius:5px; color:var(--fg,#0f2d2b); background:var(--surface,#ffffff); } .ds-mute { color:var(--muted,#4c6b67); } .ds-miss { color:var(--danger,#b03f2b); } .ds-ring { width:14px; height:14px; border:1.5px solid var(--muted,#4c6b67); border-radius:50%; }"
     }
   ],
   "narrative": {
     "northStar": "The Realm",
-    "overview": "Personal OS is becoming an indie painted world: a floating island at dusk, drawn in code, where the owner's areas of life are regions and their modules are buildings. What ships today is only the first stage, R1: the Realm's tokens and type. The page is a cream parchment sheet in plum-black ink. From 768px it floats over a dusk sky with soft corners and a warm, diffuse shadow, like a panel in a calm strategy game. At night the sheet turns deep indigo under a night sky and the ink turns cream. The shell (sidebar on desktop, tab bar on the phone) is the deep dusk at the top of that sky. Gold is the ornament, seal red is danger.\n\nThe layouts are the ones the Timetable built, and they still hold. Every task row has its time column ruled in its area colour, the day's periods sit on a time axis, and habits sit in a register where each day is marked, not filled. Pages divide by block heads and rules; bordered panels hold one object or a table. Titles are set in Alegreya, a storybook serif; everything you read and tap is in its sans sibling, Alegreya Sans, with tabular figures. The fantasy lives in the world behind the page; the panels stay calm and readable. Plain view (Settings, General, Appearance, Backdrop) removes the sky and the sheet's shadow and leaves the same app, fully usable.\n\nMotion only answers an action, exits are faster than entrances, and reduced motion is honoured. There is no backdrop blur anywhere.\n\nNot shipped yet, so not part of this system: the key registry and overlay menus (R2), the world map (R3), building interiors (R4), the remaining menus (R5), progression (R6), and the phone, night and polish pass (R7). See `docs/proposals/RPG_WORLD.md`. Record them here only when they ship.",
+    "overview": "Personal OS is becoming an indie painted world: a floating island, drawn in code, where the owner's areas of life are regions and their modules are buildings. What ships today is only the first stage, R1: the Realm's tokens and type. The palette is Tidewater, and light is the default theme. By day the page is a mint-white sheet in deep-teal ink. From 768px it floats over a morning sky that runs from sea-glass at the top to warm sand at the horizon, with a soft apricot glow low on the right, on soft corners and a diffuse, teal-tinted shadow, like a panel in a calm strategy game. The shell (sidebar on desktop, tab bar on the phone) is pale mint with a faint sheen. The primary action is deep teal, apricot is the ornament, seal red is danger. At night the world turns to deep tide water: a dark teal sheet with mint-white text, a mint key, and a faint mint rim around the sheet under a deep-sea sky.\n\nThe layouts are the ones the Timetable built, and they still hold. Every task row has its time column ruled in its area colour, the day's periods sit on a time axis, and habits sit in a register where each day is marked, not filled. Pages divide by block heads and rules; bordered panels hold one object or a table. Titles are set in Alegreya, a storybook serif; everything you read and tap is in its sans sibling, Alegreya Sans, with tabular figures. The fantasy lives in the world behind the page; the panels stay calm and readable. Plain view (Settings, General, Appearance, Backdrop) removes the sky and the sheet's shadow and leaves the same app, fully usable.\n\nMotion only answers an action, exits are faster than entrances, and reduced motion is honoured. There is no backdrop blur anywhere.\n\nNot shipped yet, so not part of this system: the key registry and overlay menus (R2), the world map (R3), building interiors (R4), the remaining menus (R5), progression (R6), and the phone, night and polish pass (R7). See `docs/proposals/RPG_WORLD.md`. Record them here only when they ship.",
     "keyCharacteristics": [
-      "A parchment sheet in ink, floating over a dusk sky from 768px",
-      "Night: indigo panels and cream ink under a night sky",
+      "A mint-white sheet in deep-teal ink, floating over a sea-glass-to-sand morning sky from 768px; light is the default",
+      "Night: deep tide-teal panels and mint-white text under a deep-sea sky",
       "Alegreya for titles, Alegreya Sans for everything else, tabular figures everywhere",
-      "Soft corners (8px controls, 14px panels, 18px sheets) and warm, diffuse shadows",
+      "Soft corners (8px controls, 14px panels, 18px sheets) and diffuse, teal-tinted shadows",
       "Colour means life area; status is a mark or a word first",
-      "Done is an ink tick; the primary action is ink; gold is only ornament",
+      "Done is an ink tick; the primary action is deep teal (mint at night); apricot is only ornament",
       "Plain view always leaves the whole app usable",
       "Phone targets of at least 44px; denser pointer sizes from 768px"
     ],
@@ -696,12 +743,12 @@
       },
       {
         "name": "The Ink Key Rule",
-        "body": "The primary action stays ink on the sheet (cream on indigo at night). It never turns gold or takes an area colour.",
+        "body": "The primary action is deep teal on the sheet (mint with deep-teal text at night): every primary button and the New task key in the sidebar and the phone tab bar. It never turns apricot or takes an area colour.",
         "section": "colors"
       },
       {
-        "name": "The Gold Is Ornament Rule",
-        "body": "Gold edges, rims and decorates. It never carries a state, a count, a warning or text. If removing the gold would lose information, the design is wrong.",
+        "name": "The Apricot Is Ornament Rule",
+        "body": "Apricot (the `gold` token, which keeps its old name) edges and decorates: the current sidebar row's inset ring, the small diamond before a menu title. It never carries a state, a count, a warning or text. If removing the apricot would lose information, the design is wrong.",
         "section": "colors"
       },
       {
@@ -721,7 +768,7 @@
       },
       {
         "name": "The Floating Sheet Rule",
-        "body": "The page is one parchment sheet over the world. Inside it, separate with a rule first, a panel second, and a strong shadow only when a thing actually floats.",
+        "body": "The page is one mint sheet over the world. Inside it, separate with a rule first, a panel second, and a strong shadow only when a thing actually floats.",
         "section": "elevation"
       },
       {
@@ -737,18 +784,18 @@
       "**Do** give every task row its time column, closed by a rule in its area colour.",
       "**Do** show area with a soft-square chip or a thin rule, and status with a mark or word first.",
       "**Do** mark done with the ink tick, and give every register state its own shape.",
-      "**Do** keep the primary action ink, and keep gold to edges, rims and ornament.",
+      "**Do** keep the primary action deep teal (mint at night), and keep apricot to edges and ornament.",
       "**Do** check every screen in Plain view, by day and by night; it must work without the sky.",
       "**Do** keep phone targets at 44px or more, and let controls tighten only from 768px.",
       "**Do** animate only in answer to an action, with exits faster than entrances, and respect reduced motion."
     ],
     "donts": [
-      "**Don't** use gold for a state, a count, a warning or text.",
+      "**Don't** use apricot (the `gold` token) for a state, a count, a warning or text.",
       "**Don't** use an area colour to mean status, or fill a surface with it.",
       "**Don't** fill done items green or let colour alone carry a state.",
       "**Don't** put information in the sky or the sheet shadow; Plain view removes both.",
       "**Don't** set controls, rows or figure columns in the serif, or add a third title size.",
-      "**Don't** use backdrop blur or hard offset shadows; shadows are warm, soft and plum-tinted.",
+      "**Don't** use backdrop blur or hard offset shadows; shadows are soft, diffuse and teal-tinted, and scrims are tide water, never plain black.",
       "**Don't** wrap every block in a card or stack panels into a dashboard.",
       "**Don't** document or design for the world map, interiors, menus or progression until those stages ship."
     ]

@@ -92,7 +92,7 @@ const ROOF: Record<Ground, [string, string]> = {
   high: ['#7A9A5E', '#587345'],
   hearth: ['#C9775E', '#97533F'],
   market: ['#D8A64E', '#A87A2E'],
-  centre: ['#9478A8', '#6B5282'],
+  centre: ['#4E9C93', '#33746C'],
 };
 const WALL = { lit: '#F1E6CF', shade: '#C7B392', stone: '#CFC6B6', stoneS: '#9E9486' };
 const SEAL = '#B4442F';
@@ -596,10 +596,10 @@ export function paintIsland(placed: Placed[], night: boolean): Painting {
 
   objs.sort((a, b) => a.depth - b.depth);
   const sky = night
-    ? '<stop offset="0" stop-color="#0E1530"/><stop offset=".6" stop-color="#1D2A4F"/><stop offset="1" stop-color="#3A3F66"/>'
-    : '<stop offset="0" stop-color="#3B4870"/><stop offset=".42" stop-color="#9C7FA0"/><stop offset=".72" stop-color="#E7A98A"/><stop offset="1" stop-color="#F6CF9A"/>';
+    ? '<stop offset="0" stop-color="#041011"/><stop offset=".6" stop-color="#0B2324"/><stop offset="1" stop-color="#1A3B3A"/>'
+    : '<stop offset="0" stop-color="#8FD1C6"/><stop offset=".42" stop-color="#BFE7DE"/><stop offset=".72" stop-color="#E4F4EC"/><stop offset="1" stop-color="#F7E6CC"/>';
   const defs = `<defs><linearGradient id="w-sky" x1="0" y1="0" x2="0" y2="1">${sky}</linearGradient>
-<radialGradient id="w-sun" cx=".82" cy=".72" r=".5"><stop offset="0" stop-color="${night ? '#C9D4FF' : '#FFE2A8'}" stop-opacity="${night ? 0.22 : 0.85}"/><stop offset="1" stop-color="#FFE2A8" stop-opacity="0"/></radialGradient>
+<radialGradient id="w-sun" cx=".82" cy=".72" r=".5"><stop offset="0" stop-color="${night ? '#BFF0E6' : '#FFE2A8'}" stop-opacity="${night ? 0.22 : 0.85}"/><stop offset="1" stop-color="#FFE2A8" stop-opacity="0"/></radialGradient>
 <radialGradient id="w-win"><stop offset="0" stop-color="#FFC966" stop-opacity="${night ? 0.75 : 0.45}"/><stop offset="1" stop-color="#FFC966" stop-opacity="0"/></radialGradient>
 <linearGradient id="w-fall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9CCBDD"/><stop offset=".7" stop-color="#C9E4EE" stop-opacity=".7"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
 <filter id="w-soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter></defs>`;
