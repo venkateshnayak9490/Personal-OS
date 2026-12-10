@@ -55,7 +55,7 @@ export function UpdatePrompt() {
       {needRefresh && !hidden && (
         <div
           role="status"
-          className="anim-rise bg-fg text-bg pointer-events-auto flex min-h-12 w-full max-w-sm items-center gap-2 rounded-2xl py-1.5 pr-1.5 pl-4 text-[15px] shadow-xl shadow-black/30 md:text-sm"
+          className="anim-rise bg-fg text-bg pointer-events-auto flex min-h-12 w-full max-w-sm items-center gap-2 rounded-2xl py-1.5 pr-1.5 pl-4 text-[15px] shadow-xl shadow-[rgb(4_32_30/0.3)] md:text-sm"
         >
           <RefreshCw className="size-4 shrink-0" />
           <span className="flex-1">A new version is ready.</span>

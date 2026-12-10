@@ -47,8 +47,8 @@ function itemClass(active: boolean, collapsed: boolean) {
     collapsed && 'min-h-11 justify-center px-0',
     // On the dusk shell: the current screen is a lit row in bold white, edged in gold.
     active
-      ? 'bg-shell-2 ring-gold/55 font-semibold text-white ring-1 ring-inset'
-      : 'text-shell-fg hover:bg-shell-2/70 hover:text-white',
+      ? 'bg-shell-2 ring-gold/55 font-semibold text-shell-strong ring-1 ring-inset'
+      : 'text-shell-fg hover:bg-shell-2/70 hover:text-shell-strong',
   );
 }
 
@@ -122,7 +122,7 @@ function NodeItem({ t, tree, collapsed }: { t: TreeNode; tree: NodeTree; collaps
           onClick={() => hideNode(node)}
           aria-label={`Hide ${node.title}`}
           title="Hide (you can show it again below)"
-          className="text-shell-muted hover:bg-shell-2 hidden size-7 shrink-0 place-items-center rounded-md group-hover/row:grid hover:text-white focus-visible:grid"
+          className="text-shell-muted hover:bg-shell-2 hover:text-shell-strong hidden size-7 shrink-0 place-items-center rounded-md group-hover/row:grid focus-visible:grid"
         >
           <EyeOff className="size-3.5" />
         </button>
@@ -132,7 +132,7 @@ function NodeItem({ t, tree, collapsed }: { t: TreeNode; tree: NodeTree; collaps
             onClick={() => toggle(node.id)}
             aria-expanded={expanded}
             aria-label={`${expanded ? 'Collapse' : 'Expand'} ${node.title}`}
-            className="text-shell-muted hover:bg-shell-2 grid size-7 shrink-0 place-items-center rounded-md hover:text-white"
+            className="text-shell-muted hover:bg-shell-2 hover:text-shell-strong grid size-7 shrink-0 place-items-center rounded-md"
           >
             <ChevronRight className={cn('size-4 transition-transform', expanded && 'rotate-90')} />
           </button>
@@ -167,7 +167,7 @@ function HiddenSections({ tree, collapsed }: { tree: NodeTree; collapsed: boolea
         type="button"
         aria-expanded={open}
         onClick={() => setOpen(!open)}
-        className="text-shell-muted flex h-8 w-full items-center gap-1 px-2.5 text-xs font-medium hover:text-white"
+        className="text-shell-muted hover:text-shell-strong flex h-8 w-full items-center gap-1 px-2.5 text-xs font-medium"
       >
         <ChevronRight className={cn('size-3.5 transition-transform', open && 'rotate-90')} />
         Hidden ({hidden.length})
@@ -185,7 +185,7 @@ function HiddenSections({ tree, collapsed }: { tree: NodeTree; collapsed: boolea
               aria-label={`Show ${n.title}`}
               title="Show again"
               onClick={() => void attempt(() => updateNode(n.id, { hidden: false }))}
-              className="hover:bg-shell-2 grid size-7 place-items-center rounded-md hover:text-white"
+              className="hover:bg-shell-2 hover:text-shell-strong grid size-7 place-items-center rounded-md"
             >
               <Eye className="size-3.5" />
             </button>
@@ -241,7 +241,7 @@ function Group({
           type="button"
           aria-expanded={open}
           onClick={() => toggle(key)}
-          className="text-shell-muted flex w-full items-center gap-1 px-2.5 pt-4 pb-1 text-xs font-semibold hover:text-white"
+          className="text-shell-muted hover:text-shell-strong flex w-full items-center gap-1 px-2.5 pt-4 pb-1 text-xs font-semibold"
         >
           {group.label}
           <ChevronRight className={cn('size-3.5 transition-transform', open && 'rotate-90')} />
@@ -271,7 +271,7 @@ function ComingSoon({ collapsed }: { collapsed: boolean }) {
         type="button"
         aria-expanded={open}
         onClick={() => setOpen(!open)}
-        className="text-shell-muted flex h-8 w-full items-center gap-1 px-2.5 text-xs font-medium hover:text-white"
+        className="text-shell-muted hover:text-shell-strong flex h-8 w-full items-center gap-1 px-2.5 text-xs font-medium"
       >
         <ChevronRight className={cn('size-3.5 transition-transform', open && 'rotate-90')} />
         Coming soon
@@ -314,7 +314,7 @@ export function Sidebar() {
     <aside
       aria-label="Main navigation"
       className={cn(
-        'bg-shell text-shell-fg [&_:focus-visible]:outline-shell-fg sticky top-0 hidden h-dvh shrink-0 flex-col md:flex',
+        'bg-shell text-shell-fg [&_:focus-visible]:outline-shell-fg sticky top-0 hidden h-dvh shrink-0 flex-col bg-(image:--shell-sheen) md:flex',
         collapsed && 'w-16',
       )}
       style={collapsed ? undefined : { width }}
@@ -351,14 +351,14 @@ export function Sidebar() {
       )}
       <div className={cn('flex h-14 items-center gap-2 px-3', collapsed && 'justify-center')}>
         <img src="/favicon.svg" alt="" className="size-7 rounded-md" />
-        {!collapsed && <span className="flex-1 truncate font-bold text-white">Personal OS</span>}
+        {!collapsed && <span className="text-shell-strong flex-1 truncate font-bold">Personal OS</span>}
         {!collapsed && <RefreshButton className="size-8" />}
         {isWide && !collapsed && (
           <button
             type="button"
             onClick={toggleSidebar}
             aria-label="Collapse sidebar"
-            className="text-shell-muted hover:bg-shell-2 grid size-8 place-items-center rounded-md hover:text-white"
+            className="text-shell-muted hover:bg-shell-2 hover:text-shell-strong grid size-8 place-items-center rounded-md"
           >
             <PanelLeftClose className="size-4" />
           </button>
@@ -373,7 +373,7 @@ export function Sidebar() {
           aria-label="New task"
           aria-keyshortcuts="N"
           className={cn(
-            'bg-shell-fg text-shell flex h-9 items-center justify-center gap-2 rounded-md text-sm font-semibold transition-colors hover:bg-white',
+            'bg-accent text-accent-fg hover:bg-accent/90 flex h-9 items-center justify-center gap-2 rounded-md text-sm font-semibold shadow-xs transition-colors',
             collapsed ? 'size-9' : 'flex-1 pr-2 pl-3',
           )}
         >
@@ -391,7 +391,7 @@ export function Sidebar() {
           title="Search (Ctrl+K)"
           aria-label="Search"
           aria-keyshortcuts="Control+K"
-          className="border-shell-2 text-shell-muted hover:bg-shell-2 grid size-9 place-items-center rounded-md border hover:text-white"
+          className="border-shell-2 text-shell-muted hover:bg-shell-2 hover:text-shell-strong grid size-9 place-items-center rounded-md border"
         >
           <Search className="size-4" />
         </button>
@@ -410,7 +410,7 @@ export function Sidebar() {
               onClick={() => openNodeDialog({ mode: 'create' })}
               aria-label="New section"
               title="New section"
-              className="text-shell-muted hover:bg-shell-2 grid size-6 place-items-center rounded-md hover:text-white"
+              className="text-shell-muted hover:bg-shell-2 hover:text-shell-strong grid size-6 place-items-center rounded-md"
             >
               <Plus className="size-3.5" />
             </button>
@@ -463,7 +463,7 @@ function RefreshButton({ className }: { className: string }) {
       title={label}
       aria-label={label}
       className={cn(
-        'text-shell-muted hover:bg-shell-2 relative grid place-items-center rounded-md hover:text-white disabled:opacity-60',
+        'text-shell-muted hover:bg-shell-2 hover:text-shell-strong relative grid place-items-center rounded-md disabled:opacity-60',
         className,
       )}
     >

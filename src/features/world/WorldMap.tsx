@@ -166,7 +166,7 @@ export function WorldMap() {
                 aria-label={[`${r.node.title}, ${REGION_NAMES[r.slot]}`, ...describeState(r.state)].join(
                   ', ',
                 )}
-                className="bg-shell/90 hover:bg-shell absolute z-10 -translate-x-1/2 -translate-y-1/2 rounded-full px-3 py-1 text-center whitespace-nowrap text-white shadow-md"
+                className="bg-shell/90 hover:bg-shell text-shell-strong absolute z-10 -translate-x-1/2 -translate-y-1/2 rounded-full px-3 py-1 text-center whitespace-nowrap shadow-md"
               >
                 <span className="font-display block text-[14px] leading-5 font-semibold">
                   {REGION_NAMES[r.slot]}

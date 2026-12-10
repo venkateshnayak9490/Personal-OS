@@ -6,7 +6,7 @@ import type { ThemePref } from '@/core/domain/types';
 export const THEME_STORAGE_KEY = 'pos-theme';
 /** Plain view: '1' drops the sky backdrop (html.plain). Must match public/theme-init.js. */
 export const PLAIN_STORAGE_KEY = 'pos-plain';
-const DEFAULT_THEME: ThemePref = 'dark';
+const DEFAULT_THEME: ThemePref = 'light';
 
 function readSaved(): ThemePref {
   try {
@@ -31,7 +31,7 @@ export function applyTheme(pref: ThemePref): void {
   const root = document.documentElement;
   root.classList.toggle('dark', dark);
   root.style.colorScheme = dark ? 'dark' : 'light';
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0b1026' : '#2c3358');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#061415' : '#e2f2ed');
 }
 
 function readPlain(): boolean {

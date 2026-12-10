@@ -58,7 +58,7 @@ function TabLink({ tab, active }: { tab: Tab; active: boolean }) {
       aria-current={active ? 'page' : undefined}
       className={cn(
         'flex min-w-0 flex-1 flex-col items-center justify-center gap-1 px-1 text-[11px] font-medium transition-colors',
-        active ? 'text-white' : 'text-shell-muted',
+        active ? 'text-accent' : 'text-shell-muted',
       )}
     >
       <Icon className="size-[22px] shrink-0" strokeWidth={active ? 2.25 : 1.75} />
@@ -96,7 +96,7 @@ export function BottomNav() {
             type="button"
             onClick={() => openComposer(true)}
             aria-label="New task"
-            className="bg-shell-fg text-shell grid size-12 place-items-center rounded-lg transition-transform duration-150 active:scale-95"
+            className="bg-accent text-accent-fg grid size-12 place-items-center rounded-lg shadow-sm transition-transform duration-150 active:scale-95"
           >
             <Plus className="size-6" strokeWidth={2.5} />
           </button>

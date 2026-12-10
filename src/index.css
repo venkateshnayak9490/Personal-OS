@@ -2,86 +2,99 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* ---------- Design tokens: the Realm (direction B, the painted diorama) ----------
-   Cream parchment panels float over a dusk sky by day; by night the panels turn to deep indigo under
-   a night sky. Ink is a warm plum-black, gold is the ornament, seal red is danger. Colour still means
-   which area of life something belongs to (the four sec-* colours); status keeps its own colours and
-   always comes with a mark or a word. Full reference: DESIGN.md. */
+/* ---------- Design tokens: Tidewater (teal and mint, light by default) ----------
+   By day a mint-white sheet in deep-teal ink floats over a morning sky that runs from sea-glass to
+   warm sand; the shell is pale mint, the primary action is deep teal, and apricot is the ornament
+   (teal's complement). By night the same world turns to deep tide water with mint light. Colour
+   still means which area of life something belongs to (the four sec-* colours); status keeps its
+   own colours and always comes with a mark or a word. Every text pair is checked to WCAG AA.
+   Full reference: DESIGN.md. */
 :root {
   color-scheme: light;
-  /* Grounds: page (the parchment sheet), surface (tables, panels), surface-2 (sunken tracks, hover), surface-3 (raised: menus, sheets). */
-  --bg: #fcf7ec;
-  --surface: #fffcf5;
-  --surface-2: #f3e9d4;
-  --surface-3: #fffcf5;
+  /* Grounds: page (the sheet), surface (tables, panels), surface-2 (sunken tracks, hover), surface-3 (raised: menus, sheets). */
+  --bg: #f6fbf9;
+  --surface: #ffffff;
+  --surface-2: #e6f3ef;
+  --surface-3: #ffffff;
   /* Rules: hairlines between rows; the strong rule under heads and around inputs. */
-  --line: #e5d8bd;
-  --line-strong: #8c7e6c; /* ≥3:1 on every ground: it outlines controls (WCAG 1.4.11) */
+  --line: #d3e6e0;
+  --line-strong: #6a8b85; /* ≥3:1 on every ground: it outlines controls (WCAG 1.4.11) */
   /* Text: primary, secondary, muted. */
-  --fg: #26202c;
-  --fg-2: #463b4a;
-  --muted: #675b63;
-  /* The primary action is ink; gold is ornament, never a state. */
-  --accent: #26202c;
-  --accent-fg: #fcf7ec;
-  --gold: #c08a2e;
-  --focus: #4058a8;
-  /* Shell: the sidebar and the phone tab bar, the deep dusk at the top of the sky. */
-  --shell: #2c3358;
-  --shell-2: #414a7a;
-  --shell-fg: #ebe6f0;
-  --shell-muted: #aaa5c2;
+  --fg: #0f2d2b;
+  --fg-2: #2a4946;
+  --muted: #4c6b67;
+  /* The primary action is deep teal; apricot is ornament, never a state. */
+  --accent: #0b6e66;
+  --accent-fg: #f3fffb;
+  --gold: #d08a55;
+  --focus: #0a7f8c;
+  /* Shell: the sidebar and the phone tab bar, pale mint with a soft sheen. */
+  --shell: #e2f2ed;
+  --shell-2: #cde8e0;
+  --shell-fg: #173b37;
+  --shell-muted: #466762;
+  --shell-strong: #062420;
+  --shell-sheen: linear-gradient(180deg, #e9f7f2 0%, #dcf0ea 55%, #d4ece5 100%);
   /* Status (with a mark or a word, never alone). */
-  --danger: #b4442f;
-  --danger-fg: #fcf7ec;
-  --warning: #9a5a0c;
-  --success: #2c7464;
-  --info: #56608a;
+  --danger: #b03f2b;
+  --danger-fg: #fff8f4;
+  --warning: #94570b;
+  --success: #2b7a45;
+  --info: #3a6890;
 
-  /* Area colours: the region roofs of the island, deepened to read on parchment. */
-  --sec-work: #4f62a0;
-  --sec-self: #557a3c;
-  --sec-personal: #b0573e;
-  --sec-misc: #9c7016;
+  /* Area colours: the region roofs of the island, deep enough to read on the sheet. */
+  --sec-work: #4a5fa3;
+  --sec-self: #4f7a37;
+  --sec-personal: #b0533a;
+  --sec-misc: #8f6610;
 
   /* The world behind the sheet. Plain view (html.plain) swaps it for the page colour. */
-  --sky: linear-gradient(180deg, #3b4870 0%, #6d6390 38%, #9c7fa0 62%, #e7a98a 88%, #f6cf9a 100%);
-  --sheet-shadow: 0 2px 4px rgb(38 32 44 / 0.1), 0 18px 48px -12px rgb(30 24 50 / 0.45);
+  --sky:
+    radial-gradient(120% 70% at 85% 100%, rgb(250 214 176 / 0.55) 0%, transparent 60%),
+    linear-gradient(180deg, #9fd8ce 0%, #c4e9e1 34%, #e1f4ee 68%, #f5f2e6 100%);
+  --sheet-shadow: 0 2px 4px rgb(12 52 48 / 0.06), 0 18px 48px -12px rgb(10 70 62 / 0.3);
+  /* Behind dialogs and sheets: deep tide water, not grey. */
+  --scrim: rgb(4 32 30 / 0.42);
 }
 
 .dark {
   color-scheme: dark;
-  --bg: #141a35;
-  --surface: #1a2142;
-  --surface-2: #222a4e;
-  --surface-3: #232c52;
-  --line: #2e375e;
-  --line-strong: #6e7699;
-  --fg: #f2ead9;
-  --fg-2: #d6cdbc;
-  --muted: #a69eb3;
-  --accent: #f2ead9;
-  --accent-fg: #141a35;
-  --gold: #e2b45e;
-  --focus: #a3b4f4;
-  --shell: #0b1026;
-  --shell-2: #1e2648;
-  --shell-fg: #ddd7e7;
-  --shell-muted: #918caa;
+  --bg: #0b1d1e;
+  --surface: #102526;
+  --surface-2: #163030;
+  --surface-3: #193535;
+  --line: #234140;
+  --line-strong: #5e8784;
+  --fg: #e4f3ee;
+  --fg-2: #c0d9d3;
+  --muted: #8eb0aa;
+  --accent: #7ddcc3;
+  --accent-fg: #062120;
+  --gold: #e6ac78;
+  --focus: #86e0dc;
+  --shell: #061415;
+  --shell-2: #133031;
+  --shell-fg: #d3ebe5;
+  --shell-muted: #86a9a3;
+  --shell-strong: #ffffff;
+  --shell-sheen: linear-gradient(180deg, #082021 0%, #061617 60%, #051213 100%);
   --danger: #f08a6c;
-  --danger-fg: #141a35;
+  --danger-fg: #0b1d1e;
   --warning: #ebb05a;
-  --success: #72c8b1;
-  --info: #a9b4d6;
+  --success: #8bd49c;
+  --info: #9cc4e2;
 
   --sec-work: #9cadea;
   --sec-self: #a8cc89;
   --sec-personal: #ec9d83;
   --sec-misc: #e6be6a;
 
-  --sky: linear-gradient(180deg, #0e1530 0%, #1d2a4f 100%);
+  --sky:
+    radial-gradient(90% 60% at 80% 100%, rgb(125 220 195 / 0.12) 0%, transparent 65%),
+    linear-gradient(180deg, #041011 0%, #0b2324 55%, #113131 100%);
   --sheet-shadow:
-    0 0 0 1px rgb(226 180 94 / 0.16), 0 2px 4px rgb(0 0 0 / 0.25), 0 18px 48px -12px rgb(0 0 0 / 0.6);
+    0 0 0 1px rgb(125 220 195 / 0.12), 0 2px 4px rgb(0 0 0 / 0.25), 0 18px 48px -12px rgb(0 0 0 / 0.6);
+  --scrim: rgb(1 10 10 / 0.6);
 }
 
 /* Plain view: no sky and no floating sheet, just the page. */
@@ -112,6 +125,8 @@
   --color-shell-2: var(--shell-2);
   --color-shell-fg: var(--shell-fg);
   --color-shell-muted: var(--shell-muted);
+  --color-shell-strong: var(--shell-strong);
+  --color-scrim: var(--scrim);
   --color-danger: var(--danger);
   --color-danger-fg: var(--danger-fg);
   --color-success: var(--success);
@@ -126,8 +141,8 @@
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Radius and elevation scales. Every existing rounded-* and shadow-* class maps onto these: the Realm's
-   corners are soft (controls 8px, panels 12-14px, sheets 18px) and shadows are warm and diffuse. */
+/* Radius and elevation scales. Every existing rounded-* and shadow-* class maps onto these: corners
+   are soft (controls 8px, panels 12-14px, sheets 18px) and shadows are diffuse and teal-tinted. */
 @theme {
   --radius-xs: 3px;
   --radius-sm: 5px;
@@ -136,12 +151,12 @@
   --radius-xl: 12px;
   --radius-2xl: 14px;
   --radius-3xl: 18px;
-  --shadow-xs: 0 1px 2px rgb(38 32 44 / 0.08);
-  --shadow-sm: 0 1px 3px rgb(38 32 44 / 0.1), 0 4px 12px -6px rgb(38 32 44 / 0.12);
-  --shadow-md: 0 4px 12px -2px rgb(38 32 44 / 0.16);
-  --shadow-lg: 0 10px 24px -6px rgb(38 32 44 / 0.22);
-  --shadow-xl: 0 14px 32px -8px rgb(30 24 50 / 0.32);
-  --shadow-2xl: 0 22px 52px -12px rgb(30 24 50 / 0.45);
+  --shadow-xs: 0 1px 2px rgb(12 52 48 / 0.07);
+  --shadow-sm: 0 1px 3px rgb(12 52 48 / 0.08), 0 4px 12px -6px rgb(12 52 48 / 0.12);
+  --shadow-md: 0 4px 12px -2px rgb(12 52 48 / 0.14);
+  --shadow-lg: 0 10px 24px -6px rgb(12 52 48 / 0.2);
+  --shadow-xl: 0 14px 32px -8px rgb(8 48 44 / 0.28);
+  --shadow-2xl: 0 22px 52px -12px rgb(8 48 44 / 0.4);
 }
 
 @layer base {
@@ -174,7 +189,7 @@
   /* Selects draw their own chevron (lucide chevron-down) instead of the browser's. */
   select {
     appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238c7e6c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236a8b85' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 0.5rem center;
     background-size: 14px;
