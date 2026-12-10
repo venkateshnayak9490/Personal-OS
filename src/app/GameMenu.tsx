@@ -1,5 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { Archive, ChevronRight, Lock, Play, Settings, Undo2 } from 'lucide-react';
+import { Archive, ChevronRight, Lock, Play, Settings, Sparkles, Undo2 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { Dialog } from 'radix-ui';
 import type { ReactNode } from 'react';
@@ -11,6 +11,7 @@ import { db } from '@/core/db';
 import { useMeta, useProfile } from '@/core/hooks';
 import { PIN_KEY, useAppLock } from '@/core/repos/pin';
 import { retentionOf } from '@/core/repos/trash';
+import { aiOf } from '@/core/ai/sage';
 import { cn } from '@/lib/cn';
 import { ago, stale } from '@/pages/SettingsPage';
 import { resolveTheme, useThemeStore } from './theme';
@@ -48,7 +49,9 @@ function Row({
  */
 export function GameMenuPanel() {
   const lastBackup = useMeta<number>(LAST_BACKUP_KEY);
-  const keep = retentionOf(useProfile()?.settings);
+  const settings = useProfile()?.settings;
+  const keep = retentionOf(settings);
+  const sageOn = aiOf(settings).enabled;
   const hasPin = useLiveQuery(async () => !!(await db.meta.get(PIN_KEY)), []);
   const { theme, setTheme, plain, setPlain } = useThemeStore();
   const night = resolveTheme(theme) === 'dark';
@@ -86,6 +89,16 @@ export function GameMenuPanel() {
             icon={Undo2}
             title="Lost & Found"
             hint={`What you deleted, kept for ${keep} days`}
+            end={<ChevronRight aria-hidden className="text-muted size-4" />}
+          />
+        </Link>
+        <Link to={{ search: '?menu=sage' }} replace state={{ menu: true }} className={row}>
+          <Row
+            icon={Sparkles}
+            title="Ask the Sage"
+            hint={
+              sageOn ? 'An AI advisor. You see what it reads.' : 'AI advisor, off. Turn it on in Settings.'
+            }
             end={<ChevronRight aria-hidden className="text-muted size-4" />}
           />
         </Link>

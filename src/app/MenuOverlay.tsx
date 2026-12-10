@@ -12,6 +12,7 @@ import { NotesPage } from '@/pages/NotesPage';
 import { PeoplePage } from '@/pages/PeoplePage';
 import { TasksPage } from '@/pages/TasksPage';
 import { TrashPage } from '@/pages/TrashPage';
+import { SagePanel } from '@/features/sage/SagePanel';
 import { GameMenuPanel } from './GameMenu';
 import { GAME_MENUS, keyFor, menuForKey, PANELS, type GameMenu, type Panel } from './menus';
 import { useNodeTree } from '@/features/structure/use-tree';
@@ -26,6 +27,7 @@ const PAGES: Record<string, () => ReactNode> = {
   dashboard: () => <DashboardPage />,
   tasks: () => <TasksPage />,
   inbox: () => <InboxPage />,
+  sage: () => <SagePanel />,
   notes: () => <NotesPage />,
   calendar: () => (
     <Suspense fallback={<Loading />}>

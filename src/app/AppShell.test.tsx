@@ -3,7 +3,8 @@ import userEvent from '@testing-library/user-event';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { db } from '@/core/db';
-import { completeOnboarding } from '@/core/repos/profile';
+import { completeOnboarding, updateProfileSettings } from '@/core/repos/profile';
+import { createTask } from '@/core/repos/tasks';
 import { resetDb } from '@/test/db-reset';
 import { allNavItems } from './nav';
 import { routes } from './routes';
@@ -235,6 +236,29 @@ describe('app shell (after onboarding)', () => {
     expect(within(menu).getByRole('button', { name: /Save backup/ })).toBeInTheDocument();
     await userEvent.click(within(menu).getByRole('link', { name: /Lost & Found/ }));
     expect(await screen.findByRole('dialog', { name: 'Lost & Found' })).toHaveAccessibleDescription('Trash');
+  });
+
+  it('the Sage is off until you turn it on, then shows exactly what would be sent', async () => {
+    renderAt('/home');
+    await screen.findByRole('region', { name: 'World map' });
+    await userEvent.keyboard('{Escape}');
+    const menu = await screen.findByRole('dialog', { name: 'Game menu' });
+    await userEvent.click(within(menu).getByRole('link', { name: /Ask the Sage/ }));
+    const sage = await screen.findByRole('dialog', { name: 'The Sage' });
+    expect(sage).toHaveTextContent('off until you turn it on');
+
+    // On, with only Work allowed: a Work task is listed, a Personal Life one is not.
+    const roots = (await db.nodes.toArray()).filter((n) => !n.parentId);
+    const work = roots.find((n) => n.title === 'Work')!;
+    const life = roots.find((n) => n.title === 'Personal Life')!;
+    await createTask({ title: 'Draft thesis intro', nodeId: work.id });
+    await createTask({ title: 'Thesis gift for mum', nodeId: life.id });
+    await updateProfileSettings({ ai: { enabled: true, areas: [work.id] } });
+    await userEvent.type(await within(sage).findByRole('textbox', { name: 'Your question' }), 'thesis');
+    expect(await within(sage).findByText(/Task: "Draft thesis intro"/)).toBeInTheDocument();
+    expect(within(sage).queryByText(/Thesis gift/)).toBeNull();
+    // No sync in tests: nothing can be sent.
+    expect(within(sage).getByRole('button', { name: /Ask the Sage/ })).toBeDisabled();
   });
 
   it('the Character sheet shows your realm level, and Settings can turn progression off', async () => {

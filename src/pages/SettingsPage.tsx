@@ -13,6 +13,7 @@ import {
   Moon,
   Settings,
   Smartphone,
+  Sparkles,
   Sun,
   Trash,
   Upload,
@@ -25,6 +26,7 @@ import { diagnosticsReport } from '@/app/diagnostics';
 import { useInstallStore } from '@/app/pwa-install';
 import { attempt, toast } from '@/app/toast';
 import { notesMarkdownZip } from '@/core/markdown-export';
+import { aiOf, NO_SECTION } from '@/core/ai/sage';
 import { useThemeStore } from '@/app/theme';
 import { useOnline } from '@/app/use-media-query';
 import { Card, PageHeader } from '@/components/PageHeader';
@@ -283,6 +285,74 @@ export function BackupFirst() {
   );
 }
 
+/** The Sage: off until you turn it on, and it reads only the areas you tick. */
+function SageSettings() {
+  const ai = aiOf(useProfile()?.settings);
+  const tree = useNodeTree();
+  const roots = (tree?.nodes ?? []).filter((n) => !n.parentId);
+  const set = (change: Partial<typeof ai>) =>
+    void attempt(() => updateProfileSettings((cur) => ({ ai: { ...aiOf(cur), ...change } })));
+  const toggleArea = (id: string, on: boolean) =>
+    set({ areas: on ? [...new Set([...ai.areas, id])] : ai.areas.filter((a) => a !== id) });
+  const areas = [
+    ...roots.map((n) => ({ id: n.id, label: n.title })),
+    { id: NO_SECTION, label: 'Inbox (no section)' },
+  ];
+  return (
+    <>
+      <Block id="set-sage" title="The Sage">
+        <SettingRow
+          label="Ask the Sage"
+          hint="An advisor on free AI services: Cloudflare Workers AI, then Groq when Cloudflare is busy. Open it from the game menu (Esc)."
+        >
+          <Segmented
+            label="Ask the Sage"
+            options={[
+              { value: 'on', label: 'On' },
+              { value: 'off', label: 'Off' },
+            ]}
+            value={ai.enabled ? 'on' : 'off'}
+            onChange={(v) => set({ enabled: v === 'on' })}
+          />
+        </SettingRow>
+        <SettingRow
+          label="What it may read"
+          hint={
+            <>
+              Only open tasks, notes and habits from the areas you tick, and only the few a question needs.
+              You see every item before anything is sent.{' '}
+              <b className="text-fg">Your journal and the Vault are never sent.</b>
+              <span className="mt-2 flex flex-col">
+                {areas.map((a) => (
+                  <label key={a.id} className="text-fg flex min-h-11 items-center gap-2.5 md:min-h-8">
+                    <input
+                      type="checkbox"
+                      className="accent-accent size-4"
+                      checked={ai.areas.includes(a.id)}
+                      onChange={(e) => toggleArea(a.id, e.target.checked)}
+                    />
+                    {a.label}
+                  </label>
+                ))}
+              </span>
+            </>
+          }
+        >
+          <span className="text-meta text-muted">
+            {ai.areas.length ? `${ai.areas.length} allowed` : 'Nothing allowed'}
+          </span>
+        </SettingRow>
+        <SettingRow
+          label="Privacy"
+          hint="Your AI keys live on the server, never in the app. Nothing you ask or get back is stored: the server keeps only a count of questions per day (50 unless you change it). Cloudflare says it doesn’t train on what you send; Groq keeps nothing by default."
+        >
+          <span />
+        </SettingRow>
+      </Block>
+    </>
+  );
+}
+
 /** Notes, section pages and journal entries as Markdown files, for Obsidian or any editor. */
 function MarkdownExportRow() {
   const [withPrivate, setWithPrivate] = useState(false);
@@ -403,6 +473,7 @@ const PARTS = [
     icon: Bell,
     hint: 'Notifications, remind again, quiet hours, app lock',
   },
+  { key: 'ai', label: 'The Sage (AI)', icon: Sparkles, hint: 'Off by default; choose what it may read' },
   { key: 'data', label: 'Data & sync', icon: Database, hint: 'Backup, import, export, storage, account' },
   {
     key: 'app',
@@ -559,6 +630,8 @@ export function SettingsPage() {
           )}
         </>
       )}
+
+      {show('ai') && <SageSettings />}
 
       {show('data') && (
         <>
