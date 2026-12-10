@@ -13,6 +13,9 @@ import {
 } from 'lucide-react';
 import { refreshApp, useAppUpdate } from './app-update';
 import type { SectionNode } from '@/core/domain/types';
+import { useLiveQuery } from 'dexie-react-hooks';
+import { db } from '@/core/db';
+import { isOpen } from '@/core/repos/inbox';
 import { updateNode } from '@/core/repos/nodes';
 import { attempt, toast } from './toast';
 import { NavLink, useLocation } from 'react-router';
@@ -295,13 +298,15 @@ export function Sidebar() {
   const tasks = useAllTasks();
   const openNodeDialog = useUIStore((s) => s.setNodeDialog);
   const tree = useNodeTree();
-  const inboxCount = (tasks ?? []).filter(
-    (t) =>
-      !t.parentTaskId &&
-      !t.projectId &&
-      !isClosed(t.status) &&
-      (!t.nodeId || (tree && !tree.byId.has(t.nodeId))),
-  ).length;
+  const openIdeas = useLiveQuery(async () => (await db.inbox.toArray()).filter(isOpen).length, []);
+  const inboxCount =
+    (tasks ?? []).filter(
+      (t) =>
+        !t.parentTaskId &&
+        !t.projectId &&
+        !isClosed(t.status) &&
+        (!t.nodeId || (tree && !tree.byId.has(t.nodeId))),
+    ).length + (openIdeas ?? 0);
   // Tablets get an icon rail; desktops follow the user's choice.
   const collapsed = !isWide || userCollapsed;
 

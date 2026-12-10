@@ -6,6 +6,7 @@ import {
   CornerDownLeft,
   FileText,
   History,
+  Lightbulb,
   NotebookPen,
   Plus,
   Repeat,
@@ -22,6 +23,7 @@ import { useAllTasks, useCollections, useJournal, useMeetings, useNotes, useReco
 import { commandsMatching, parseCommand, type CommandName } from '@/core/domain/command';
 import { addPaper, papersList } from '@/core/repos/collections';
 import { createEvent } from '@/core/repos/events';
+import { captureIdea } from '@/core/repos/inbox';
 import { createMeeting } from '@/core/repos/meetings';
 import { createNote } from '@/core/repos/notes';
 import { createHabit } from '@/core/repos/plans';
@@ -63,6 +65,7 @@ const SPELL_ICON: Record<CommandName, LucideIcon> = {
   event: CalendarDays,
   meeting: Users,
   diary: NotebookPen,
+  idea: Lightbulb,
 };
 /** Spells whose result can belong to a section: these show the "Save to" picker. */
 const SECTIONED: ReadonlySet<CommandName> = new Set(['task', 'note', 'habit', 'event', 'meeting']);
@@ -205,7 +208,7 @@ function Palette({ onClose }: { onClose: () => void }) {
       }
       const title = parsedRest.title;
       const icon = SPELL_ICON[spell];
-      const needsTitle = spell !== 'diary' && !(spell === 'paper' ? cmd.rest : title);
+      const needsTitle = spell !== 'diary' && !(spell === 'paper' || spell === 'idea' ? cmd.rest : title);
       if (needsTitle)
         return [
           {
@@ -271,6 +274,11 @@ function Palette({ onClose }: { onClose: () => void }) {
               navigate(meetingPath(m.id));
             },
           );
+        case 'idea':
+          return make(`Catch idea: ${cmd.rest}`, 'Inbox', async () => {
+            await captureIdea(cmd.rest);
+            toast('Caught. It waits in the Inbox.');
+          });
         case 'diary':
           return make('Open today’s journal', 'Diary', async () => navigate('/journal'));
       }

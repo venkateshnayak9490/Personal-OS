@@ -20,6 +20,7 @@ describe('parseCommand', () => {
     expect(parseCommand('/no Ideas')?.command).toBe('note');
     expect(parseCommand('/m')?.command).toBe('meeting');
     expect(parseCommand('/e x')?.command).toBe('event');
+    expect(parseCommand('/i x')?.command).toBe('idea');
     expect(parseCommand('/zzz x')?.command).toBeUndefined();
   });
 
@@ -30,7 +31,7 @@ describe('parseCommand', () => {
   });
 
   it('lists commands by prefix', () => {
-    expect(commandsMatching('').length).toBe(7);
+    expect(commandsMatching('').length).toBe(8);
     expect(commandsMatching('Pa').map((c) => c.name)).toEqual(['paper']);
   });
 });
