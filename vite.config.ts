@@ -50,7 +50,8 @@ export default defineConfig({
           method: 'GET',
           params: { title: 'title', text: 'text', url: 'url' },
         },
-        // Long press the app icon: the four most frequent actions (handled by LaunchActions), then quick capture.
+        // Long press the app icon: the four most frequent actions (handled by LaunchActions).
+        // Quick capture is its own small app (public/capture.webmanifest), so its window size is its own.
         shortcuts: [
           { name: 'New task', url: '/?do=task', icons: [{ src: 'pwa-192x192.png', sizes: '192x192' }] },
           { name: 'I’m up', url: '/?do=wake', icons: [{ src: 'pwa-192x192.png', sizes: '192x192' }] },
@@ -60,13 +61,6 @@ export default defineConfig({
             icons: [{ src: 'pwa-192x192.png', sizes: '192x192' }],
           },
           { name: 'Search', url: '/?do=search', icons: [{ src: 'pwa-192x192.png', sizes: '192x192' }] },
-          // Desktop quick capture (scripts/quick-capture-hotkeys.ps1 binds Ctrl+Alt+T/N/I to these).
-          // After the four above, so the phone's long-press menu keeps them.
-          ...(['task', 'note', 'idea'] as const).map((kind) => ({
-            name: `Quick ${kind}`,
-            url: `/capture?kind=${kind}`,
-            icons: [{ src: 'pwa-192x192.png', sizes: '192x192' }],
-          })),
         ],
         icons: [
           { src: 'pwa-64x64.png', sizes: '64x64', type: 'image/png' },
