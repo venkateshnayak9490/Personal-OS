@@ -3,3 +3,6 @@
 *.png binary
 *.ico binary
 *.woff2 binary
+# Windows batch files need CRLF to run reliably (android/gradlew.bat).
+*.bat text eol=crlf
+*.jar binary

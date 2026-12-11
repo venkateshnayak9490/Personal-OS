@@ -5,7 +5,7 @@
  * Same browser profile, so the same data.
  */
 import { getCurrentWindow } from '@tauri-apps/api/window';
-import { isDesktopApp } from '@/lib/desktop';
+import { isDesktopApp } from '@/lib/platform';
 
 export const CAPTURE_SIZE = { w: 500, h: 340 };
 

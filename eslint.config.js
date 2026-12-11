@@ -7,6 +7,7 @@ export default tseslint.config(
   {
     ignores: [
       'src-tauri',
+      'android',
       'dist',
       'dev-dist',
       'coverage',

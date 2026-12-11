@@ -20,7 +20,7 @@ const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 
   version: string;
 };
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version),
   },
@@ -28,8 +28,9 @@ export default defineConfig({
     react(),
     tailwindcss(),
     VitePWA({
-      // The desktop app (tauri build) ships its files inside the app: no service worker there.
-      disable: !!process.env.TAURI_ENV_PLATFORM,
+      // The desktop (tauri build) and Android (--mode native) apps ship their files inside the app:
+      // no service worker there.
+      disable: !!process.env.TAURI_ENV_PLATFORM || mode === 'native',
       // 'prompt' = a new version waits until the user taps "Reload" (never reloads mid-edit).
       registerType: 'prompt',
       injectRegister: false,
@@ -107,4 +108,4 @@ export default defineConfig({
       ),
     },
   },
-});
+}));

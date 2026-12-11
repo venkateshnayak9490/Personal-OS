@@ -20,8 +20,9 @@ import { LevelNotices } from '@/features/progress/LevelNotices';
 import { MenuOverlay } from './MenuOverlay';
 import { Loading } from '@/components/ui';
 import { Toaster } from './toast';
-import { isDesktopApp } from '@/lib/desktop';
+import { isNativeApp } from '@/lib/platform';
 import { UpdatePrompt } from './UpdatePrompt';
+import { useAndroidBack } from './android-back';
 import { useSystemThemeListener } from './theme';
 import { useUIStore } from './ui-store';
 import { cn } from '@/lib/cn';
@@ -30,6 +31,7 @@ const WIDE = ['/calendar', '/lists/', '/analytics'];
 
 export function AppShell() {
   useSystemThemeListener();
+  useAndroidBack();
   const { pathname } = useLocation();
   const profile = useProfile();
   const nodeDialog = useUIStore((s) => s.nodeDialog);
@@ -114,7 +116,7 @@ export function AppShell() {
         <SyncRunner />
         <PushScheduler />
         <AdaptRunner />
-        {!isDesktopApp && <UpdatePrompt />}
+        {!isNativeApp && <UpdatePrompt />}
         <Toaster />
       </div>
     </AppLockGate>
