@@ -4,6 +4,9 @@
  * window's size apart from the installed app's, so the main app stays maximized if you keep it that way.
  * Same browser profile, so the same data.
  */
+import { getCurrentWindow } from '@tauri-apps/api/window';
+import { isDesktopApp } from '@/lib/desktop';
+
 export const CAPTURE_SIZE = { w: 500, h: 340 };
 
 const standalone = () =>
@@ -21,6 +24,10 @@ export function shrinkToCapture(): void {
 
 /** Close the capture window (app window). In a browser tab it can't close, so it says false. */
 export function closeCapture(): boolean {
+  if (isDesktopApp) {
+    void getCurrentWindow().close();
+    return true;
+  }
   if (!standalone()) return false;
   window.close();
   return true;

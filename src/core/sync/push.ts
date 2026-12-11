@@ -1,3 +1,4 @@
+import { isDesktopApp } from '@/lib/desktop';
 import { supabase } from './supabase';
 
 /**
@@ -7,9 +8,16 @@ import { supabase } from './supabase';
 export const VAPID_PUBLIC_KEY =
   'BEX_esS5ZoXkpKrmUqUCPBFsQR-74RM7o5rhxpp2_iMpSQGVl1hxre34q4Om7wkaaLz2UJGJccxkB7lIYdPEXNM';
 
-/** Reminders while the app is closed need a service worker, the Push API and sync (for the server). */
+/**
+ * Reminders while the app is closed need a service worker, the Push API and sync (for the server).
+ * The desktop app has none of those: it stays in the tray and shows reminders itself.
+ */
 export const pushSupported = () =>
-  !!supabase && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+  !isDesktopApp &&
+  !!supabase &&
+  'serviceWorker' in navigator &&
+  'PushManager' in window &&
+  'Notification' in window;
 
 const keyBytes = (b64url: string) => {
   const b64 = b64url.replace(/-/g, '+').replace(/_/g, '/');

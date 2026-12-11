@@ -20,3 +20,7 @@ uiux-handover/
 .impeccable/audit/
 # Generated design sketches: kept as written.
 docs/proposals/sketches-rpg/
+# Desktop app build output and generated files.
+src-tauri/target
+src-tauri/gen
+src-tauri/icons

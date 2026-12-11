@@ -28,6 +28,8 @@ export default defineConfig({
     react(),
     tailwindcss(),
     VitePWA({
+      // The desktop app (tauri build) ships its files inside the app: no service worker there.
+      disable: !!process.env.TAURI_ENV_PLATFORM,
       // 'prompt' = a new version waits until the user taps "Reload" (never reloads mid-edit).
       registerType: 'prompt',
       injectRegister: false,

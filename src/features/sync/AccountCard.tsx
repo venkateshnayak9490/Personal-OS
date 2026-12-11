@@ -16,6 +16,7 @@ export function AccountCard({ redirectPath = '/settings/data' }: { redirectPath?
   const { session, state, lastAt, error, conflicts } = useSync();
   const [email, setEmail] = useState('');
   const [sent, setSent] = useState(false);
+  const [code, setCode] = useState('');
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [confirmMerge, setConfirmMerge] = useState(false);
   const twins = useLiveQuery(async () => planSectionMerges(await db.nodes.toArray()).length, []) ?? 0;
@@ -38,6 +39,16 @@ export function AccountCard({ redirectPath = '/settings/data' }: { redirectPath?
         onSubmit={(e) => {
           e.preventDefault();
           void attempt(async () => {
+            // The emailed code signs in right here, which the desktop app needs: there the link opens the browser.
+            if (sent) {
+              const { error: err } = await supabase!.auth.verifyOtp({
+                email: email.trim(),
+                token: code.trim(),
+                type: 'email',
+              });
+              if (err) throw new Error(err.message);
+              return;
+            }
             const { error: err } = await supabase!.auth.signInWithOtp({
               email: email.trim(),
               options: { emailRedirectTo: `${location.origin}${redirectPath}` },
@@ -53,7 +64,25 @@ export function AccountCard({ redirectPath = '/settings/data' }: { redirectPath?
           ciphertext.
         </p>
         {sent ? (
-          <p className="text-sm font-medium">Check your email and open the sign-in link on this device.</p>
+          <div className="space-y-2">
+            <p className="text-sm font-medium">
+              Check your email: open the sign-in link on this device, or type the code from the email.
+            </p>
+            <div className="flex flex-wrap gap-2">
+              <Input
+                inputMode="numeric"
+                autoComplete="one-time-code"
+                aria-label="Code from the email"
+                placeholder="Code"
+                value={code}
+                onChange={(e) => setCode(e.target.value)}
+                className="w-40"
+              />
+              <Button type="submit" variant="primary" disabled={!/^\d{6,10}$/.test(code.trim())}>
+                Sign in
+              </Button>
+            </div>
+          </div>
         ) : (
           <div className="flex flex-wrap gap-2">
             <Input

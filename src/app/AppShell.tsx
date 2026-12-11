@@ -20,6 +20,7 @@ import { LevelNotices } from '@/features/progress/LevelNotices';
 import { MenuOverlay } from './MenuOverlay';
 import { Loading } from '@/components/ui';
 import { Toaster } from './toast';
+import { isDesktopApp } from '@/lib/desktop';
 import { UpdatePrompt } from './UpdatePrompt';
 import { useSystemThemeListener } from './theme';
 import { useUIStore } from './ui-store';
@@ -113,7 +114,7 @@ export function AppShell() {
         <SyncRunner />
         <PushScheduler />
         <AdaptRunner />
-        <UpdatePrompt />
+        {!isDesktopApp && <UpdatePrompt />}
         <Toaster />
       </div>
     </AppLockGate>
