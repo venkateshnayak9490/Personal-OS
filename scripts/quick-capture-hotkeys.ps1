@@ -4,14 +4,12 @@
 
 .DESCRIPTION
   A web app can't hear keys while it's closed, but Windows can: a Start menu shortcut with a hotkey runs
-  from anywhere. This makes three such shortcuts. Each opens "Personal OS Capture", a small separate app
-  (same data as Personal OS), in a small window ready to type. Being its own app, its window size never
-  touches the main app's (which stays maximized if you keep it that way).
+  from anywhere. This makes three such shortcuts. Each opens /capture in a small Chrome app window
+  (chrome.exe --app=...), ready to type. It is the same Chrome profile, so the same data as Personal OS,
+  but its own window: the installed app keeps its size (it stays maximized if you keep it that way).
 
   Run it once, in your own PowerShell (not from inside another app):
       powershell -ExecutionPolicy Bypass -File scripts\quick-capture-hotkeys.ps1
-  The first time, it opens the capture page in Chrome: click Install (the icon at the right of the address
-  bar, or menu > Cast, save and share > Install), close that window, then run the script again.
   Undo:
       powershell -ExecutionPolicy Bypass -File scripts\quick-capture-hotkeys.ps1 -Remove
 
@@ -33,28 +31,36 @@ if ($Remove) {
 }
 
 $shell = New-Object -ComObject WScript.Shell
-# The shortcut Chrome made when you installed the capture app: it knows how to start it (chrome_proxy.exe --app-id=...).
-$app = Get-ChildItem -Path $programs -Recurse -Filter 'Personal OS Capture.lnk' -ErrorAction SilentlyContinue |
+# The installed Personal OS shortcut says which Chrome and which profile hold your data.
+$app = Get-ChildItem -Path $programs -Recurse -Filter 'Personal OS.lnk' -ErrorAction SilentlyContinue |
   ForEach-Object { $shell.CreateShortcut($_.FullName) } |
   Where-Object { $_.Arguments -match '--app-id=' } |
   Select-Object -First 1
-if (-not $app) {
-  Start-Process chrome.exe -ArgumentList "$Origin/capture"
-  'First, install the small capture app: Chrome is open at the capture page.'
-  'Click Install (the icon at the right of the address bar, or menu > Cast, save and share > Install),'
-  'close the window that opens, then run this script again.'
-  return
+
+$chrome = $null
+if ($app) { $chrome = Join-Path (Split-Path $app.TargetPath) 'chrome.exe' }
+if (-not $chrome -or -not (Test-Path $chrome)) {
+  $chrome = @(
+    "$env:ProgramFiles\Google\Chrome\Application\chrome.exe",
+    "${env:ProgramFiles(x86)}\Google\Chrome\Application\chrome.exe",
+    "$env:LOCALAPPDATA\Google\Chrome\Application\chrome.exe"
+  ) | Where-Object { Test-Path $_ } | Select-Object -First 1
 }
+if (-not $chrome) { throw 'Google Chrome was not found on this computer.' }
+
+$profileArg = '--profile-directory=Default'
+if ($app -and $app.Arguments -match '--profile-directory=("[^"]+"|\S+)') { $profileArg = $Matches[0] }
+$icon = if ($app) { $app.IconLocation } else { "$chrome,0" }
 
 New-Item -ItemType Directory -Force -Path $folder | Out-Null
 $keys = [ordered]@{ task = 'T'; note = 'N'; idea = 'I' }
 foreach ($kind in $keys.Keys) {
   $name = "Quick $kind"
   $lnk = $shell.CreateShortcut((Join-Path $folder "$name.lnk"))
-  $lnk.TargetPath = $app.TargetPath
-  $lnk.Arguments = "$($app.Arguments) --app-launch-url-for-shortcuts-menu-item=$Origin/capture?kind=$kind"
-  $lnk.WorkingDirectory = $app.WorkingDirectory
-  $lnk.IconLocation = $app.IconLocation
+  $lnk.TargetPath = $chrome
+  $lnk.Arguments = "$profileArg --app=$Origin/capture?kind=$kind"
+  $lnk.WorkingDirectory = Split-Path $chrome
+  $lnk.IconLocation = $icon
   $lnk.Description = "Personal OS: $name"
   $lnk.Hotkey = "CTRL+ALT+$($keys[$kind])"
   $lnk.Save()

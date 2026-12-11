@@ -6,7 +6,7 @@ import { Button, Segmented, Textarea } from '@/components/ui';
 import { captureIdea } from '@/core/repos/inbox';
 import { createNoteFromText } from '@/core/repos/notes';
 import { TaskComposer } from '@/features/tasks/TaskComposer';
-import { closeCapture, linkCaptureManifest, shrinkToCapture } from './capture-window';
+import { closeCapture, shrinkToCapture } from './capture-window';
 
 type Kind = 'task' | 'note' | 'idea';
 const KINDS = [
@@ -69,7 +69,7 @@ function TextCapture({ kind, onSaved }: { kind: 'note' | 'idea'; onSaved: (where
 
 /**
  * Quick capture, opened by a desktop hotkey even when the app is closed (scripts/quick-capture-hotkeys.ps1).
- * It runs as its own small app, Personal OS Capture (see capture-window.ts).
+ * It opens in a Chrome app window of its own, apart from the installed app (see capture-window.ts).
  * A small window with one box; it saves, says where the item went, and closes. Nothing else is shown.
  */
 export function CapturePage() {
@@ -80,7 +80,6 @@ export function CapturePage() {
   const timer = useRef<number | undefined>(undefined);
 
   useEffect(() => {
-    const unlink = linkCaptureManifest();
     shrinkToCapture();
     document.title = 'Quick capture · Personal OS';
     const onKey = (e: KeyboardEvent) => {
@@ -88,7 +87,6 @@ export function CapturePage() {
     };
     window.addEventListener('keydown', onKey);
     return () => {
-      unlink();
       window.removeEventListener('keydown', onKey);
       window.clearTimeout(timer.current);
     };
