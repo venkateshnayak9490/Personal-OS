@@ -1,4 +1,4 @@
-import { isDesktopApp } from '@/lib/desktop';
+import { isNativeApp } from '@/lib/platform';
 import { supabase } from './supabase';
 
 /**
@@ -10,10 +10,10 @@ export const VAPID_PUBLIC_KEY =
 
 /**
  * Reminders while the app is closed need a service worker, the Push API and sync (for the server).
- * The desktop app has none of those: it stays in the tray and shows reminders itself.
+ * The native apps have none of those: desktop stays in the tray, Android schedules its own notifications.
  */
 export const pushSupported = () =>
-  !isDesktopApp &&
+  !isNativeApp &&
   !!supabase &&
   'serviceWorker' in navigator &&
   'PushManager' in window &&

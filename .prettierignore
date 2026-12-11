@@ -24,3 +24,5 @@ docs/proposals/sketches-rpg/
 src-tauri/target
 src-tauri/gen
 src-tauri/icons
+# Android project: generated native code and build output.
+android

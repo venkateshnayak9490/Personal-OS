@@ -1,0 +1,11 @@
+{
+  "appId": "app.personalos.mobile",
+  "appName": "Personal OS",
+  "webDir": "dist",
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_personalos",
+      "iconColor": "#0B6E66"
+    }
+  }
+}

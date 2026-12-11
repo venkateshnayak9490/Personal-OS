@@ -1,5 +1,6 @@
 import { format } from 'date-fns';
 import { useEffect, useMemo } from 'react';
+import { useNavigate } from 'react-router';
 import { useNow } from '@/app/use-now';
 import {
   useAllTasks,
@@ -23,6 +24,8 @@ import { nodePath } from '@/app/nav';
 import { supabase } from '@/core/sync/supabase';
 import { useNodeTree } from '@/features/structure/use-tree';
 import { useSync } from '@/features/sync/SyncRunner';
+import { isAndroidApp } from '@/lib/platform';
+import { onNotificationTap, scheduleOnDevice } from './device-notifications';
 
 /** How far ahead device notifications are queued, and how often the queue is refreshed anyway. */
 const HOURS = 48;
@@ -30,7 +33,7 @@ const EVERY_MS = 15 * 60_000;
 /** After a change, wait this long for more changes before rewriting the queue. */
 const SETTLE_MS = 5_000;
 
-interface Row {
+export interface QueueRow {
   id: string;
   fire_at: string;
   title: string;
@@ -42,6 +45,7 @@ interface Row {
  * Keeps the server's push queue (docs/proposals/ADAPTIVE_DAY_AND_PUSH.md §2) equal to the reminders
  * of the next 48 hours, worked out by the same rules as the in-app reminder cards. Runs on every
  * signed-in device; two devices queueing the same reminder write the same row (its key).
+ * The Android app also schedules the same rows on the phone, signed in or not.
  */
 export function PushScheduler() {
   const session = useSync((s) => s.session);
@@ -59,6 +63,9 @@ export function PushScheduler() {
   const shown = useReminders(now - REMINDER_WINDOW_MS);
   const tree = useNodeTree();
   const dayPlans = useDayPlans(today);
+  const navigate = useNavigate();
+
+  useEffect(() => (isAndroidApp ? onNotificationTap((url) => void navigate(url)) : undefined), [navigate]);
 
   const inputs = useMemo((): ReminderInputs | null => {
     if (
@@ -107,7 +114,8 @@ export function PushScheduler() {
   }, [profile, events, tasks, habits, habitLogs, checkins, lists, records, today, tz, dayPlans]);
 
   useEffect(() => {
-    if (!session || !supabase || !inputs || !shown || !tree) return;
+    const queue = !!session && !!supabase;
+    if ((!queue && !isAndroidApp) || !inputs || !shown || !tree) return;
     const healthNode = tree.nodes.find((n) => n.moduleKey === 'health' && !n.deletedAt);
     const off = new Set(notifyOff(profile?.settings));
     const id = setTimeout(() => {
@@ -143,7 +151,8 @@ export function PushScheduler() {
             url: '/',
           });
       }
-      void syncQueue(rows, at).catch(() => {}); // offline or server down: the next run catches up
+      if (queue) void syncQueue(rows, at).catch(() => {}); // offline or server down: the next run catches up
+      if (isAndroidApp) void scheduleOnDevice(rows, at).catch(() => {});
     }, SETTLE_MS);
     return () => clearTimeout(id);
   }, [session, inputs, shown, tree, profile?.settings, now]);
@@ -155,7 +164,7 @@ export function PushScheduler() {
  * Queue rows for these reminders. Several at the same minute (overdue tasks repeating hourly, say)
  * become one notification, like the in-app stack's "+N more", instead of a burst.
  */
-export function toQueueRows(due: Upcoming[], inputs: ReminderInputs, healthPath: string): Row[] {
+export function toQueueRows(due: Upcoming[], inputs: ReminderInputs, healthPath: string): QueueRow[] {
   const byMinute = new Map<number, Upcoming[]>();
   for (const r of due) byMinute.set(r.fireAt, [...(byMinute.get(r.fireAt) ?? []), r]);
   return [...byMinute.entries()].map(([fireAt, group]) =>
@@ -178,7 +187,7 @@ export function toQueueRows(due: Upcoming[], inputs: ReminderInputs, healthPath:
 }
 
 /** Make the server's pending queue equal `rows`: add or update those, delete pending ones not in it. */
-async function syncQueue(rows: Row[], at: number) {
+async function syncQueue(rows: QueueRow[], at: number) {
   const { data: pending, error } = await supabase!
     .from('push_queue')
     .select('id')

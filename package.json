@@ -21,9 +21,14 @@
     "icons": "pwa-assets-generator",
     "check": "npm run typecheck && npm run lint && npm run test",
     "desktop": "tauri dev",
-    "desktop:build": "tauri build"
+    "desktop:build": "tauri build",
+    "android:build": "tsc -b && vite build --mode native && cap sync android"
   },
   "dependencies": {
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/core": "^8.6.3",
+    "@capacitor/local-notifications": "^8.3.1",
     "@date-fns/tz": "^1.5.0",
     "@fontsource-variable/alegreya": "^5.3.1",
     "@fontsource/alegreya-sans": "^5.3.1",
@@ -57,6 +62,7 @@
     "zustand": "^5.1.0"
   },
   "devDependencies": {
+    "@capacitor/cli": "^8.6.3",
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.65.1",
     "@tailwindcss/vite": "^4.3.5",
