@@ -7,8 +7,9 @@ The same web app in a native window, built with [Tauri 2](https://v2.tauri.app).
 - Stays in the tray when you close the window, so reminders keep showing.
 - Ctrl+Alt+T / N / I open a small quick-capture window from anywhere. Another program that owns
   these keys first wins; the app keeps working without them.
-- `personal-os.exe --capture=task|note|idea` opens only the capture window. A Start menu shortcut can
-  call this.
+- `personal-os.exe --capture=task|note|idea` opens only the capture window.
+  `scripts\quick-capture-hotkeys.ps1` points the Ctrl+Alt Start menu shortcuts at it (it finds an
+  installed copy, or pass `-Exe <path>`), so the keys work even when the app isn't running.
 - Opening it again focuses the running app instead of starting a second copy.
 - No service worker: the app's files ship inside it.
 
