@@ -28,6 +28,19 @@ cd android; .\gradlew.bat assembleDebug
 Output: `android\app\build\outputs\apk\debug\app-debug.apk`. To put it on a phone with USB debugging
 on: `adb install -r android\app\build\outputs\apk\debug\app-debug.apk`.
 
+## Release build (the one to install)
+
+`.\gradlew.bat assembleRelease` gives `android\app\build\outputs\apk\release\app-release.apk`:
+debugging off and signed with your own key. The key and its passwords live outside the repo in
+`%USERPROFILE%\personal-os-signing\` (`release.jks` plus `keystore.properties`). Without that folder
+the release APK comes out unsigned and won't install.
+
+Back that folder up somewhere private, and never commit or share it. Every update must be signed with
+the same key: if the key is lost, the next version installs only after you uninstall the old one,
+which also deletes data that hasn't synced.
+
+The app's data is left out of Android's cloud backup (`allowBackup="false"`). Sync is the backup.
+
 ## Data and sign-in
 
 The app has its own local storage. Sign in under Settings → Data with the code from the sign-in
