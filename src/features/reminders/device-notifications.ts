@@ -13,10 +13,7 @@ export function notificationId(key: string): number {
  * itself, so they fire with the app closed and offline. Asks for notification permission once.
  */
 export async function scheduleOnDevice(rows: QueueRow[], at = Date.now()): Promise<void> {
-  let { display } = await LocalNotifications.checkPermissions();
-  if (display === 'prompt' || display === 'prompt-with-rationale')
-    ({ display } = await LocalNotifications.requestPermissions());
-  if (display !== 'granted') return;
+  if (!(await allowOnDevice())) return;
 
   const want = rows
     .filter((r) => Date.parse(r.fire_at) > at)
@@ -29,9 +26,38 @@ export async function scheduleOnDevice(rows: QueueRow[], at = Date.now()): Promi
     }));
   const ids = new Set(want.map((n) => n.id));
   const { notifications: pending } = await LocalNotifications.getPending();
-  const gone = pending.filter((p) => !ids.has(p.id)).map((p) => ({ id: p.id }));
+  const gone = pending.filter((p) => p.id !== TEST_ID && !ids.has(p.id)).map((p) => ({ id: p.id }));
   if (gone.length) await LocalNotifications.cancel({ notifications: gone });
   if (want.length) await LocalNotifications.schedule({ notifications: want });
+}
+
+/** True once the phone lets the app notify; asks the first time. */
+export async function allowOnDevice(): Promise<boolean> {
+  let { display } = await LocalNotifications.checkPermissions();
+  if (display === 'prompt' || display === 'prompt-with-rationale')
+    ({ display } = await LocalNotifications.requestPermissions());
+  return display === 'granted';
+}
+
+export const devicePermission = async () => (await LocalNotifications.checkPermissions()).display;
+
+/** Outside the reminders' hashed ids (they're positive), so rescheduling never cancels it. */
+const TEST_ID = -1;
+
+/** One notification in 5 seconds, to see the phone shows them. False when notifications are off. */
+export async function testOnDevice(): Promise<boolean> {
+  if (!(await allowOnDevice())) return false;
+  await LocalNotifications.schedule({
+    notifications: [
+      {
+        id: TEST_ID,
+        title: 'Personal OS',
+        body: 'Notifications work on this phone',
+        schedule: { at: new Date(Date.now() + 5000), allowWhileIdle: true },
+      },
+    ],
+  });
+  return true;
 }
 
 /** Tapping a reminder opens its page. Returns the undo. */

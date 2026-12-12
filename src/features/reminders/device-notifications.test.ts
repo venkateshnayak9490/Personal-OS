@@ -44,3 +44,18 @@ it('schedules nothing without notification permission', async () => {
   await scheduleOnDevice([row('a', Date.now() + 60_000)]);
   expect(ln.schedule).not.toHaveBeenCalled();
 });
+
+it('sends a test notification only when notifications are allowed', async () => {
+  const { testOnDevice } = await import('./device-notifications');
+  expect(await testOnDevice()).toBe(true);
+  expect(ln.schedule).toHaveBeenCalledOnce();
+  ln.checkPermissions.mockResolvedValueOnce({ display: 'denied' });
+  expect(await testOnDevice()).toBe(false);
+  expect(ln.schedule).toHaveBeenCalledOnce();
+});
+
+it('rescheduling leaves a pending test notification alone', async () => {
+  ln.getPending.mockResolvedValueOnce({ notifications: [{ id: -1 }, { id: 42 }] });
+  await scheduleOnDevice([], 0);
+  expect(ln.cancel).toHaveBeenCalledWith({ notifications: [{ id: 42 }] });
+});
