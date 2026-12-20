@@ -1103,7 +1103,9 @@ function DeviceNotifications() {
   useEffect(() => void devicePermission().then(setPerm), []);
   if (perm === 'denied')
     return (
-      <span className="text-muted text-xs">Off: turn on in Android Settings → Apps → Personal OS → Notifications</span>
+      <span className="text-muted text-xs">
+        Off: turn on in Android Settings → Apps → Personal OS → Notifications
+      </span>
     );
   return (
     <Button
