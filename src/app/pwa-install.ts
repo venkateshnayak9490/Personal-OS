@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { isNativeApp } from '@/lib/platform';
 
 /** Chrome/Edge/Android fire `beforeinstallprompt` when the app is installable. Not in TS DOM lib. */
 interface BeforeInstallPromptEvent extends Event {
@@ -18,7 +19,7 @@ function isStandalone(): boolean {
 
 export const useInstallStore = create<InstallState>((set, get) => ({
   deferred: null,
-  installed: isStandalone(),
+  installed: isNativeApp || isStandalone(), // the desktop and phone apps are installed already
   promptInstall: async () => {
     const ev = get().deferred;
     if (!ev) return false;
