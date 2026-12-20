@@ -9,6 +9,8 @@ import { db } from '@/core/db';
 import { mergeDuplicateSections, planSectionMerges } from '@/core/repos/merge-sections';
 import { resetSyncState } from '@/core/sync/engine';
 import { supabase, supabaseBackend, syncConfigured } from '@/core/sync/supabase';
+import { isAndroidApp } from '@/lib/platform';
+import { ANDROID_SIGNIN_URL } from './android-signin';
 import { syncNow, useSync } from './SyncRunner';
 
 /** Settings: sign in with an emailed link, see sync status, sign out, delete cloud data. */
@@ -51,7 +53,9 @@ export function AccountCard({ redirectPath = '/settings/data' }: { redirectPath?
             }
             const { error: err } = await supabase!.auth.signInWithOtp({
               email: email.trim(),
-              options: { emailRedirectTo: `${location.origin}${redirectPath}` },
+              options: {
+                emailRedirectTo: isAndroidApp ? ANDROID_SIGNIN_URL : `${location.origin}${redirectPath}`,
+              },
             });
             if (err) throw new Error(err.message);
             setSent(true);
@@ -63,7 +67,12 @@ export function AccountCard({ redirectPath = '/settings/data' }: { redirectPath?
           nothing is lost. The Vault and private journal entries stay encrypted: the server only ever sees
           ciphertext.
         </p>
-        {sent ? (
+        {sent && isAndroidApp ? (
+          // Supabase's built-in email has only the link, so the phone gets no code box (docs/ANDROID.md).
+          <p className="text-sm font-medium">
+            Open the email on this phone and tap the sign-in link. It opens this app and signs you in.
+          </p>
+        ) : sent ? (
           <div className="space-y-2">
             <p className="text-sm font-medium">
               Check your email: open the sign-in link on this device, or type the code from the email.

@@ -77,6 +77,8 @@ import { allNavItems } from '@/app/nav';
 import { RETENTION_CHOICES, retentionOf } from '@/core/repos/trash';
 import { useUIStore } from '@/app/ui-store';
 import { cn } from '@/lib/cn';
+import { isAndroidApp } from '@/lib/platform';
+import { devicePermission, testOnDevice } from '@/features/reminders/device-notifications';
 
 const BACKDROPS = [
   { value: 'realm', label: 'Realm' },
@@ -804,7 +806,11 @@ export function SettingsPage() {
           <Block id="set-reminders" title="Notifications">
             <SettingRow
               label="Reminders"
-              hint="Reminders show inside the app while it is open. Allow notifications to also see them when this tab is in the background."
+              hint={
+                isAndroidApp
+                  ? 'Reminders reach this phone even when the app is closed. If a test arrives but reminders do not, set Battery to Unrestricted for Personal OS in Android Settings.'
+                  : 'Reminders show inside the app while it is open. Allow notifications to also see them when this tab is in the background.'
+              }
             >
               <NotificationsButton />
             </SettingRow>
@@ -816,7 +822,7 @@ export function SettingsPage() {
                 <PushControls />
               </SettingRow>
             )}
-            {pushSupported() && (
+            {(pushSupported() || isAndroidApp) && (
               <SettingRow
                 label="Notify me about"
                 hint="Which reminders reach your devices when the app is closed. Applies to all your devices. Reminders inside the app stay as they are."
@@ -1091,7 +1097,37 @@ function PushControls() {
   );
 }
 
+/** The Android app notifies through the phone, not the web Notification API (missing in its WebView). */
+function DeviceNotifications() {
+  const [perm, setPerm] = useState<string>();
+  useEffect(() => void devicePermission().then(setPerm), []);
+  if (perm === 'denied')
+    return (
+      <span className="text-muted text-xs">
+        Off: turn on in Android Settings → Apps → Personal OS → Notifications
+      </span>
+    );
+  return (
+    <Button
+      size="sm"
+      onClick={() =>
+        void attempt(async () => {
+          const ok = await testOnDevice();
+          setPerm(ok ? 'granted' : 'denied');
+          if (ok) toast('A test notification arrives in 5 seconds');
+        })
+      }
+    >
+      {perm === 'granted' ? 'Send a test' : 'Allow notifications'}
+    </Button>
+  );
+}
+
 function NotificationsButton() {
+  return isAndroidApp ? <DeviceNotifications /> : <WebNotifications />;
+}
+
+function WebNotifications() {
   const supported = 'Notification' in window;
   const [perm, setPerm] = useState(supported ? Notification.permission : 'denied');
   if (!supported) return <span className="text-muted text-xs">Not supported here</span>;

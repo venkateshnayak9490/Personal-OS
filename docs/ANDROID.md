@@ -43,6 +43,11 @@ The app's data is left out of Android's cloud backup (`allowBackup="false"`). Sy
 
 ## Data and sign-in
 
-The app has its own local storage. Sign in under Settings → Data with the code from the sign-in
-email. The link would open the browser instead of the app. Supabase's email template must include
-`{{ .Token }}` for the code to appear.
+The app has its own local storage, so sign in under Settings → Data to bring your data over. Tap the
+link in the sign-in email on the phone: it opens the app (`app.personalos.mobile://signin`), which
+finishes signing in. That address must be in Supabase → Authentication → URL Configuration →
+Redirect URLs; if it isn't, the link opens the website instead. The app uses PKCE, so the link is
+useless to any other app that claims the same address.
+
+Supabase's built-in emails have no code to type. The code box only works once custom SMTP is set up
+and the Magic Link template includes `{{ .Token }}`.
