@@ -1,5 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
-import { isAndroidApp } from '@/lib/platform';
+import { isNativeApp } from '@/lib/platform';
 import type { NewRow, ServerRow, SyncBackend } from './backend';
 
 /**
@@ -11,10 +11,10 @@ const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
 const key = (import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ?? import.meta.env.VITE_SUPABASE_ANON_KEY) as
   string | undefined;
 
-// Android gets PKCE: its sign-in link carries a code only this app can redeem, so another app
-// claiming the link's scheme gains nothing.
+// The installed apps get PKCE: their sign-in link carries a code only this app can redeem, so
+// another program claiming the link's scheme gains nothing.
 export const supabase =
-  url && key ? createClient(url, key, isAndroidApp ? { auth: { flowType: 'pkce' } } : undefined) : null;
+  url && key ? createClient(url, key, isNativeApp ? { auth: { flowType: 'pkce' } } : undefined) : null;
 export const syncConfigured = !!supabase;
 
 const COLS = 'tbl,id,data,updated_at,seq';
