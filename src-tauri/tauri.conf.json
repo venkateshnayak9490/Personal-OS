@@ -24,6 +24,9 @@
     ],
     "security": { "csp": null }
   },
+  "plugins": {
+    "deep-link": { "desktop": { "schemes": ["app.personalos.desktop"] } }
+  },
   "bundle": {
     "active": true,
     "targets": ["nsis"],

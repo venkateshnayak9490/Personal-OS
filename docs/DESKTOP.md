@@ -29,5 +29,8 @@ Output: `src-tauri\target\release\personal-os.exe` and the installer
 ## Data and sign-in
 
 The desktop app has its own local storage (separate from Chrome). Sign in under Settings → Data to
-sync your data into it. Use the code from the sign-in email: a link opens the browser instead of the
-app. Supabase's email template must include `{{ .Token }}` for the code to appear.
+sync your data into it. Click the link in the sign-in email: the browser asks to open Personal OS, and
+the app finishes signing in. Each launch registers the `app.personalos.desktop://` address with
+Windows for the current user, so the link reaches whichever copy of the exe you last ran. That
+address must be in Supabase → Authentication → URL Configuration → Redirect URLs, or the link opens
+the website instead. The app uses PKCE, so the link is useless to any other program.

@@ -23,7 +23,7 @@ import { Toaster } from './toast';
 import { isNativeApp } from '@/lib/platform';
 import { UpdatePrompt } from './UpdatePrompt';
 import { useAndroidBack } from './android-back';
-import { useAndroidSignIn } from '@/features/sync/android-signin';
+import { useNativeSignIn } from '@/features/sync/native-signin';
 import { useSystemThemeListener } from './theme';
 import { useUIStore } from './ui-store';
 import { cn } from '@/lib/cn';
@@ -33,7 +33,7 @@ const WIDE = ['/calendar', '/lists/', '/analytics'];
 export function AppShell() {
   useSystemThemeListener();
   useAndroidBack();
-  useAndroidSignIn();
+  useNativeSignIn();
   const { pathname } = useLocation();
   const profile = useProfile();
   const nodeDialog = useUIStore((s) => s.nodeDialog);

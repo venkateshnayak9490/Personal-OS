@@ -39,6 +39,7 @@
     "@fullcalendar/timegrid": "^6.1.22",
     "@supabase/supabase-js": "2.118.0",
     "@tauri-apps/api": "^2.13.0",
+    "@tauri-apps/plugin-deep-link": "^2.6.3",
     "@tiptap/extension-list": "^3.34.0",
     "@tiptap/extensions": "^3.34.0",
     "@tiptap/pm": "^3.34.0",

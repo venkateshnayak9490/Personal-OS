@@ -3,12 +3,14 @@
 //! - Closing the main window keeps the app in the tray, so hotkeys and reminders keep working.
 //! - A second launch focuses the running app instead of starting another.
 //! - `personal-os.exe --capture=task|note|idea` opens only the capture window (for Start menu shortcuts).
+//! - The sign-in email's link (`app.personalos.desktop://signin`) opens the app, which finishes signing in.
 
 use tauri::{
     menu::{Menu, MenuItem},
     tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent},
     AppHandle, Manager, WebviewUrl, WebviewWindowBuilder, WindowEvent,
 };
+use tauri_plugin_deep_link::DeepLinkExt;
 use tauri_plugin_global_shortcut::{Code, GlobalShortcutExt, Modifiers, Shortcut, ShortcutState};
 
 const HOTKEYS: [(Code, &str); 3] = [(Code::KeyT, "task"), (Code::KeyN, "note"), (Code::KeyI, "idea")];
@@ -73,9 +75,14 @@ pub fn run() {
             Some(kind) => open_capture(app, kind),
             None => show_main(app),
         }))
+        .plugin(tauri_plugin_deep_link::init())
         .plugin(hotkeys)
         .plugin(tauri_plugin_notification::init())
         .setup(|app| {
+            // Points the sign-in link's scheme at this exe (current user only), so a moved build still works.
+            if let Err(e) = app.deep_link().register_all() {
+                eprintln!("sign-in link: {e}");
+            }
             // The main window starts hidden, so a capture-only launch doesn't flash it.
             match capture_arg(&std::env::args().collect::<Vec<_>>()) {
                 Some(kind) => open_capture(app.handle(), kind),
