@@ -8,7 +8,7 @@
   },
   "detector": {
     "ignoreRules": [],
-    "ignoreFiles": [],
+    "ignoreFiles": ["android/app/src/main/assets/public/**"],
     "ignoreValues": [
       {
         "rule": "design-system-color",
