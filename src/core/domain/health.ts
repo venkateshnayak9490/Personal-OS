@@ -9,6 +9,7 @@ export interface HealthPlan {
   lunch: string;
   dinner: string;
   bed: string;
+  /** In 250 ml glasses, like `waterGlasses`; shown in litres. */
   waterTarget: number;
   /** A water nudge every this many hours, from waking until bed. */
   waterEveryH: number;
@@ -186,6 +187,12 @@ export function dayFor(event: HealthEvent, s: HealthStamp): LocalDate {
 /** The time to show for a stamp. */
 export const shownTime = (s: HealthStamp) => s.corrected ?? s.time;
 
+/**
+ * Water is stored as 250 ml glasses (older records and devices count that way) and shown in litres.
+ */
+export const GLASS_L = 0.25;
+export const litres = (glasses: number) => +(glasses * GLASS_L).toFixed(2);
+
 /** A plan item about drinking water: marking it done counts a glass (one water number). */
 export const isWaterItem = (r: Pick<HealthRoutine, 'title'>) => /\bwater\b/i.test(r.title);
 
@@ -288,7 +295,7 @@ export function healthReminders(
     const i = slots.findLastIndex((s) => dueInstant({ dueDate: today, dueTime: s }, tz)! <= now);
     const expected = Math.ceil((plan.waterTarget * (i + 1)) / (slots.length + 1));
     if (i >= 0 && had < expected)
-      push('water', `Drink water (${had} of ${plan.waterTarget} so far)`, slots[i]!);
+      push('water', `Drink water (${litres(had)} of ${litres(plan.waterTarget)} L so far)`, slots[i]!);
   }
   return out;
 }

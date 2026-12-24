@@ -6,6 +6,7 @@ import type {
   Checkin,
   Collection,
   DayPlan,
+  Feedback,
   CollectionRecord,
   FocusSession,
   Goal,
@@ -86,6 +87,7 @@ export class PersonalOSDB extends Dexie {
   routines!: EntityTable<Routine, 'id'>;
   checkins!: EntityTable<Checkin, 'id'>;
   dayPlans!: EntityTable<DayPlan, 'id'>;
+  feedback!: EntityTable<Feedback, 'id'>;
   vaultMeta!: EntityTable<VaultMeta, 'id'>;
   vaultItems!: EntityTable<VaultItem, 'id'>;
   /** Sync bookkeeping (this device only): field times of the server copy last merged. */
@@ -184,6 +186,11 @@ export class PersonalOSDB extends Dexie {
     this.version(12).stores({
       dayPlans: 'id, date, updatedAt',
     });
+
+    // v13: feedback on the app. Older versions skipped its rows when syncing, so read everything again once.
+    this.version(13)
+      .stores({ feedback: 'id, updatedAt' })
+      .upgrade((tx) => tx.table('meta').delete('sync.cursor'));
   }
 }
 
@@ -222,6 +229,7 @@ export const ENTITY_TABLES = [
   'routines',
   'checkins',
   'dayPlans',
+  'feedback',
   'vaultMeta',
   'vaultItems',
 ] as const;

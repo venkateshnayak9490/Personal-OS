@@ -70,6 +70,10 @@ describe('health plan', () => {
     const due = (c?: Checkin) =>
       healthReminders(DEFAULT_PLAN, day, c, undefined, now, 6 * HOUR).map((r) => r.target.id);
     expect(due()).toEqual(['breakfast', 'lunch', 'water']); // one water nudge, the latest
+    const sip = { date: day, waterGlasses: 1 } as Checkin;
+    expect(healthReminders(DEFAULT_PLAN, day, sip, undefined, now, 6 * HOUR).at(-1)!.title).toBe(
+      'Drink water (0.25 of 2 L so far)',
+    );
     const fed = { date: day, meals: { breakfast: '08:40', lunch: '13:32' }, waterGlasses: 4 } as Checkin;
     expect(due(fed)).toEqual([]);
     // Bedtime: until tomorrow's check-in has a bedtime.

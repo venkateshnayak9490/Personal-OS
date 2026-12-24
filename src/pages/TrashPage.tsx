@@ -44,6 +44,7 @@ const KIND: Record<string, string> = {
   routines: 'Routine',
   vaultItems: 'Vault item',
   inbox: 'Idea',
+  feedback: 'Feedback',
 };
 
 const daysLeft = (deletedAt: number, keep: number) =>

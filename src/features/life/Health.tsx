@@ -32,6 +32,8 @@ import { eachDay } from '@/core/domain/analytics';
 import {
   bedTiming,
   DEFAULT_PLAN,
+  GLASS_L,
+  litres,
   MEAL_LABEL,
   mealTiming,
   MEALS,
@@ -162,17 +164,18 @@ function PlanSheet({ plan, onClose }: { plan: HealthPlan; onClose: () => void })
     </div>
   );
   // Numbers are kept as typed; an empty or out-of-range value is named, never quietly replaced.
-  const [waterRaw, setWaterRaw] = useState(String(plan.waterTarget));
+  const [waterRaw, setWaterRaw] = useState(String(litres(plan.waterTarget)));
   const [everyRaw, setEveryRaw] = useState(String(plan.waterEveryH));
   const [targetRaw, setTargetRaw] = useState(String(plan.sleepTargetH));
   const [leastRaw, setLeastRaw] = useState(String(plan.sleepMinH));
   const hours = (v: string) => (v.trim() === '' ? NaN : Number(v));
   const inRange = (v: string, max: number) => /^\d+$/.test(v) && +v >= 1 && +v <= max;
+  const waterOk = (v: string) => hours(v) >= GLASS_L && hours(v) <= 5;
   const problem =
     windowProblem(p) ??
     sleepProblem({ sleepTargetH: hours(targetRaw), sleepMinH: hours(leastRaw) }) ??
-    (!inRange(waterRaw, 20)
-      ? 'Glasses of water a day: enter a number from 1 to 20'
+    (!waterOk(waterRaw)
+      ? 'Water a day: enter 0.25 to 5 litres'
       : !inRange(everyRaw, 6)
         ? 'Water reminder: enter every 1 to 6 hours'
         : null);
@@ -259,17 +262,19 @@ function PlanSheet({ plan, onClose }: { plan: HealthPlan; onClose: () => void })
         {time('breakfast', 'Breakfast')}
         {time('lunch', 'Lunch')}
         {time('dinner', 'Dinner')}
-        <Field label="Glasses of water a day" htmlFor="plan-water">
+        <Field label="Water a day (litres)" htmlFor="plan-water">
           <Input
             id="plan-water"
             type="number"
-            min={1}
-            max={20}
+            inputMode="decimal"
+            min={GLASS_L}
+            max={5}
+            step={GLASS_L}
             value={waterRaw}
-            aria-invalid={!inRange(waterRaw, 20)}
+            aria-invalid={!waterOk(waterRaw)}
             onChange={(e) => {
               setWaterRaw(e.target.value);
-              if (inRange(e.target.value, 20)) set('waterTarget', +e.target.value);
+              if (waterOk(e.target.value)) set('waterTarget', +e.target.value / GLASS_L);
             }}
           />
         </Field>
@@ -679,13 +684,13 @@ export function HealthSection() {
               <div className="min-w-0 flex-1">
                 <div className="text-[15px] font-medium md:text-sm">Water</div>
                 <div className="text-meta text-muted tabular-nums">
-                  {water} of {plan.waterTarget} glasses
+                  {litres(water)} of {litres(plan.waterTarget)} L
                 </div>
               </div>
               <Button
                 variant="ghost"
                 size="icon-sm"
-                aria-label="One glass less"
+                aria-label="250 ml less"
                 disabled={!water}
                 onClick={() => void attempt(() => addWater(day, -1))}
               >
@@ -705,15 +710,15 @@ export function HealthSection() {
               <Button
                 size="sm"
                 className="max-md:h-11"
-                aria-label="Had a glass of water"
+                aria-label="Had 250 ml of water"
                 onClick={() =>
                   void attempt(async () => {
                     await addWater(day);
-                    toast('Glass of water logged', () => addWater(day, -1));
+                    toast('250 ml of water logged', () => addWater(day, -1));
                   })
                 }
               >
-                <Plus className="size-4" /> Glass
+                <Plus className="size-4" /> 250 ml
               </Button>
             </div>
             <ProgressBar

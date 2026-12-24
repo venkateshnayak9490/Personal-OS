@@ -30,8 +30,8 @@ test('health: set a plan, log meals, water and sleep on time, get reminded', asy
   await expect(today.getByText('tapped 08:40')).toBeVisible(); // the original tap is kept
   await today.getByLabel('Went to bed at').fill('23:40');
   await expect(today.getByText('7.5 h')).toBeVisible();
-  await today.getByRole('button', { name: 'Had a glass of water' }).click();
-  await expect(today.getByText('1 of 8 glasses')).toBeVisible();
+  await today.getByRole('button', { name: 'Had 250 ml of water' }).click();
+  await expect(today.getByText('0.25 of 2 L')).toBeVisible();
 
   // Lunch time: the reminder logs it in one tap.
   await page.clock.runFor(4.5 * 3_600_000);
