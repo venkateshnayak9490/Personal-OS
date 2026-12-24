@@ -36,7 +36,7 @@ import {
   type NavGroup,
   type NavItem,
 } from './nav';
-import { GAME_MENUS, keyFor } from './menus';
+import { keyFor, SHORTCUTS } from './shortcuts';
 import { useUIStore } from './ui-store';
 import { useMediaQuery } from './use-media-query';
 
@@ -45,7 +45,7 @@ function itemClass(active: boolean, collapsed: boolean) {
     'flex min-h-8 items-center gap-3 rounded-md px-2.5 text-[13.5px] transition-colors',
     // The rail is what tablets get: a full 44px touch target per item.
     collapsed && 'min-h-11 justify-center px-0',
-    // On the dusk shell: the current screen is a lit row in bold white, edged in gold.
+    // The current screen is a lit row in bold white, edged in gold.
     active
       ? 'bg-shell-2 ring-gold/55 font-semibold text-shell-strong ring-1 ring-inset'
       : 'text-shell-fg hover:bg-shell-2/70 hover:text-shell-strong',
@@ -55,7 +55,7 @@ function itemClass(active: boolean, collapsed: boolean) {
 function Item({ item, collapsed, badge }: { item: NavItem; collapsed: boolean; badge?: ReactNode }) {
   const Icon = item.icon;
   const keyMap = useUIStore((s) => s.keyMap);
-  const menu = GAME_MENUS.find((m) => m.navKey === item.key);
+  const shortcut = SHORTCUTS.find((s) => s.navKey === item.key);
   return (
     <NavLink
       to={item.path}
@@ -67,14 +67,14 @@ function Item({ item, collapsed, badge }: { item: NavItem; collapsed: boolean; b
       <Icon className="size-[18px] shrink-0" />
       {!collapsed && <span className="flex-1 truncate">{item.title}</span>}
       {!collapsed && !!badge && <span className="text-shell-muted text-xs">{badge}</span>}
-      {/* The game menu key that opens this page from anywhere. */}
-      {!collapsed && menu && (
+      {/* The key that opens this page from anywhere. */}
+      {!collapsed && shortcut && (
         <kbd
           aria-hidden
-          title={`${menu.title}: press ${keyFor(menu, keyMap).toUpperCase()}`}
+          title={`Press ${keyFor(shortcut, keyMap).toUpperCase()}`}
           className="text-shell-muted rounded-sm border border-current/30 px-1 font-sans text-[10.5px] leading-4"
         >
-          {keyFor(menu, keyMap).toUpperCase()}
+          {keyFor(shortcut, keyMap).toUpperCase()}
         </kbd>
       )}
     </NavLink>

@@ -2,10 +2,10 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { useMemo } from 'react';
 import { useUIStore } from '@/app/ui-store';
 import { db } from '@/core/db';
-import { computeProgress, type RealmProgress } from '@/core/domain/xp';
+import { computeProgress, type Progress } from '@/core/domain/xp';
 
-/** Your realm's progress, recomputed whenever a record changes; undefined while loading or when switched off. */
-export function useRealmProgress(): RealmProgress | undefined {
+/** Your progress, recomputed whenever a record changes; undefined while loading or when switched off. */
+export function useProgress(): Progress | undefined {
   const on = useUIStore((s) => s.progression);
   const input = useLiveQuery(async () => {
     if (!on) return undefined;

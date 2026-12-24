@@ -58,9 +58,9 @@ describe('experience, honestly', () => {
         { ...base, id: 'w2', date: '2026-12-08', title: 'Pull', nodeId: 'gym' }, // never ended
       ] as WorkoutSession[],
     });
-    expect(p.realm.xp).toBe(XP.task + XP.workout);
-    expect(p.regions.get('work')?.xp).toBe(XP.task);
-    expect(p.regions.get('self')?.xp).toBe(XP.workout);
+    expect(p.overall.xp).toBe(XP.task + XP.workout);
+    expect(p.sections.get('work')?.xp).toBe(XP.task);
+    expect(p.sections.get('self')?.xp).toBe(XP.workout);
     expect(p.attributes.intellect.xp).toBe(XP.task);
     expect(p.attributes.strength.xp).toBe(XP.workout);
   });
@@ -87,7 +87,7 @@ describe('experience, honestly', () => {
       habits: [habit],
       habitLogs: [...[1, 2, 3, 4, 5, 6, 7].map((d) => log(d, 'done')), log(8, 'skipped'), log(9, 'rest')],
     });
-    expect(p.realm.xp).toBe(7 * XP.habitDay);
+    expect(p.overall.xp).toBe(7 * XP.habitDay);
     expect(p.skills[0]).toMatchObject({ days: 7, rank: 'Apprentice', next: 30 });
   });
 
@@ -96,7 +96,7 @@ describe('experience, honestly', () => {
       ...empty,
       tasks: Array.from({ length: 3 }, (_, i) => task(`t${i}`, {})),
     });
-    expect(p.achievements.find((a) => a.id === 'quests-100')).toMatchObject({
+    expect(p.achievements.find((a) => a.id === 'tasks-100')).toMatchObject({
       done: false,
       progress: [3, 100],
     });

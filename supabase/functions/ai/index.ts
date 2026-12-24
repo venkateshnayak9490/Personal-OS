@@ -1,8 +1,8 @@
-// Edge Function "ai": the Sage. Answers signed-in users only, within a daily limit, through free
+// Edge Function "ai": the AI advisor. Answers signed-in users only, within a daily limit, through free
 // providers whose keys never leave the server. It keeps nothing: no prompt or answer is stored or logged.
 // Secrets (Supabase → Edge Functions → Secrets): CF_ACCOUNT_ID + CF_API_TOKEN (Cloudflare Workers AI)
 // and/or GROQ_API_KEY. Optional: CF_MODEL, GROQ_MODEL, AI_DAILY_LIMIT (default 50), AI_DISABLED=1.
-// SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are provided by Supabase. Setup: docs/SAGE_SETUP.md.
+// SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are provided by Supabase. Setup: docs/AI_ADVISOR_SETUP.md.
 import { createClient } from 'npm:@supabase/supabase-js@2.118.0';
 import { providersFrom, runChain, validMessages } from '../_shared/ai-chain.ts';
 

@@ -8,7 +8,7 @@ import { createTask } from '@/core/repos/tasks';
 import { resetDb } from '@/test/db-reset';
 import { allNavItems } from './nav';
 import { routes } from './routes';
-import { PLAIN_STORAGE_KEY, THEME_STORAGE_KEY, useThemeStore } from './theme';
+import { THEME_STORAGE_KEY, useThemeStore } from './theme';
 import { useToasts } from './toast';
 import { useUIStore } from './ui-store';
 
@@ -180,73 +180,32 @@ describe('app shell (after onboarding)', () => {
     expect(await screen.findByRole('dialog', { name: 'New task' })).toBeInTheDocument();
   });
 
-  it('menu keys open pages over the current one, switch, and close; never while typing', async () => {
+  it('page keys jump to a page, but never while typing or in a dialog', async () => {
     const router = renderAt('/tasks');
     const user = userEvent.setup();
     await screen.findByRole('heading', { level: 1, name: 'All Tasks' });
 
-    await user.keyboard('q');
-    const scroll = await screen.findByRole('dialog', { name: 'Quest Scroll' });
-    expect(router.state.location.search).toBe('?menu=scroll');
-    expect(scroll).toHaveAccessibleDescription('Today'); // the plain name beside the world name
+    // Typing an I in a field types it.
+    await user.type(screen.getByLabelText('New task title'), 'i');
+    expect(router.state.location.pathname).toBe('/tasks');
 
-    await user.keyboard('i'); // switches menus in place
-    expect(await screen.findByRole('dialog', { name: 'Courier' })).toBeInTheDocument();
-    expect(router.state.location.search).toBe('?menu=courier');
+    await user.click(document.body);
+    await user.keyboard('i');
+    await waitFor(() => expect(router.state.location.pathname).toBe('/inbox'));
 
+    await user.keyboard('n');
+    await screen.findByRole('dialog', { name: 'New task' });
     await user.keyboard('{Escape}');
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
-    expect(router.state.location.pathname).toBe('/tasks');
-    expect(router.state.location.search).toBe('');
-
-    // Typing a Q in a field types it.
-    await user.type(screen.getByLabelText('New task title'), 'q');
-    expect(screen.queryByRole('dialog', { name: 'Quest Scroll' })).not.toBeInTheDocument();
-    // On its own page a key does nothing.
-    await user.click(document.body);
-    await user.keyboard('l');
-    expect(screen.queryByRole('dialog', { name: 'Quest Log' })).not.toBeInTheDocument();
+    await user.keyboard('t');
+    await waitFor(() => expect(router.state.location.pathname).toBe('/'));
   });
 
-  it('Home shows your sections as places on the map; 1 travels to the first building', async () => {
-    const router = renderAt('/home');
-    const map = await screen.findByRole('region', { name: 'World map' });
-    expect(await within(map).findByRole('link', { name: /^Research, Laboratory/ })).toBeInTheDocument();
-    expect(within(map).getByRole('navigation', { name: 'Action bar' })).toBeInTheDocument();
-    await userEvent.keyboard('1');
-    const research = (await db.nodes.toArray()).find((n) => n.title === 'Research')!;
-    await waitFor(() => expect(router.state.location.pathname).toBe(`/s/${research.id}`));
-  });
-
-  it('a building opens as a location with its noticeboard; Esc goes back to the map', async () => {
-    const research = (await db.nodes.toArray()).find((n) => n.title === 'Research')!;
-    const router = renderAt(`/s/${research.id}`);
-    expect(await screen.findByText('Laboratory')).toBeInTheDocument();
-    expect(await screen.findByRole('list', { name: 'Noticeboard' })).toHaveTextContent(
-      'Nothing waiting here',
-    );
-    await userEvent.keyboard('{Escape}');
-    await waitFor(() => expect(router.state.location.pathname).toBe('/home'));
-  });
-
-  it('Esc on the map opens the game menu; Lost & Found opens from it', async () => {
-    renderAt('/home');
-    await screen.findByRole('region', { name: 'World map' });
-    await userEvent.keyboard('{Escape}');
-    const menu = await screen.findByRole('dialog', { name: 'Game menu' });
-    expect(within(menu).getByRole('button', { name: /Save backup/ })).toBeInTheDocument();
-    await userEvent.click(within(menu).getByRole('link', { name: /Lost & Found/ }));
-    expect(await screen.findByRole('dialog', { name: 'Lost & Found' })).toHaveAccessibleDescription('Trash');
-  });
-
-  it('the Sage is off until you turn it on, then shows exactly what would be sent', async () => {
-    renderAt('/home');
-    await screen.findByRole('region', { name: 'World map' });
-    await userEvent.keyboard('{Escape}');
-    const menu = await screen.findByRole('dialog', { name: 'Game menu' });
-    await userEvent.click(within(menu).getByRole('link', { name: /Ask the Sage/ }));
-    const sage = await screen.findByRole('dialog', { name: 'The Sage' });
-    expect(sage).toHaveTextContent('off until you turn it on');
+  it('the AI advisor is off until you turn it on, then shows exactly what would be sent', async () => {
+    renderAt('/advisor');
+    await screen.findByRole('heading', { level: 1, name: 'AI advisor' });
+    const page = screen.getByRole('main');
+    expect(await within(page).findByText(/off until you turn it on/)).toBeInTheDocument();
 
     // On, with only Work allowed: a Work task is listed, a Personal Life one is not.
     const roots = (await db.nodes.toArray()).filter((n) => !n.parentId);
@@ -255,26 +214,19 @@ describe('app shell (after onboarding)', () => {
     await createTask({ title: 'Draft thesis intro', nodeId: work.id });
     await createTask({ title: 'Thesis gift for mum', nodeId: life.id });
     await updateProfileSettings({ ai: { enabled: true, areas: [work.id] } });
-    await userEvent.type(await within(sage).findByRole('textbox', { name: 'Your question' }), 'thesis');
-    expect(await within(sage).findByText(/Task: "Draft thesis intro"/)).toBeInTheDocument();
-    expect(within(sage).queryByText(/Thesis gift/)).toBeNull();
+    await userEvent.type(await within(page).findByRole('textbox', { name: 'Your question' }), 'thesis');
+    expect(await within(page).findByText(/Task: "Draft thesis intro"/)).toBeInTheDocument();
+    expect(within(page).queryByText(/Thesis gift/)).toBeNull();
     // No sync in tests: nothing can be sent.
-    expect(within(sage).getByRole('button', { name: /Ask the Sage/ })).toBeDisabled();
+    expect(within(page).getByRole('button', { name: /^Ask/ })).toBeDisabled();
   });
 
-  it('the Character sheet shows your realm level, and Settings can turn progression off', async () => {
+  it('Analytics shows your level, and Settings can turn levels off', async () => {
     renderAt('/analytics');
-    expect(await screen.findByRole('region', { name: 'Character sheet' })).toHaveTextContent('Realm level');
+    expect(await screen.findByRole('region', { name: 'Your level' })).toHaveTextContent('Level');
     useUIStore.getState().setProgression(false);
-    await waitFor(() => expect(screen.queryByRole('region', { name: 'Character sheet' })).toBeNull());
+    await waitFor(() => expect(screen.queryByRole('region', { name: 'Your level' })).toBeNull());
     useUIStore.getState().setProgression(true);
-  });
-
-  it('M goes to the map (Home) as a place', async () => {
-    const router = renderAt('/tasks');
-    await screen.findByRole('heading', { level: 1, name: 'All Tasks' });
-    await userEvent.keyboard('m');
-    await waitFor(() => expect(router.state.location.pathname).toBe('/home'));
   });
 
   it('shows a not-found page for unknown routes', async () => {
@@ -291,20 +243,10 @@ describe('app shell (after onboarding)', () => {
     expect(document.documentElement.classList.contains('dark')).toBe(true);
     expect(useThemeStore.getState().theme).toBe('dark');
   });
-
-  it('switches to Plain view (no sky backdrop) and back', async () => {
-    renderAt('/settings/general');
-    await userEvent.click(await screen.findByRole('radio', { name: 'Plain' }));
-    expect(document.documentElement.classList.contains('plain')).toBe(true);
-    expect(localStorage.getItem(PLAIN_STORAGE_KEY)).toBe('1');
-    await userEvent.click(screen.getByRole('radio', { name: 'Realm' }));
-    expect(document.documentElement.classList.contains('plain')).toBe(false);
-    expect(useThemeStore.getState().plain).toBe(false);
-  });
 });
 
-describe('spellbook (Ctrl+K)', () => {
-  it('lists spells after a slash and makes a real note', async () => {
+describe('commands (Ctrl+K)', () => {
+  it('lists commands after a slash and makes a real note', async () => {
     await onboard();
     const router = renderAt('/home');
     const user = userEvent.setup();

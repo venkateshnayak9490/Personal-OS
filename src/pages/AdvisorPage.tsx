@@ -1,16 +1,17 @@
 import { Sparkles } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router';
+import { PageHeader } from '@/components/PageHeader';
 import { Badge, Button, Textarea } from '@/components/ui';
 import {
   aiOf,
-  askSage,
+  askAdvisor,
   buildMessages,
   gatherContext,
   type Invoke,
-  type SageAnswer,
+  type AdvisorAnswer,
   type Shared,
-} from '@/core/ai/sage';
+} from '@/core/ai/advisor';
 import { toLocalDate } from '@/core/domain/tasks';
 import { useAllTasks, useHabits, useNotes, useProfile } from '@/core/hooks';
 import { supabase } from '@/core/sync/supabase';
@@ -33,8 +34,8 @@ function SharedList({ items }: { items: Shared[] }) {
   );
 }
 
-/** The Sage: ask a question about your plans. You see every item before it is sent, and nothing is saved. */
-export function SagePanel() {
+/** The advisor: ask a question about your plans. You see every item before it is sent, and nothing is saved. */
+export function AdvisorPage() {
   const ai = aiOf(useProfile()?.settings);
   const session = useSync((s) => s.session);
   const tasks = useAllTasks();
@@ -45,7 +46,7 @@ export function SagePanel() {
   const [q, setQ] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const [answer, setAnswer] = useState<(SageAnswer & { shared: Shared[]; question: string }) | null>(null);
+  const [answer, setAnswer] = useState<(AdvisorAnswer & { shared: Shared[]; question: string }) | null>(null);
 
   const shared = useMemo(
     () =>
@@ -68,13 +69,14 @@ export function SagePanel() {
 
   if (!ai.enabled)
     return (
-      <div className="mx-auto max-w-xl space-y-3 pb-4">
+      <div className="max-w-xl space-y-3 pb-4">
+        <PageHeader title="AI advisor" icon={Sparkles} />
         <p>
-          The Sage is an advisor on free AI services. It is off until you turn it on and choose which areas it
-          may read.
+          The advisor runs on free AI services. It is off until you turn it on and choose which areas it may
+          read.
         </p>
-        <Link to="/settings/ai" replace className="text-accent underline-offset-2 hover:underline">
-          Settings, The Sage
+        <Link to="/settings/ai" className="text-accent underline-offset-2 hover:underline">
+          Settings, AI advisor
         </Link>
       </div>
     );
@@ -83,7 +85,7 @@ export function SagePanel() {
     setBusy(true);
     setError('');
     try {
-      const a = await askSage(buildMessages(q, shared, today), invoke);
+      const a = await askAdvisor(buildMessages(q, shared, today), invoke);
       setAnswer({ ...a, shared, question: q.trim() });
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
@@ -98,7 +100,8 @@ export function SagePanel() {
       : '';
 
   return (
-    <div className="mx-auto max-w-xl space-y-4 pb-4">
+    <div className="max-w-xl space-y-4 pb-4">
+      <PageHeader title="AI advisor" icon={Sparkles} />
       <form
         className="space-y-2"
         onSubmit={(e) => {
@@ -123,8 +126,8 @@ export function SagePanel() {
           </summary>
           {ai.areas.length === 0 && (
             <p className="mt-1">
-              No areas are allowed yet, so the Sage sees only your question.{' '}
-              <Link to="/settings/ai" replace className="text-accent underline-offset-2 hover:underline">
+              No areas are allowed yet, so the advisor sees only your question.{' '}
+              <Link to="/settings/ai" className="text-accent underline-offset-2 hover:underline">
                 Choose areas
               </Link>
             </p>
@@ -133,7 +136,7 @@ export function SagePanel() {
         </details>
         <div className="flex flex-wrap items-center gap-3">
           <Button type="submit" variant="primary" disabled={!q.trim() || busy || !!blocked}>
-            <Sparkles className="size-4" /> {busy ? 'Asking…' : 'Ask the Sage'}
+            <Sparkles className="size-4" /> {busy ? 'Asking…' : 'Ask'}
           </Button>
           {blocked && <span className="text-meta text-muted">{blocked}</span>}
         </div>
@@ -144,7 +147,7 @@ export function SagePanel() {
         </p>
       )}
       {answer && (
-        <section aria-label="The Sage’s answer" className="border-line space-y-2 border-t pt-4">
+        <section aria-label="The advisor’s answer" className="border-line space-y-2 border-t pt-4">
           <div className="text-meta text-muted flex flex-wrap items-center gap-2">
             <Badge>AI</Badge>
             <span>“{answer.question}”</span>

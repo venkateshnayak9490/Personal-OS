@@ -26,7 +26,7 @@ import { diagnosticsReport } from '@/app/diagnostics';
 import { useInstallStore } from '@/app/pwa-install';
 import { attempt, toast } from '@/app/toast';
 import { notesMarkdownZip } from '@/core/markdown-export';
-import { aiOf, NO_SECTION } from '@/core/ai/sage';
+import { aiOf, NO_SECTION } from '@/core/ai/advisor';
 import { useThemeStore } from '@/app/theme';
 import { useOnline } from '@/app/use-media-query';
 import { Card, PageHeader } from '@/components/PageHeader';
@@ -72,18 +72,13 @@ import { formatBytes, getStorageStatus, requestPersistentStorage, type StorageSt
 import type { ThemePref } from '@/core/domain/types';
 import { timezoneOptions, updateProfile, updateProfileSettings } from '@/core/repos/profile';
 import { tabChoices, useBottomTabs } from '@/app/BottomNav';
-import { GAME_MENUS, keyFor, keyProblem } from '@/app/menus';
+import { SHORTCUTS, keyFor, keyProblem } from '@/app/shortcuts';
 import { allNavItems } from '@/app/nav';
 import { RETENTION_CHOICES, retentionOf } from '@/core/repos/trash';
 import { useUIStore } from '@/app/ui-store';
 import { cn } from '@/lib/cn';
 import { isAndroidApp } from '@/lib/platform';
 import { devicePermission, testOnDevice } from '@/features/reminders/device-notifications';
-
-const BACKDROPS = [
-  { value: 'realm', label: 'Realm' },
-  { value: 'plain', label: 'Plain' },
-] as const;
 
 const THEMES: { value: ThemePref; label: string; icon: LucideIcon }[] = [
   { value: 'dark', label: 'Dark', icon: Moon },
@@ -112,28 +107,30 @@ function SettingRow({
   );
 }
 
-/** Game menu keys (desktop): press a letter in a box to rebind it, Backspace for the default. */
+const pageTitle = (navKey: string) => allNavItems().find((i) => i.key === navKey)?.title ?? navKey;
+
+/** Page keys (desktop): press a letter in a box to rebind it, Backspace for the default. */
 function KeysBlock() {
   const keyMap = useUIStore((s) => s.keyMap);
-  const setMenuKey = useUIStore((s) => s.setMenuKey);
-  const onKey = (menuId: string, e: React.KeyboardEvent<HTMLInputElement>) => {
+  const setPageKey = useUIStore((s) => s.setPageKey);
+  const onKey = (navKey: string, e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Tab' || e.ctrlKey || e.metaKey || e.altKey) return;
     e.preventDefault();
-    if (e.key === 'Backspace' || e.key === 'Delete') return setMenuKey(menuId, null);
-    const problem = keyProblem(menuId, e.key, keyMap);
+    if (e.key === 'Backspace' || e.key === 'Delete') return setPageKey(navKey, null);
+    const problem = keyProblem(navKey, e.key, keyMap);
     if (problem) toast(problem);
-    else setMenuKey(menuId, e.key);
+    else setPageKey(navKey, e.key);
   };
   return (
     <div className="max-md:hidden">
       <Block id="set-keys" title="Keys">
-        {GAME_MENUS.map((m) => (
-          <SettingRow key={m.id} label={m.title} hint={allNavItems().find((i) => i.key === m.navKey)?.title}>
+        {SHORTCUTS.map((m) => (
+          <SettingRow key={m.navKey} label={pageTitle(m.navKey)}>
             <Input
               readOnly
-              aria-label={`Key for ${m.title}`}
+              aria-label={`Key for ${pageTitle(m.navKey)}`}
               value={keyFor(m, keyMap).toUpperCase()}
-              onKeyDown={(e) => onKey(m.id, e)}
+              onKeyDown={(e) => onKey(m.navKey, e)}
               className="w-12 text-center font-semibold"
             />
           </SettingRow>
@@ -229,17 +226,14 @@ function LinkRow({
   );
 }
 
-/** Experience and levels on or off (per device); off keeps the world without the numbers. */
+/** Experience and levels on or off (per device). */
 function ProgressionRow() {
   const on = useUIStore((s) => s.progression);
   const setOn = useUIStore((s) => s.setProgression);
   return (
-    <SettingRow
-      label="Progression"
-      hint="Experience, levels and achievements, counted only from what you really did. Off keeps just the world."
-    >
+    <SettingRow label="Levels and experience" hint="Counted only from what you really did.">
       <Segmented
-        label="Progression"
+        label="Levels and experience"
         options={[
           { value: 'on', label: 'On' },
           { value: 'off', label: 'Off' },
@@ -287,8 +281,8 @@ export function BackupFirst() {
   );
 }
 
-/** The Sage: off until you turn it on, and it reads only the areas you tick. */
-function SageSettings() {
+/** The AI advisor: off until you turn it on, and it reads only the areas you tick. */
+function AdvisorSettings() {
   const ai = aiOf(useProfile()?.settings);
   const tree = useNodeTree();
   const roots = (tree?.nodes ?? []).filter((n) => !n.parentId);
@@ -302,13 +296,13 @@ function SageSettings() {
   ];
   return (
     <>
-      <Block id="set-sage" title="The Sage">
+      <Block id="set-advisor" title="AI advisor">
         <SettingRow
-          label="Ask the Sage"
-          hint="An advisor on free AI services: Cloudflare Workers AI, then Groq when Cloudflare is busy. Open it from the game menu (Esc)."
+          label="AI advisor"
+          hint="Runs on free AI services: Cloudflare Workers AI, then Groq when Cloudflare is busy. Open it from the sidebar or More."
         >
           <Segmented
-            label="Ask the Sage"
+            label="AI advisor"
             options={[
               { value: 'on', label: 'On' },
               { value: 'off', label: 'Off' },
@@ -475,7 +469,7 @@ const PARTS = [
     icon: Bell,
     hint: 'Notifications, remind again, quiet hours, app lock',
   },
-  { key: 'ai', label: 'The Sage (AI)', icon: Sparkles, hint: 'Off by default; choose what it may read' },
+  { key: 'ai', label: 'AI advisor', icon: Sparkles, hint: 'Off by default; choose what it may read' },
   { key: 'data', label: 'Data & sync', icon: Database, hint: 'Backup, import, export, storage, account' },
   {
     key: 'app',
@@ -491,8 +485,6 @@ export function SettingsPage() {
   const show = (key: (typeof PARTS)[number]['key']) => current?.key === key;
   const theme = useThemeStore((s) => s.theme);
   const setTheme = useThemeStore((s) => s.setTheme);
-  const plain = useThemeStore((s) => s.plain);
-  const setPlain = useThemeStore((s) => s.setPlain);
   const { deferred, installed, promptInstall } = useInstallStore();
   const online = useOnline();
   const profile = useProfile();
@@ -570,14 +562,6 @@ export function SettingsPage() {
             <SettingRow label="Theme" hint="Light is the default. System follows your device.">
               <Segmented label="Theme" options={THEMES} value={theme} onChange={setTheme} />
             </SettingRow>
-            <SettingRow label="Backdrop" hint="Realm floats the page over a sky. Plain shows just the page.">
-              <Segmented
-                label="Backdrop"
-                options={BACKDROPS}
-                value={plain ? 'plain' : 'realm'}
-                onChange={(v) => setPlain(v === 'plain')}
-              />
-            </SettingRow>
             <ProgressionRow />
             <BottomTabsRow />
           </Block>
@@ -633,7 +617,7 @@ export function SettingsPage() {
         </>
       )}
 
-      {show('ai') && <SageSettings />}
+      {show('ai') && <AdvisorSettings />}
 
       {show('data') && (
         <>
@@ -666,7 +650,7 @@ export function SettingsPage() {
             </SettingRow>
             <SettingRow
               label="Keep deleted items"
-              hint="How long Trash (Lost & Found) keeps things before removing them for good, on every device."
+              hint="How long Trash keeps things before removing them for good, on every device."
             >
               <Segmented
                 label="Keep deleted items"

@@ -1,4 +1,4 @@
-// The Sage's provider chain, kept free of Deno APIs so the app's tests can run it with a fake fetch.
+// The AI advisor's provider chain, kept free of Deno APIs so the app's tests can run it with a fake fetch.
 // Free tiers only: Cloudflare Workers AI first, Groq when Cloudflare is over its limit or down.
 
 export interface ChatMessage {

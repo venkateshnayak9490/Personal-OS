@@ -50,14 +50,14 @@ interface Item {
   icon?: LucideIcon;
   nodeIcon?: { name?: string; className: string };
   muted?: boolean;
-  /** Keep the palette open after running (picking a spell fills the box). */
+  /** Keep the palette open after running (picking a command fills the box). */
   keep?: boolean;
   /** Remembered under Recent when run. */
   recent?: RecentItem;
   run: () => void | Promise<void>;
 }
 
-const SPELL_ICON: Record<CommandName, LucideIcon> = {
+const COMMAND_ICON: Record<CommandName, LucideIcon> = {
   task: CircleCheck,
   note: StickyNote,
   paper: BookOpen,
@@ -67,7 +67,7 @@ const SPELL_ICON: Record<CommandName, LucideIcon> = {
   diary: NotebookPen,
   idea: Lightbulb,
 };
-/** Spells whose result can belong to a section: these show the "Save to" picker. */
+/** Commands whose result can belong to a section: these show the "Save to" picker. */
 const SECTIONED: ReadonlySet<CommandName> = new Set(['task', 'note', 'habit', 'event', 'meeting']);
 
 /** "2026-12-09" + optional "15:00" as epoch ms, local time. */
@@ -106,10 +106,10 @@ function Palette({ onClose }: { onClose: () => void }) {
   const [today] = useState(() => toLocalDate(Date.now()));
   const q = query.trim().toLowerCase();
   const cmd = parseCommand(query);
-  const spell = cmd?.chosen ? cmd.command : undefined;
+  const slash = cmd?.chosen ? cmd.command : undefined;
   const parsedRest = useMemo(
-    () => parseCapture(spell ? (cmd?.rest ?? '') : query, new Date(), tree?.nodes ?? []),
-    [spell, cmd?.rest, query, tree],
+    () => parseCapture(slash ? (cmd?.rest ?? '') : query, new Date(), tree?.nodes ?? []),
+    [slash, cmd?.rest, query, tree],
   );
   // '' in the picker means no section on purpose.
   const target = (saveTo ?? parsedRest.nodeId ?? ctx.nodeId) || undefined;
@@ -158,12 +158,12 @@ function Palette({ onClose }: { onClose: () => void }) {
       run: go(nodePath(n.id)),
     }));
 
-    // Add a task: plain text, or /task. Goes where "Save to" says (only shown for spells).
+    // Add a task: plain text, or /task. Goes where "Save to" says (only shown for commands).
     const auto = saveTo === undefined && !parsedRest.nodeId;
     const where = target ? tree?.byId.get(target)?.title : undefined;
     const addTask: Item = {
       id: 'add-task',
-      group: spell ? 'Spells' : 'Actions',
+      group: slash ? 'Commands' : 'Actions',
       label: `Add task: ${parsedRest.title}`,
       detail: [parsedRest.dueDate ?? (ctx.due === 'today' ? 'today' : undefined), where ?? 'Inbox']
         .filter(Boolean)
@@ -189,16 +189,16 @@ function Palette({ onClose }: { onClose: () => void }) {
       },
     };
 
-    // Spells: "/" lists them; "/name text" makes the real record.
+    // Commands: "/" lists them; "/name text" makes the real record.
     if (cmd) {
-      if (!spell) {
+      if (!slash) {
         const list = commandsMatching(cmd.chosen ? '' : cmd.word);
         return (list.length ? list : commandsMatching('')).map((c) => ({
-          id: `spell-${c.name}`,
-          group: 'Spells',
+          id: `cmd-${c.name}`,
+          group: 'Commands',
           label: `/${c.name}`,
           detail: c.hint,
-          icon: SPELL_ICON[c.name],
+          icon: COMMAND_ICON[c.name],
           keep: true,
           run: () => {
             setQuery(`/${c.name} `);
@@ -207,15 +207,15 @@ function Palette({ onClose }: { onClose: () => void }) {
         }));
       }
       const title = parsedRest.title;
-      const icon = SPELL_ICON[spell];
-      const needsTitle = spell !== 'diary' && !(spell === 'paper' || spell === 'idea' ? cmd.rest : title);
+      const icon = COMMAND_ICON[slash];
+      const needsTitle = slash !== 'diary' && !(slash === 'paper' || slash === 'idea' ? cmd.rest : title);
       if (needsTitle)
         return [
           {
-            id: `spell-${spell}-empty`,
-            group: 'Spells',
-            label: `Type what to add after /${spell}`,
-            detail: commandsMatching(spell)[0]?.hint,
+            id: `cmd-${slash}-empty`,
+            group: 'Commands',
+            label: `Type what to add after /${slash}`,
+            detail: commandsMatching(slash)[0]?.hint,
             icon,
             muted: true,
             keep: true,
@@ -226,9 +226,9 @@ function Palette({ onClose }: { onClose: () => void }) {
       const time = parsedRest.dueTime;
       const section = where ?? 'No section';
       const make = (label: string, detail: string, run: () => Promise<unknown>): Item[] => [
-        { id: `spell-${spell}`, group: 'Spells', label, detail, icon, run: () => void attempt(run) },
+        { id: `cmd-${slash}`, group: 'Commands', label, detail, icon, run: () => void attempt(run) },
       ];
-      switch (spell) {
+      switch (slash) {
         case 'task':
           return [addTask];
         case 'note':
@@ -409,7 +409,7 @@ function Palette({ onClose }: { onClose: () => void }) {
   }, [
     q,
     cmd,
-    spell,
+    slash,
     parsedRest,
     target,
     saveTo,
@@ -460,7 +460,7 @@ function Palette({ onClose }: { onClose: () => void }) {
               run(items[active]);
             }
           }}
-          placeholder="Search, jump anywhere, type a task, or / for spells"
+          placeholder="Search, jump anywhere, type a task, or / for commands"
           aria-label="Search"
           role="combobox"
           aria-expanded="true"
@@ -469,7 +469,7 @@ function Palette({ onClose }: { onClose: () => void }) {
         />
         <kbd className="border-line text-muted rounded border px-1.5 text-[11px]">Esc</kbd>
       </div>
-      {spell && SECTIONED.has(spell) && (
+      {slash && SECTIONED.has(slash) && (
         <label className="border-line text-meta text-muted flex items-center gap-3 border-b px-4 py-1.5">
           Save to
           <Select
@@ -478,7 +478,7 @@ function Palette({ onClose }: { onClose: () => void }) {
             onChange={(e) => setSaveTo(e.target.value)}
             className="h-11 flex-1 md:h-9"
           >
-            <option value="">{spell === 'task' ? 'Inbox' : 'No section'}</option>
+            <option value="">{slash === 'task' ? 'Inbox' : 'No section'}</option>
             {(tree?.nodes ?? [])
               .filter((n) => !n.hidden)
               .map((n) => (
@@ -549,7 +549,7 @@ export function CommandPalette() {
         <Dialog.Content className="anim-pop border-line bg-surface-3 fixed top-[12vh] left-1/2 z-50 w-[calc(100%-2rem)] max-w-xl -translate-x-1/2 overflow-hidden rounded-2xl border shadow-2xl focus:outline-none">
           <Dialog.Title className="sr-only">Search</Dialog.Title>
           <Dialog.Description className="sr-only">
-            Search everything, jump anywhere, add a task, or type / for spells that create notes, papers,
+            Search everything, jump anywhere, add a task, or type / for commands that create notes, papers,
             habits, events and meetings
           </Dialog.Description>
           {open && <Palette onClose={() => setOpen(false)} />}

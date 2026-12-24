@@ -11,7 +11,6 @@ import { useSearchParams } from 'react-router';
 import { attempt } from '@/app/toast';
 import { useNow } from '@/app/use-now';
 import { PageHeader } from '@/components/PageHeader';
-import { LocationBanner } from '@/features/world/LocationBanner';
 import { BlockHeader, Button, Loading, Textarea, Segmented } from '@/components/ui';
 
 import { db } from '@/core/db';
@@ -76,7 +75,6 @@ export function ReviewsPage() {
 
   return (
     <>
-      <LocationBanner landmark="observatory" />
       <PageHeader
         title="Reviews"
         icon={ClipboardCheck}

@@ -1,4 +1,4 @@
--- The Sage (docs/SAGE_SETUP.md): a per-user daily request count for the "ai" Edge Function.
+-- The Sage (docs/AI_ADVISOR_SETUP.md): a per-user daily request count for the "ai" Edge Function.
 -- Only counts are kept: no prompts, answers or item names. Safe to run more than once.
 
 create table if not exists public.ai_usage (

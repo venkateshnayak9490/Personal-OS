@@ -16,6 +16,7 @@ import {
   Timer,
   Trash,
   Users,
+  Sparkles,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -133,6 +134,14 @@ export const TOOLS_NAV: NavItem[] = [
     milestone: 'M4',
     summary: 'Heatmaps, streaks, trends and section-wise progress.',
   },
+  {
+    key: 'advisor',
+    title: 'AI advisor',
+    path: '/advisor',
+    icon: Sparkles,
+    milestone: 'R8',
+    summary: 'Ask about your plans. Off until you turn it on in Settings.',
+  },
 ];
 
 export const PRIVATE_NAV: NavItem[] = [
@@ -198,6 +207,7 @@ const BUILT_KEYS = new Set([
   'focus',
   'analytics',
   'reviews',
+  'advisor',
   'notes',
   'journal',
   'vault',
@@ -227,7 +237,7 @@ export const NAV_GROUPS: NavGroup[] = [
   { label: 'Your day', keys: ['dashboard', 'home', 'inbox', 'tasks', 'calendar'], beforeSections: true },
   { label: 'Plan and track', keys: ['projects', 'goals', 'habits', 'focus'], beforeSections: true },
   { label: 'Notes and people', keys: ['notes', 'journal', 'people'] },
-  { label: 'Review and private', keys: ['reviews', 'analytics', 'vault'], foldable: true },
+  { label: 'Review and private', keys: ['reviews', 'analytics', 'advisor', 'vault'], foldable: true },
 ];
 
 /** A group's screens that work today, in order. */

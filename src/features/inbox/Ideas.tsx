@@ -12,8 +12,8 @@ import { captureIdea, deleteIdea, isOpen, turnInto, type InboxTarget } from '@/c
 import { noteTitle } from '@/core/repos/notes';
 import { restoreFromTrash } from '@/core/repos/trash';
 
-/** The Courier: ideas and links caught without filing them, plus notes that aren't in a section yet. */
-export function Courier() {
+/** Ideas and links caught without filing them, plus notes that aren't in a section yet. */
+export function Ideas() {
   const navigate = useNavigate();
   const ideas = useLiveQuery(
     async () => (await db.inbox.toArray()).filter(isOpen).sort((a, b) => b.createdAt - a.createdAt),

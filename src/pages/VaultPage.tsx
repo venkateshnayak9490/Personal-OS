@@ -14,7 +14,6 @@ import {
 import { useEffect, useRef, useState } from 'react';
 import { attempt, toast } from '@/app/toast';
 import { PageHeader } from '@/components/PageHeader';
-import { LocationBanner } from '@/features/world/LocationBanner';
 import { Confirm } from '@/components/Sheet';
 import { Badge, BlockHeader, Button, EmptyState, Field, Input, Loading, Textarea } from '@/components/ui';
 import { db } from '@/core/db';
@@ -50,7 +49,6 @@ export function VaultPage() {
   if (meta === undefined) return <Loading />;
   return (
     <>
-      <LocationBanner landmark="treasury" />
       <PageHeader
         title="Vault"
         icon={LockKeyhole}

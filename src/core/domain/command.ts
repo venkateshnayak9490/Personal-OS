@@ -1,7 +1,7 @@
-/** Spellbook commands: a leading "/word" picks what to create; the rest goes through parseCapture. */
+/** Ctrl+K commands: a leading "/word" picks what to create; the rest goes through parseCapture. */
 
 export const COMMANDS = [
-  { name: 'task', label: 'Task', hint: 'A quest: #tag !priority @section, dates like "fri 3pm"' },
+  { name: 'task', label: 'Task', hint: '#tag !priority @section, dates like "fri 3pm"' },
   { name: 'note', label: 'Note', hint: 'A new note, opened for writing' },
   { name: 'paper', label: 'Paper', hint: 'Into Papers: a title, or a DOI or arXiv link to fill it in' },
   { name: 'habit', label: 'Habit', hint: 'A daily habit; change its days on Habits' },

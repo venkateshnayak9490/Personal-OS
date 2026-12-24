@@ -40,7 +40,7 @@ export default defineConfig(({ mode }) => ({
         name: 'Personal OS',
         short_name: 'Personal OS',
         description: 'Your personal workspace for work, research, health and life.',
-        start_url: '/?do=world', // the app icon opens the world map, with the Quest Scroll in the morning
+        start_url: '/', // the app icon opens Today
         scope: '/',
         display: 'standalone',
         orientation: 'any',

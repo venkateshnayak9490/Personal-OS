@@ -107,7 +107,7 @@ export function TasksPage() {
           options={VIEWS}
           value={view}
           onChange={(v) =>
-            // Only the view changes: other params (an open game menu) stay.
+            // Only the view changes: other params stay.
             setParams(
               (p) => {
                 if (v === 'all') p.delete('view');

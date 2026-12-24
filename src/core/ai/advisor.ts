@@ -2,7 +2,7 @@ import type { Habit, Note, Task } from '@/core/domain/types';
 import { isClosed } from '@/core/domain/tasks';
 
 /**
- * The Sage, an advisor on free AI providers. Your data stays on this device: for each question the
+ * The advisor, an advisor on free AI providers. Your data stays on this device: for each question the
  * app picks a few items from the areas you allowed, shows you exactly what will be sent, and sends
  * only that, through the "ai" Edge Function (the keys live there). Journal and Vault are never sent.
  */
@@ -148,7 +148,7 @@ export interface ChatMessage {
 }
 
 const SYSTEM = [
-  'You are the Sage, a calm advisor inside the user’s Personal OS, a planner styled as a fantasy realm.',
+  'You are a calm advisor inside the user’s Personal OS, a planner for tasks, habits and notes.',
   'Answer only from the items you are given. If they don’t hold the answer, say so plainly.',
   'Never invent tasks, dates or numbers, and never claim something was done unless an item says so.',
   'Name items exactly as written. Be brief: a few sentences or a short list.',
@@ -165,7 +165,7 @@ export function buildMessages(question: string, shared: Shared[], today: string)
   ];
 }
 
-export interface SageAnswer {
+export interface AdvisorAnswer {
   text: string;
   provider: string;
   used?: number;
@@ -179,24 +179,24 @@ export type Invoke = (body: { messages: ChatMessage[] }) => Promise<{
 }>;
 
 const PLAIN: Record<string, string> = {
-  signed_out: 'Sign in first (Settings, Data & sync): the Sage only answers your own account.',
+  signed_out: 'Sign in first (Settings, Data & sync): the advisor only answers your own account.',
   rate_limited: 'The free AI services are busy or over their own limit. Try again later.',
   provider_down: 'The AI service didn’t answer. Try again in a minute.',
-  not_configured: 'The Sage isn’t set up on the server yet: it has no AI keys.',
-  disabled: 'The Sage is switched off on the server.',
+  not_configured: 'The advisor isn’t set up on the server yet: it has no AI keys.',
+  disabled: 'The advisor is switched off on the server.',
   too_much: 'That’s too much to send at once. Ask about something narrower.',
   bad_request: 'The AI service turned the question down. Try asking it differently.',
 };
 
-export async function askSage(messages: ChatMessage[], invoke: Invoke): Promise<SageAnswer> {
+export async function askAdvisor(messages: ChatMessage[], invoke: Invoke): Promise<AdvisorAnswer> {
   const { data, error } = await invoke({ messages });
   if (error) {
     const body = (await error.context?.json().catch(() => null)) as { code?: string; limit?: number } | null;
     if (body?.code === 'daily_limit')
-      throw new Error(`You’ve asked ${body.limit} questions today. The Sage rests until tomorrow.`);
-    throw new Error(PLAIN[body?.code ?? ''] ?? 'Couldn’t reach the Sage. Are you online?');
+      throw new Error(`You’ve asked ${body.limit} questions today. The limit resets tomorrow.`);
+    throw new Error(PLAIN[body?.code ?? ''] ?? 'Couldn’t reach the advisor. Are you online?');
   }
-  const a = data as Partial<SageAnswer> | null;
+  const a = data as Partial<AdvisorAnswer> | null;
   if (!a?.text) throw new Error(PLAIN.provider_down);
   return { text: a.text, provider: a.provider ?? 'unknown', used: a.used, limit: a.limit };
 }

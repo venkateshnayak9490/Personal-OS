@@ -4,7 +4,7 @@ import { createNoteFromText, splitText } from './notes';
 import { createTask } from './tasks';
 import { insert, patch, softDeleteBatch } from './write';
 
-/** The Courier: ideas and links caught without filing them first (the synced `inbox` table). */
+/** Ideas and links caught without filing them first (the synced `inbox` table). */
 
 const URL_RE = /https?:\/\/\S+/i;
 

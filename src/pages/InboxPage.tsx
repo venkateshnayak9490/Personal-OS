@@ -2,7 +2,7 @@ import { Inbox } from 'lucide-react';
 import { useMemo } from 'react';
 import { PageHeader } from '@/components/PageHeader';
 import { BlockHeader, Loading } from '@/components/ui';
-import { Courier } from '@/features/inbox/Courier';
+import { Ideas } from '@/features/inbox/Ideas';
 import { useAllTasks, useCollections, useProjects } from '@/core/hooks';
 import { useNodeTree } from '@/features/structure/use-tree';
 import { useComposerContext } from '@/features/tasks/composer-context';
@@ -46,7 +46,7 @@ export function InboxPage() {
         emptyText="Inbox zero. Anything you add without a section lands here."
       />
       <div className="mt-8">
-        <Courier />
+        <Ideas />
       </div>
     </>
   );
