@@ -13,12 +13,12 @@ import type {
 } from './types';
 
 /**
- * Progression (RPG world, stage R6), honestly: experience comes only from things that really happened,
+ * Progression, honestly: experience comes only from things that really happened,
  * and every number here is calculated from your records on demand. Nothing is stored, so Undo, Restore
  * and sync can never leave experience behind, and nothing can be farmed.
  */
 
-/** What each real thing is worth. Shown to you as is, on the Character sheet. */
+/** What each real thing is worth. Shown to you as is, on Analytics. */
 export const XP = {
   task: 10, // a completed task (subtasks count through their task; skipped and cancelled give nothing)
   habitDay: 5, // a habit day checked in as done
@@ -64,7 +64,7 @@ export interface Level {
   need: number;
 }
 
-/** Level n starts at step·n(n−1)/2 experience: 0, 100, 300, 600, 1000… for the realm. */
+/** Level n starts at step·n(n−1)/2 experience: 0, 100, 300, 600, 1000… for your overall level. */
 export function levelOf(xp: number, step = 100): Level {
   let level = 1;
   while ((step * (level + 1) * level) / 2 <= xp) level++;
@@ -111,20 +111,20 @@ export interface Achievement {
   progress?: [number, number];
 }
 
-export interface RealmProgress {
-  realm: Level;
+export interface Progress {
+  overall: Level;
   attributes: Record<Attribute, Level>;
-  /** Experience per main section (region), by its id. */
-  regions: Map<string, Level>;
+  /** Experience per main section by its id. */
+  sections: Map<string, Level>;
   skills: Skill[];
   achievements: Achievement[];
 }
 
 const live = <T extends { deletedAt?: number }>(rows: T[]) => rows.filter((r) => !r.deletedAt);
 
-export function computeProgress(input: ProgressInput): RealmProgress {
+export function computeProgress(input: ProgressInput): Progress {
   const nodes = new Map(live(input.nodes).map((n) => [n.id, n]));
-  // A section's main section (region) and the attribute its nearest module feeds.
+  // A section's main section and the attribute its nearest module feeds.
   const placeOf = (nodeId?: string) => {
     let attribute: Attribute | undefined;
     let n = nodeId ? nodes.get(nodeId) : undefined;
@@ -134,7 +134,7 @@ export function computeProgress(input: ProgressInput): RealmProgress {
       root = n;
       n = n.parentId ? nodes.get(n.parentId) : undefined;
     }
-    return { region: root?.id, attribute };
+    return { section: root?.id, attribute };
   };
 
   let total = 0;
@@ -146,12 +146,12 @@ export function computeProgress(input: ProgressInput): RealmProgress {
     focus: 0,
     bonds: 0,
   };
-  const region = new Map<string, number>();
+  const bySection = new Map<string, number>();
   const earn = (xp: number, nodeId?: string, also?: Attribute) => {
     if (xp <= 0) return;
     total += xp;
     const at = placeOf(nodeId);
-    if (at.region) region.set(at.region, (region.get(at.region) ?? 0) + xp);
+    if (at.section) bySection.set(at.section, (bySection.get(at.section) ?? 0) + xp);
     if (at.attribute) attr[at.attribute] += xp;
     if (also && also !== at.attribute) attr[also] += xp;
   };
@@ -219,18 +219,18 @@ export function computeProgress(input: ProgressInput): RealmProgress {
     count('first-chapter', 'First chapter drafted', 'A thesis chapter moved to Revising or Done', drafted, 1),
     count('gym-4', 'Four strong weeks', 'Three or more workouts a week, four weeks running', bestRun, 4),
     count('journal-30', 'Thirty pages', '30 days written in your journal', journal.length, 30),
-    count('quests-100', 'A hundred quests', '100 tasks completed', done.length, 100),
+    count('tasks-100', 'A hundred tasks', '100 tasks completed', done.length, 100),
     count('focus-10h', 'Ten hours of focus', '600 minutes in focus sessions', Math.floor(focusMin), 600),
     count('reviews-4', 'A month of looking back', 'Four weekly reviews written', weekly, 4),
   ];
 
   return {
-    realm: levelOf(total),
+    overall: levelOf(total),
     attributes: Object.fromEntries(ATTRIBUTES.map((a) => [a, levelOf(attr[a], 50)])) as Record<
       Attribute,
       Level
     >,
-    regions: new Map([...region].map(([id, xp]) => [id, levelOf(xp, 50)])),
+    sections: new Map([...bySection].map(([id, xp]) => [id, levelOf(xp, 50)])),
     skills,
     achievements,
   };

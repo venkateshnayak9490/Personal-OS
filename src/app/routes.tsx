@@ -23,6 +23,7 @@ import { CollectionPage } from '@/pages/CollectionPage';
 import { MeetingPage } from '@/pages/MeetingPage';
 import { PeoplePage } from '@/pages/PeoplePage';
 import { FocusPage } from '@/pages/FocusPage';
+import { AdvisorPage } from '@/pages/AdvisorPage';
 import { AnalyticsPage } from '@/pages/AnalyticsPage';
 import { ReviewsPage } from '@/pages/ReviewsPage';
 import { NotesPage } from '@/pages/NotesPage';
@@ -54,6 +55,7 @@ const BUILT: Record<string, React.ReactNode> = {
   people: <PeoplePage />,
   focus: <FocusPage />,
   analytics: <AnalyticsPage />,
+  advisor: <AdvisorPage />,
   reviews: <ReviewsPage />,
   notes: <NotesPage />,
   journal: <JournalPage />,

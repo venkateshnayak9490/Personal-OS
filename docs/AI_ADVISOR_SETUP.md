@@ -1,8 +1,8 @@
-# Setting up the Sage (AI advisor)
+# Setting up the AI advisor
 
-The Sage runs through the Supabase Edge Function `ai` (`supabase/functions/ai/index.ts`). The AI keys live there as Supabase secrets, so they never appear in the app's code or in the browser. Until the steps below are done, the app shows "The Sage isn't set up on the server yet".
+The advisor runs through the Supabase Edge Function `ai` (`supabase/functions/ai/index.ts`). The AI keys live there as Supabase secrets, so they never appear in the app's code or in the browser. Until the steps below are done, the app shows "The advisor isn't set up on the server yet".
 
-The Sage is also **off in the app** until you turn it on in **Settings → The Sage (AI)**. Nothing is sent from an area until you tick that area.
+The advisor is also **off in the app** until you turn it on in **Settings → AI advisor**. Nothing is sent from an area until you tick that area.
 
 ## 1. Free accounts and keys
 
@@ -27,12 +27,12 @@ In **Supabase → Edge Functions → Secrets** (the same place as the push keys)
 
 Optional:
 
-| Secret           | Default                     | What it does                                            |
-| ---------------- | --------------------------- | ------------------------------------------------------- |
-| `AI_DAILY_LIMIT` | `50`                        | questions per day for your account                      |
-| `CF_MODEL`       | `@cf/zai-org/glm-4.7-flash` | the Cloudflare model                                    |
-| `GROQ_MODEL`     | `openai/gpt-oss-120b`       | the Groq model                                          |
-| `AI_DISABLED`    | unset                       | set to `1` to switch the Sage off for everyone, at once |
+| Secret           | Default                     | What it does                                               |
+| ---------------- | --------------------------- | ---------------------------------------------------------- |
+| `AI_DAILY_LIMIT` | `50`                        | questions per day for your account                         |
+| `CF_MODEL`       | `@cf/zai-org/glm-4.7-flash` | the Cloudflare model                                       |
+| `GROQ_MODEL`     | `openai/gpt-oss-120b`       | the Groq model                                             |
+| `AI_DISABLED`    | unset                       | set to `1` to switch the advisor off for everyone, at once |
 
 ## 3. Create the usage table
 
@@ -50,6 +50,6 @@ Or paste both `supabase/functions/ai/index.ts` and `supabase/functions/_shared/a
 
 ## What is sent, and what isn't
 
-- **Sent:** for each question, the app picks up to about 40 open tasks, 8 notes and 15 habits from the areas you allowed (matching your words, or due within a week). It shows you every line before you press **Ask the Sage**. Only those lines and your question are sent.
+- **Sent:** for each question, the app picks up to about 40 open tasks, 8 notes and 15 habits from the areas you allowed (matching your words, or due within a week). It shows you every line before you press **Ask**. Only those lines and your question are sent.
 - **Never sent:** journal entries (private or not), the Vault, finished tasks, other areas, or the database as a whole.
 - **Not kept:** the server stores no questions or answers. The answer is shown once and isn't saved in the app either.

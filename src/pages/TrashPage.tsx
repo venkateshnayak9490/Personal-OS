@@ -61,7 +61,7 @@ const label = (e: TrashEntry) =>
 
 type Asking = { kind: 'one'; e: TrashEntry } | { kind: 'selected' } | { kind: 'all' } | null;
 
-/** Lost & Found: everything you deleted, to search, restore or remove for good (several at once). */
+/** Everything you deleted, to search, restore or remove for good (several at once). */
 export function TrashPage() {
   // listTrash reads every trashable table, so this re-runs whenever any of them changes.
   const entries = useLiveQuery(() => listTrash(), []);

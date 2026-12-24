@@ -6,7 +6,7 @@ import { listTrash, restoreFromTrash } from './trash';
 
 beforeEach(resetDb);
 
-describe('the Courier (inbox ideas)', () => {
+describe('inbox ideas', () => {
   it('catches ideas and spots links', async () => {
     const idea = await captureIdea('  Try diffusion policy on the arm ');
     expect(idea).toMatchObject({ text: 'Try diffusion policy on the arm', kind: 'idea' });

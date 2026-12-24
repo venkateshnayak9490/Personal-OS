@@ -8,11 +8,6 @@
   } catch (e) {
     /* storage unavailable: use default */
   }
-  try {
-    if (localStorage.getItem('pos-plain') === '1') document.documentElement.classList.add('plain');
-  } catch (e) {
-    /* storage unavailable: show the sky */
-  }
   var dark = pref === 'dark' || (pref === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
   var root = document.documentElement;
   root.classList.toggle('dark', dark);

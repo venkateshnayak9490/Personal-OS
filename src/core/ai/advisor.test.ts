@@ -6,7 +6,7 @@ import {
   runChain,
   validMessages,
 } from '../../../supabase/functions/_shared/ai-chain';
-import { aiOf, askSage, buildMessages, gatherContext, NO_SECTION, type ContextInput } from './sage';
+import { aiOf, askAdvisor, buildMessages, gatherContext, NO_SECTION, type ContextInput } from './advisor';
 
 const base = { createdAt: 0, updatedAt: 0, version: 1, deviceId: 'd' };
 const task = (id: string, title: string, extra: Partial<Task> = {}): Task =>
@@ -88,14 +88,14 @@ describe('buildMessages', () => {
   });
 });
 
-describe('askSage', () => {
+describe('askAdvisor', () => {
   const fail = (body: unknown) => async () => ({
     data: null,
     error: { message: 'x', context: { json: async () => body } },
   });
 
   it('returns the answer', async () => {
-    const a = await askSage([], async () => ({
+    const a = await askAdvisor([], async () => ({
       data: { text: 'Do the intro.', provider: 'groq' },
       error: null,
     }));
@@ -103,9 +103,11 @@ describe('askSage', () => {
   });
 
   it('explains errors in plain words', async () => {
-    await expect(askSage([], fail({ code: 'daily_limit', limit: 50 }))).rejects.toThrow(/50 questions today/);
-    await expect(askSage([], fail({ code: 'not_configured' }))).rejects.toThrow(/no AI keys/);
-    await expect(askSage([], fail(null))).rejects.toThrow(/online/);
+    await expect(askAdvisor([], fail({ code: 'daily_limit', limit: 50 }))).rejects.toThrow(
+      /50 questions today/,
+    );
+    await expect(askAdvisor([], fail({ code: 'not_configured' }))).rejects.toThrow(/no AI keys/);
+    await expect(askAdvisor([], fail(null))).rejects.toThrow(/online/);
   });
 });
 

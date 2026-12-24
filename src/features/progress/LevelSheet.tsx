@@ -2,10 +2,8 @@ import { Check } from 'lucide-react';
 import { BlockHeader } from '@/components/ui';
 import { ATTRIBUTE_INFO, ATTRIBUTES, XP, type Level } from '@/core/domain/xp';
 import { useNodeTree } from '@/features/structure/use-tree';
-import { REGION_NAMES } from '@/features/world/use-island';
-import { REGION_SLOTS } from '@/features/world/realm';
 import { cn } from '@/lib/cn';
-import { useRealmProgress } from './use-realm-progress';
+import { useProgress } from './use-progress';
 
 function Bar({ l, className }: { l: Level; className?: string }) {
   return (
@@ -36,29 +34,31 @@ const RULES: [string, string][] = [
 ];
 
 /**
- * The Character sheet (RPG world, stage R6), over the Analytics numbers: your realm level, six
- * attributes, region levels, habit skills and achievements, all recalculated from what you did.
+ * Your level, over the Analytics numbers: six attributes, section levels, habit ranks and achievements,
+ * all recalculated from what you did.
  */
-export function CharacterSheet() {
-  const p = useRealmProgress();
+export function LevelSheet() {
+  const p = useProgress();
   const tree = useNodeTree();
   if (!p) return null;
-  const regions = (tree?.visibleTree ?? []).slice(0, REGION_SLOTS.length);
+  const sections = tree?.visibleTree ?? [];
 
   return (
-    <section aria-labelledby="character-heading" className="mb-10">
-      <h2 id="character-heading" className="sr-only">
-        Character sheet
+    <section aria-labelledby="level-heading" className="mb-10">
+      <h2 id="level-heading" className="sr-only">
+        Your level
       </h2>
       <div className="flex flex-wrap items-end gap-x-6 gap-y-3">
         <div>
-          <p className="font-display text-muted text-[13px]">Realm level</p>
-          <p className="font-display text-[44px] leading-none font-semibold tabular-nums">{p.realm.level}</p>
+          <p className="text-muted text-[13px]">Level</p>
+          <p className="font-display text-[44px] leading-none font-semibold tabular-nums">
+            {p.overall.level}
+          </p>
         </div>
         <div className="min-w-48 flex-1">
-          <Bar l={p.realm} className="h-2" />
+          <Bar l={p.overall} className="h-2" />
           <p className="text-meta text-muted mt-1.5 tabular-nums">
-            {p.realm.xp} experience · {p.realm.need - p.realm.into} to level {p.realm.level + 1}
+            {p.overall.xp} experience · {p.overall.need - p.overall.into} to level {p.overall.level + 1}
           </p>
         </div>
       </div>
@@ -81,18 +81,13 @@ export function CharacterSheet() {
 
       <div className="mt-8 grid gap-x-8 gap-y-8 lg:grid-cols-2">
         <div>
-          <BlockHeader title="Regions" />
+          <BlockHeader title="Sections" />
           <ul className="divide-line divide-y">
-            {regions.map((r, i) => {
-              const l = p.regions.get(r.node.id) ?? { level: 1, xp: 0, into: 0, need: 50 };
+            {sections.map((r) => {
+              const l = p.sections.get(r.node.id) ?? { level: 1, xp: 0, into: 0, need: 50 };
               return (
                 <li key={r.node.id} className="flex items-center gap-3 py-2">
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate font-medium">{r.node.title}</span>
-                    <span className="font-display text-meta text-muted">
-                      {REGION_NAMES[REGION_SLOTS[i]!]}
-                    </span>
-                  </span>
+                  <span className="min-w-0 flex-1 truncate font-medium">{r.node.title}</span>
                   <Bar l={l} className="w-24" />
                   <span className="w-14 text-right tabular-nums">Lv {l.level}</span>
                 </li>
@@ -102,9 +97,9 @@ export function CharacterSheet() {
         </div>
 
         <div>
-          <BlockHeader title="Skills" />
+          <BlockHeader title="Habits" />
           {p.skills.length === 0 ? (
-            <p className="text-muted">Habits become skills as you keep them.</p>
+            <p className="text-muted">Habits rank up as you keep them.</p>
           ) : (
             <ul className="divide-line divide-y">
               {p.skills.map((s) => (

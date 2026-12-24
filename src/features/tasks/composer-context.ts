@@ -11,7 +11,7 @@ export function useComposerContext(ctx: ComposerContext) {
   useEffect(() => {
     const { setComposerContext: set, composerContext: prev } = useUIStore.getState();
     set({ nodeId, projectId, due });
-    // Restore what was there: a page opened in a game menu hands N back to the page beneath it.
+    // Restore what was there: leaving a page hands N back to the one before it.
     return () => set(prev);
   }, [nodeId, projectId, due]);
 }

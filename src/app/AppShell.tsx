@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Navigate, Outlet, useLocation } from 'react-router';
+import { Navigate, Outlet, useLocation, useNavigate } from 'react-router';
 import { useProfile } from '@/core/hooks';
 import { FocusTimer } from '@/features/focus/FocusTimer';
 import { VaultAutoLock } from '@/features/vault/VaultAutoLock';
@@ -14,10 +14,11 @@ import { NewTaskSheet } from '@/features/tasks/TaskComposer';
 import { markOpened, markSeen } from '@/features/reminders/AwayCard';
 import { BottomNav } from './BottomNav';
 import { CommandPalette } from './CommandPalette';
+import { allNavItems } from './nav';
+import { shortcutForKey } from './shortcuts';
 import { Sidebar } from './Sidebar';
 import { LaunchActions } from './LaunchActions';
 import { LevelNotices } from '@/features/progress/LevelNotices';
-import { MenuOverlay } from './MenuOverlay';
 import { Loading } from '@/components/ui';
 import { Toaster } from './toast';
 import { isNativeApp } from '@/lib/platform';
@@ -35,6 +36,7 @@ export function AppShell() {
   useAndroidBack();
   useNativeSignIn();
   const { pathname } = useLocation();
+  const navigate = useNavigate();
   const profile = useProfile();
   const nodeDialog = useUIStore((s) => s.nodeDialog);
   const closeNodeDialog = useUIStore((s) => s.setNodeDialog);
@@ -55,7 +57,7 @@ export function AppShell() {
     };
   }, []);
 
-  // Desktop: press N anywhere (outside a text field) to add a task.
+  // Desktop: N adds a task and the page keys jump to a page, anywhere outside a text field or dialog.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       // Ctrl+K / ⌘K works everywhere, even while typing.
@@ -65,16 +67,23 @@ export function AppShell() {
         ui.setPaletteOpen(!ui.paletteOpen);
         return;
       }
-      if (e.key !== 'n' && e.key !== 'N') return;
       if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
       const el = e.target as HTMLElement | null;
       if (el?.closest('input, textarea, select, [contenteditable="true"], [role="dialog"]')) return;
+      const ui = useUIStore.getState();
+      if (e.key.toLowerCase() === 'n') {
+        e.preventDefault();
+        return ui.setComposerOpen(true);
+      }
+      const page = shortcutForKey(e.key, ui.keyMap);
+      const to = page && allNavItems().find((i) => i.key === page.navKey)?.path;
+      if (!to) return;
       e.preventDefault();
-      useUIStore.getState().setComposerOpen(true);
+      void navigate(to);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, []);
+  }, [navigate]);
 
   // Database still opening: the page skeleton (after a moment) instead of a blank screen.
   if (profile === undefined)
@@ -89,15 +98,11 @@ export function AppShell() {
     <AppLockGate>
       <div className="flex min-h-dvh">
         <Sidebar />
-        <main
-          id="main"
-          className="realm-sky min-w-0 flex-1 pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-0"
-        >
+        <main id="main" className="min-w-0 flex-1 pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-0">
           <div
             className={cn(
-              // From tablet up the page is a parchment sheet floating over the sky (realm-sheet).
-              'realm-sheet mx-auto w-full px-4 pt-[calc(1.25rem+env(safe-area-inset-top))] pb-[calc(2.5rem+var(--reminders-h,0px))] md:w-[calc(100%-2rem)] md:px-8 md:pt-8',
-              // Reading pages stay at the 1040px sheet; the calendar and list tables use the width.
+              'mx-auto w-full px-4 pt-[calc(1.25rem+env(safe-area-inset-top))] pb-[calc(2.5rem+var(--reminders-h,0px))] md:px-8 md:pt-8',
+              // Reading pages stay at 1040px; the calendar and list tables use the width.
               WIDE.some((p) => pathname.startsWith(p)) ? 'max-w-[1600px]' : 'max-w-[1040px]',
             )}
           >
@@ -107,7 +112,6 @@ export function AppShell() {
         <BottomNav />
         <NewTaskSheet />
         <CommandPalette />
-        <MenuOverlay />
         <LevelNotices />
         <TaskEditor />
         <NodeDialog state={nodeDialog} onClose={() => closeNodeDialog(null)} />

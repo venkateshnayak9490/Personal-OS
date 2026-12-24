@@ -2,7 +2,7 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import type { NodeDialogState } from '@/features/structure/NodeDialog';
 
-/** Something the Spellbook can open again: a page by path, or a task by id. */
+/** Something Ctrl+K can open again: a page by path, or a task by id. */
 export interface RecentItem {
   key: string;
   label: string;
@@ -40,7 +40,7 @@ interface UIState {
   composerContext: ComposerContext;
   /** Ctrl+K search & commands. */
   paletteOpen: boolean;
-  /** Spellbook: what you opened or ran lately (this device only), newest first. */
+  /** Ctrl+K: what you opened or ran lately (this device only), newest first. */
   recent: RecentItem[];
   addRecent: (item: RecentItem) => void;
   /** Create/edit-section dialog (opened from the sidebar, section pages and Settings). */
@@ -54,11 +54,11 @@ interface UIState {
   setPaletteOpen: (open: boolean) => void;
   setNodeDialog: (state: NodeDialogState) => void;
   setEditingTaskId: (id: string | null) => void;
-  /** Game menu keys you remapped on this device (menu id -> letter); the rest use their defaults. */
+  /** Page keys you remapped on this device (nav key -> letter); the rest use their defaults. */
   keyMap: Record<string, string>;
-  /** Bind a letter to a menu; null restores its default. */
-  setMenuKey: (menuId: string, key: string | null) => void;
-  /** Experience, levels and achievements (on by default); off keeps only the world. Per device. */
+  /** Bind a letter to a page; null restores its default. */
+  setPageKey: (navKey: string, key: string | null) => void;
+  /** Experience, levels and achievements (on by default). Per device. */
   progression: boolean;
   setProgression: (on: boolean) => void;
 }
@@ -124,11 +124,11 @@ export const useUIStore = create<UIState>()(
       setNodeDialog: (nodeDialog) => set({ nodeDialog }),
       setEditingTaskId: (editingTaskId) => set({ editingTaskId }),
       keyMap: {},
-      setMenuKey: (menuId, key) =>
+      setPageKey: (navKey, key) =>
         set((s) => {
           const keyMap = { ...s.keyMap };
-          if (key) keyMap[menuId] = key.toLowerCase();
-          else delete keyMap[menuId];
+          if (key) keyMap[navKey] = key.toLowerCase();
+          else delete keyMap[navKey];
           return { keyMap };
         }),
       progression: true,
