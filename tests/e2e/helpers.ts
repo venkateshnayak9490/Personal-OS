@@ -1,12 +1,14 @@
 import { expect, type Page } from '@playwright/test';
 
 /** First run as a researcher, then add a research area and a course from the setup checklist. */
-export async function onboard(page: Page, name = 'Venkatesh') {
+export async function onboard(page: Page, name = 'Venkatesh', { closeTour = true } = {}) {
   await page.goto('/');
   await expect(page).toHaveURL(/\/welcome$/);
   await page.getByLabel(/What should we call you/).fill(name);
   await page.getByRole('button', { name: /Researcher/ }).click();
   await page.getByRole('button', { name: 'Get started' }).click();
+  if (!closeTour) return;
+  await page.getByRole('button', { name: 'Got it' }).click();
   await expect(page.getByRole('heading', { level: 1, name: new RegExp(name) })).toBeVisible();
 
   const setup = page.getByRole('region', { name: 'Finish setting up' });

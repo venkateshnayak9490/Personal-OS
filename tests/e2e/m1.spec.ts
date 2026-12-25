@@ -126,7 +126,9 @@ test('backup: download, erase device, import restores everything', async ({ page
   await expect(page).toHaveURL(/\/welcome$/);
 
   // Set up again, then import the backup (replace).
-  await onboard(page, 'Temp');
+  // Erasing keeps this device's display settings, so the feedback tour doesn't come back.
+  await onboard(page, 'Temp', { closeTour: false });
+  await expect(page.getByRole('heading', { level: 1, name: /Temp/ })).toBeVisible();
   await page.goto('/settings/data');
   await page.getByLabel('Choose backup file').setInputFiles(path);
   const dlg = page.getByRole('dialog', { name: 'Import backup' });

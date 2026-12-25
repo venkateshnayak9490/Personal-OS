@@ -25,6 +25,8 @@ beforeAll(() => {
 });
 
 beforeEach(resetDb);
+// The one-time tour covers the page; it has its own browser test.
+beforeEach(() => useUIStore.setState({ feedbackTourSeen: true }));
 
 // Stores are module-level singletons; reset so state doesn't leak between tests.
 afterEach(() => {
