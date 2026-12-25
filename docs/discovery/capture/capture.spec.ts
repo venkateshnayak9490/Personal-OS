@@ -176,8 +176,7 @@ test('capture', async ({ page, isMobile }) => {
   await soft('seed checkin', async () => {
     await page.goto('/home');
     const c = page.getByRole('region', { name: 'Check-in' });
-    await c.getByRole('radio', { name: 'Good' }).first().click();
-    await c.getByRole('radiogroup', { name: 'Energy' }).getByRole('radio', { name: 'Okay' }).click();
+    await c.getByRole('button', { name: '250 ml more' }).click();
   });
 
   /* ---------- Main screens ---------- */

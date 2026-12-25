@@ -54,32 +54,23 @@ test('workouts: sets, reps and weights, personal records spotted', async ({ page
   await expect(section.getByText('65 kg')).toBeVisible(); // best lift
 });
 
-test('check-in: energy, sleep and water from Home, history on Health', async ({ page, isMobile }) => {
+test('check-in: sleep and water from Home, history on Health', async ({ page, isMobile }) => {
   await page.clock.install({ time: new Date('2026-11-18T09:00:00+05:30') });
   await onboard(page);
   await page.goto('/home');
   const card = page.getByRole('region', { name: 'Check-in' });
-  await expect(card.getByRole('radiogroup', { name: 'Mood' })).toHaveCount(0); // mood is only in the Journal
-  await card.getByRole('radiogroup', { name: 'Energy' }).getByRole('radio', { name: 'Okay' }).click();
+  await expect(card.getByRole('radiogroup')).toHaveCount(0); // no mood or energy to pick
   await card.getByLabel('Sleep last night (hours)').fill('7.5');
   await card.getByLabel('Sleep last night (hours)').blur();
   await card.getByRole('button', { name: '250 ml more' }).click();
   await card.getByRole('button', { name: '250 ml more' }).click();
   await expect(card.getByLabel('Litres of water')).toHaveText('0.5');
 
-  await page.goto('/journal');
-  await page.getByRole('main').getByRole('radio', { name: 'Good' }).click();
-  await expect(page.getByRole('main').getByRole('radio', { name: 'Good' })).toHaveAttribute(
-    'aria-checked',
-    'true',
-  );
-
   await openSection(page, 'Health', isMobile);
   // The week's grid: one row per measure, one column per day.
   const week = page.getByRole('region', { name: 'Check-ins by week' });
-  await expect(week.getByRole('row', { name: /^Mood/ })).toContainText('Good');
-  await expect(week.getByRole('row', { name: /^Energy/ })).toContainText('Okay');
+  await expect(week.getByRole('row', { name: /^(Mood|Energy)/ })).toHaveCount(0);
   await expect(week.getByRole('row', { name: /^Sleep/ })).toContainText('7.5h');
   await expect(week.getByRole('row', { name: /^Water/ })).toContainText('0.5L');
-  await expect(week.getByText(/Week average: sleep 7\.5 h, energy 3\.0 \/ 5, mood 4\.0 \/ 5/)).toBeVisible();
+  await expect(week.getByText(/Week average: sleep 7\.5 h, water 0\.5 L/)).toBeVisible();
 });

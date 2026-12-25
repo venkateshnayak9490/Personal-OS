@@ -279,12 +279,11 @@ describe('check-ins', () => {
       setCheckin('2026-11-18', more),
       setCheckin('2026-11-18', more),
     ]);
-    await setCheckin('2026-11-18', { sleepH: 7.5, energy: 4 });
+    await setCheckin('2026-11-18', { sleepH: 7.5 });
     expect(await db.checkins.count()).toBe(1);
     expect(await db.checkins.get(checkinId('2026-11-18'))).toMatchObject({
       waterGlasses: 3,
       sleepH: 7.5,
-      energy: 4,
     });
   });
 

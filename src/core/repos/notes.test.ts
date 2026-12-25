@@ -12,7 +12,6 @@ import {
   noteTitle,
   saveJournalBody,
   saveNoteBody,
-  setMood,
   setPrivate,
 } from './notes';
 
@@ -38,12 +37,11 @@ describe('notes', () => {
 describe('journal', () => {
   it('one entry per day, made on first write', async () => {
     await unlocked();
-    await setMood('2026-11-18', 4);
     await saveJournalBody('2026-11-18', { type: 'doc' }, 'Good lab day.');
     await setPrivate('2026-11-18', true);
     expect(await db.journalEntries.count()).toBe(1);
     const e = (await db.journalEntries.get(journalId('2026-11-18')))!;
-    expect(e).toMatchObject({ mood: 4, text: '', isPrivate: true });
+    expect(e).toMatchObject({ text: '', isPrivate: true });
     expect(await readJournalBody(e)).toMatchObject({ text: 'Good lab day.' });
   });
 

@@ -23,7 +23,7 @@ One offline-first app that replaces a to-do app, a habit tracker, a calendar, a 
 
 ## Operating Context
 
-- **Daily loop:** open on Today, check in (sleep, energy, water), work through tasks, tick habits on the Habits page, log the gym and the health plan.
+- **Daily loop:** open on Today, check in (sleep, water, weight), work through tasks, tick habits on the Habits page, log the gym and the health plan.
 - **Weekly:** review the week and plan the next one.
 - **Capture:** plain-language quick add (chrono-node dates), the command palette on desktop, and share-to-app on the phone.
 - **Sessions:** long, repeated sessions on the desktop. Quick, one-handed visits on the phone.
