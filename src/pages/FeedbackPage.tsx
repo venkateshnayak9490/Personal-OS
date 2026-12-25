@@ -1,6 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { Copy, MessageSquarePlus, X } from 'lucide-react';
-import { useState } from 'react';
+import { Copy, MessageSquarePlus, Send, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { allNavItems, isBuilt } from '@/app/nav';
 import { attempt, toast } from '@/app/toast';
 import { PageHeader } from '@/components/PageHeader';
@@ -10,6 +10,10 @@ import type { Feedback } from '@/core/domain/types';
 import { useNodes } from '@/core/hooks';
 import { addFeedback, deleteFeedback, feedbackText, setFeedbackDone, WHOLE_APP } from '@/core/repos/feedback';
 import { restoreFromTrash } from '@/core/repos/trash';
+import { isAppOwner } from '@/core/sync/feedback';
+import { FromOthers } from '@/features/feedback/FromOthers';
+import { SendSheet } from '@/features/feedback/SendSheet';
+import { useSync } from '@/features/sync/SyncRunner';
 import { cn } from '@/lib/cn';
 
 /** What you'd change in the app, noted while you use it. */
@@ -22,9 +26,24 @@ export function FeedbackPage() {
   const nodes = useNodes();
   const [about, setAbout] = useState(WHOLE_APP);
   const [text, setText] = useState('');
+  const [sending, setSending] = useState(false);
+  const userId = useSync((s) => s.session?.user.id);
+  // Undefined: sending isn't available (not set up, or offline), so only Copy is offered.
+  const [owner, setOwner] = useState<boolean>();
+  useEffect(() => {
+    let live = true;
+    void isAppOwner().then(
+      (o) => live && setOwner(o),
+      () => {},
+    );
+    return () => {
+      live = false;
+    };
+  }, [userId]);
   if (!items || !nodes) return <Loading />;
   const open = items.filter((f) => !f.done);
   const done = items.filter((f) => f.done);
+  const unsent = owner === false ? open.filter((f) => !f.sentAt) : [];
 
   const remove = (f: Feedback) =>
     void attempt(async () => {
@@ -52,6 +71,7 @@ export function FeedbackPage() {
             <p className="text-meta text-muted mt-0.5">
               {f.about},{' '}
               {new Date(f.createdAt).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}
+              {f.sentAt && ', sent'}
             </p>
           </div>
           <Button
@@ -73,7 +93,11 @@ export function FeedbackPage() {
     <>
       <PageHeader
         title="Feedback"
-        subtitle="Anything that bothers you or is missing. It’s saved with your data and sent to no one: use Copy to share the list."
+        subtitle={
+          owner === false
+            ? 'Anything that bothers you or is missing. It’s saved with your data, and sent only when you press Send.'
+            : 'Anything that bothers you or is missing. It’s saved with your data and sent to no one: use Copy to share the list.'
+        }
       />
       <form
         className="mb-8 space-y-3"
@@ -108,7 +132,12 @@ export function FeedbackPage() {
           </Select>
         </Field>
         <Field label="What would you change?" htmlFor="feedback-text">
-          <Textarea id="feedback-text" value={text} onChange={(e) => setText(e.target.value)} />
+          <Textarea
+            id="feedback-text"
+            maxLength={4000}
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+          />
         </Field>
         <Button type="submit" variant="primary" disabled={!text.trim()}>
           Save feedback
@@ -119,20 +148,27 @@ export function FeedbackPage() {
         title="To change"
         count={open.length}
         action={
-          open.length > 0 && (
-            <Button
-              size="sm"
-              variant="ghost"
-              onClick={() =>
-                void attempt(async () => {
-                  await navigator.clipboard.writeText(feedbackText(open));
-                  toast('Feedback copied');
-                })
-              }
-            >
-              <Copy className="size-4" /> Copy
-            </Button>
-          )
+          <>
+            {open.length > 0 && (
+              <Button
+                size="sm"
+                variant="ghost"
+                onClick={() =>
+                  void attempt(async () => {
+                    await navigator.clipboard.writeText(feedbackText(open));
+                    toast('Feedback copied');
+                  })
+                }
+              >
+                <Copy className="size-4" /> Copy
+              </Button>
+            )}
+            {unsent.length > 0 && (
+              <Button size="sm" onClick={() => setSending(true)}>
+                <Send className="size-4" /> Send
+              </Button>
+            )}
+          </>
         }
       />
       {open.length ? (
@@ -148,6 +184,8 @@ export function FeedbackPage() {
           {list(done, 'Done')}
         </div>
       )}
+      {owner && <FromOthers />}
+      {sending && <SendSheet items={unsent} onClose={() => setSending(false)} />}
     </>
   );
 }
