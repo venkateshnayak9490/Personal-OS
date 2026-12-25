@@ -59,7 +59,7 @@ export function SearchButton({ compact }: { compact?: boolean }) {
 
 /** Mobile "More" tab. */
 export function MorePage() {
-  // Every screen that works, so nothing is reachable only by typing its address.
+  // Every screen on the menu, plus Search for the rest (Projects).
   return (
     <>
       <PageHeader title="More" icon={Ellipsis} />
