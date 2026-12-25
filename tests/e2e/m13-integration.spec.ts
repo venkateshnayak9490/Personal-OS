@@ -164,8 +164,9 @@ test('feedback: written from its own page, kept, and marked done', async ({ page
   await main.getByLabel('About').selectOption('Habits');
   await main.getByLabel('What would you change?').fill('Bigger buttons');
   await main.getByRole('button', { name: 'Save feedback' }).click();
-  await page.reload();
   const open = main.getByRole('list', { name: 'To change' });
+  await expect(open).toContainText('Bigger buttons'); // saved before the reload
+  await page.reload();
   await expect(open.getByRole('listitem').filter({ hasText: 'Habits' })).toContainText('Bigger buttons');
   await open.getByRole('checkbox', { name: 'Done: Bigger buttons' }).click();
   await expect(main.getByRole('list', { name: 'Done' })).toContainText('Bigger buttons');

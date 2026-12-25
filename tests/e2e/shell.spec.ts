@@ -156,3 +156,20 @@ test('a pushed reminder shows only when the app is not in front, and a repeat re
   const again = await push('r2');
   expect({ inFront, closed, again }).toEqual({ inFront: [], closed: ['r2'], again: ['r2'] });
 });
+
+test('Projects is off the menu but opens from search', async ({ page, isMobile }) => {
+  await onboard(page);
+  if (isMobile) await page.goto('/more');
+  const menu = isMobile
+    ? page.getByRole('main')
+    : page.getByRole('complementary', { name: 'Main navigation' });
+  await expect(menu.getByRole('link', { name: 'Goals', exact: true })).toBeVisible();
+  await expect(menu.locator('a[href="/projects"]')).toHaveCount(0);
+  await page.keyboard.press('Control+k');
+  await page.getByRole('combobox').fill('Projects');
+  await page
+    .getByRole('option', { name: /^Projects/ })
+    .first()
+    .click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Projects' })).toBeVisible();
+});

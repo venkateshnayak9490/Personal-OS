@@ -246,7 +246,8 @@ export interface NavGroup {
 }
 export const NAV_GROUPS: NavGroup[] = [
   { label: 'Your day', keys: ['dashboard', 'home', 'inbox', 'tasks', 'calendar'], beforeSections: true },
-  { label: 'Plan and track', keys: ['projects', 'goals', 'habits', 'focus'], beforeSections: true },
+  // Projects is off the menu (owner's decision, 2026-12-25): search and Today's Active projects open it.
+  { label: 'Plan and track', keys: ['goals', 'habits', 'focus'], beforeSections: true },
   { label: 'Notes and people', keys: ['notes', 'journal', 'people'] },
   { label: 'Review and private', keys: ['reviews', 'analytics', 'advisor', 'vault'], foldable: true },
 ];
