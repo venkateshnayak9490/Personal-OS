@@ -7,17 +7,10 @@ import { attempt, toast } from '@/app/toast';
 import { useNow } from '@/app/use-now';
 import { DateButton, DatePicker } from '@/components/DatePicker';
 import { PageHeader } from '@/components/PageHeader';
-import { BlockHeader, Button, Loading, Segmented } from '@/components/ui';
+import { BlockHeader, Button, Loading } from '@/components/ui';
 import { useJournal, useProfile } from '@/core/hooks';
 import { toLocalDate } from '@/core/domain/tasks';
-import type { Mood } from '@/core/domain/types';
-import {
-  deleteJournalEntry,
-  readJournalBody,
-  saveJournalBody,
-  setMood,
-  setPrivate,
-} from '@/core/repos/notes';
+import { deleteJournalEntry, readJournalBody, saveJournalBody, setPrivate } from '@/core/repos/notes';
 import { db } from '@/core/db';
 import { useVaultSession } from '@/core/crypto/session';
 import { UnlockForm } from '@/features/vault/Unlock';
@@ -25,15 +18,6 @@ import { restoreFromTrash } from '@/core/repos/trash';
 import { cn } from '@/lib/cn';
 
 const RichEditor = lazy(() => import('@/features/pages/PageEditor').then((m) => ({ default: m.RichEditor })));
-
-export const MOODS: { value: Mood; label: string }[] = [
-  { value: 1, label: 'Rough' },
-  { value: 2, label: 'Low' },
-  { value: 3, label: 'Okay' },
-  { value: 4, label: 'Good' },
-  { value: 5, label: 'Great' },
-];
-const moodLabel = (m?: Mood) => MOODS.find((x) => x.value === m)?.label;
 
 /** One entry per day. /journal?date=2026-11-18 opens a given day. */
 export function JournalPage() {
@@ -68,6 +52,8 @@ export function JournalPage() {
   if (!entries) return <Loading />;
   const entry = entries.find((e) => e.date === date);
   const locked = !!entry?.cipher && !key;
+  // Entries made only by picking a mood (no longer asked) have nothing to open.
+  const written = entries.filter((e) => e.isPrivate || e.doc || e.text);
   const shift = (n: number) => go(format(addDays(parseISO(date), n), 'yyyy-MM-dd'));
 
   const remove = () =>
@@ -122,15 +108,6 @@ export function JournalPage() {
           </div>
 
           <div className="mb-5 flex flex-wrap items-center gap-x-4 gap-y-2">
-            <Segmented
-              label="Mood"
-              options={MOODS.map((m) => ({ value: String(m.value), label: m.label }))}
-              value={entry?.mood ? String(entry.mood) : ''}
-              onChange={(v) => {
-                const m = Number(v) as Mood;
-                void attempt(() => setMood(date, entry?.mood === m ? undefined : m));
-              }}
-            />
             <label className="text-fg-2 flex min-h-11 items-center gap-2 text-sm md:min-h-8">
               <input
                 type="checkbox"
@@ -198,11 +175,11 @@ export function JournalPage() {
 
         <aside aria-labelledby="journal-past" className="min-w-0">
           <BlockHeader id="journal-past" title="Entries" />
-          {entries.length === 0 ? (
+          {written.length === 0 ? (
             <p className="text-meta text-muted py-2">Nothing yet.</p>
           ) : (
             <ul className="divide-line divide-y">
-              {entries.slice(0, 60).map((e) => (
+              {written.slice(0, 60).map((e) => (
                 <li key={e.id}>
                   <button
                     type="button"
@@ -213,9 +190,8 @@ export function JournalPage() {
                       e.date === date && 'bg-surface-2 font-semibold',
                     )}
                   >
-                    <span className="flex items-baseline justify-between gap-2 text-sm">
-                      <span className="font-semibold">{format(parseISO(e.date), 'EEE d MMM')}</span>
-                      {e.mood && <span className="text-meta text-muted">{moodLabel(e.mood)}</span>}
+                    <span className="block text-sm font-semibold">
+                      {format(parseISO(e.date), 'EEE d MMM')}
                     </span>
                     <span className="text-meta text-muted block truncate">
                       {e.isPrivate ? (

@@ -4,54 +4,12 @@ import { useState } from 'react';
 import { attempt, toast } from '@/app/toast';
 import { useNow } from '@/app/use-now';
 import { Button, Input } from '@/components/ui';
-import { useCheckins, useJournal, useProfile } from '@/core/hooks';
+import { useCheckins, useProfile } from '@/core/hooks';
 import { toLocalDate } from '@/core/domain/tasks';
 import { litres, MEAL_LABEL, MEALS } from '@/core/domain/health';
 import type { HealthEvent } from '@/core/domain/types';
 import { addWater, logHealthEvent, setCheckin, undoHealthEvent } from '@/core/repos/life';
-import { MOODS } from '@/pages/JournalPage';
 import { cn } from '@/lib/cn';
-
-const ENERGY = ['Drained', 'Low', 'Okay', 'Good', 'Full'];
-
-function Choice<T extends number>({
-  label,
-  options,
-  value,
-  onChange,
-}: {
-  label: string;
-  options: { value: T; label: string }[];
-  value?: T;
-  onChange: (v: T | undefined) => void;
-}) {
-  return (
-    // Same track-and-key look as Segmented, but a second tap clears the choice.
-    <div
-      role="radiogroup"
-      aria-label={label}
-      className="bg-surface-2 flex gap-0.5 rounded-md p-0.5 sm:inline-flex"
-    >
-      {options.map((o) => (
-        <button
-          key={o.value}
-          type="button"
-          role="radio"
-          aria-checked={value === o.value}
-          onClick={() => onChange(value === o.value ? undefined : o.value)}
-          className={cn(
-            'h-8 min-w-0 flex-1 rounded-sm px-2.5 text-xs font-medium whitespace-nowrap sm:flex-none',
-            value === o.value
-              ? 'bg-surface text-fg ring-line-strong shadow-xs ring-1'
-              : 'text-muted hover:text-fg',
-          )}
-        >
-          {o.label}
-        </button>
-      ))}
-    </div>
-  );
-}
 
 /** Today's check-in: each part optional, saved as you tap. */
 export function CheckinCard() {
@@ -85,15 +43,6 @@ export function CheckinCard() {
             <Utensils className="size-4" /> Ate {MEAL_LABEL[nextMeal].toLowerCase()}
           </Button>
         )}
-      </div>
-      <div className="space-y-1.5">
-        <div className="text-muted text-xs">Energy</div>
-        <Choice
-          label="Energy"
-          options={ENERGY.map((l, i) => ({ value: i + 1, label: l }))}
-          value={c?.energy}
-          onChange={(energy) => save({ energy })}
-        />
       </div>
       {c?.bedTime && c.wakeTime ? (
         // One source: with bed and wake times logged on Health, sleep comes from them.
@@ -170,8 +119,7 @@ export function CheckinCard() {
   );
 }
 
-/** Health section: today's check-in and the last two weeks. */
-/** Mood, energy, sleep, water and weight, one week at a time (Health). */
+/** Sleep, water and weight, one week at a time (Health). */
 export function CheckinHistory() {
   const now = useNow();
   const profile = useProfile();
@@ -180,29 +128,14 @@ export function CheckinHistory() {
   const start = addWeeks(startOfWeek(new Date(now), { weekStartsOn }), offset);
   const days = Array.from({ length: 7 }, (_, i) => format(addDays(start, i), 'yyyy-MM-dd'));
   const checkins = useCheckins(days[0]!);
-  const journal = useJournal();
-  if (!checkins || !journal) return null;
+  if (!checkins) return null;
   const today = toLocalDate(now);
   const byDate = new Map(checkins.filter((c) => c.date <= days[6]!).map((c) => [c.date, c]));
-  const moodOf = (d: string) => journal.find((e) => e.date === d)?.mood;
   const avg = (xs: (number | undefined)[], digits = 1) => {
     const v = xs.filter((x): x is number => x !== undefined);
     return v.length ? (v.reduce((a, b) => a + b, 0) / v.length).toFixed(digits) : '—';
   };
   const rows: { label: string; cell: (d: string) => string; summary: string }[] = [
-    {
-      label: 'Mood',
-      cell: (d) => MOODS.find((x) => x.value === moodOf(d))?.label ?? '',
-      summary: avg(days.map(moodOf)) === '—' ? '—' : `${avg(days.map(moodOf))} / 5`,
-    },
-    {
-      label: 'Energy',
-      cell: (d) => (byDate.get(d)?.energy ? ENERGY[byDate.get(d)!.energy! - 1]! : ''),
-      summary:
-        avg(days.map((d) => byDate.get(d)?.energy)) === '—'
-          ? '—'
-          : `${avg(days.map((d) => byDate.get(d)?.energy))} / 5`,
-    },
     {
       label: 'Sleep',
       cell: (d) => (byDate.get(d)?.sleepH !== undefined ? `${byDate.get(d)!.sleepH}h` : ''),
@@ -288,8 +221,7 @@ export function CheckinHistory() {
         </table>
       </div>
       <p className="text-muted mt-2 text-xs">
-        Week average: sleep {rows[2]!.summary}, energy {rows[1]!.summary}, mood {rows[0]!.summary}, water{' '}
-        {rows[3]!.summary}.
+        Week average: sleep {rows[0]!.summary}, water {rows[1]!.summary}.
       </p>
     </section>
   );

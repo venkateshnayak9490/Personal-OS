@@ -548,15 +548,13 @@ export interface Note extends BaseEntity {
   pinned: boolean;
 }
 
-/** 1 = rough … 5 = great */
-export type Mood = 1 | 2 | 3 | 4 | 5;
-
 /** One entry per day; the id is "j:<date>" so two devices can't make two. */
 export interface JournalEntry extends BaseEntity {
   date: LocalDate;
   doc?: unknown;
   text: string;
-  mood?: Mood;
+  /** 1 = rough … 5 = great. No longer asked; old entries keep theirs, for the Markdown export. */
+  mood?: number;
   /** Kept out of search, reviews and previews; encrypted with the Vault key. */
   isPrivate: boolean;
   /** Private entries: { doc, text } encrypted. `doc` and `text` are then empty. */
@@ -686,12 +684,10 @@ export interface DayPlan extends BaseEntity {
   history: { at: number; text: string }[];
 }
 
-/** Daily check-in. Mood lives in the journal entry for the day, so there's one mood per day. */
+/** Daily check-in. */
 export interface Checkin extends BaseEntity {
   date: LocalDate;
   sleepH?: number;
-  /** 1 = drained … 5 = full of energy */
-  energy?: number;
   waterGlasses?: number;
   weightKg?: number;
   /** When you actually ate ("HH:mm"). */

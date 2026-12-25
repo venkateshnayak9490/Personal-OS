@@ -1,5 +1,5 @@
 import { db } from '@/core/db';
-import type { JournalEntry, Mood, Note } from '@/core/domain/types';
+import type { JournalEntry, Note } from '@/core/domain/types';
 import { sealJSON, unsealJSON } from '@/core/crypto/vault';
 import { vaultKey } from '@/core/crypto/session';
 import { insert, patch, softDeleteBatch } from './write';
@@ -68,7 +68,7 @@ export const noteTitle = (n: Pick<Note, 'title' | 'text'>) =>
 export const journalId = (date: string) => `j:${date}`;
 
 type Body = { doc?: unknown; text: string };
-type DayChange = { body?: Body; mood?: Mood | undefined; isPrivate?: boolean };
+type DayChange = { body?: Body; isPrivate?: boolean };
 
 /**
  * Create the day's entry on first write, then update it. Runs one at a time: typing and a click on
@@ -92,7 +92,6 @@ async function writeDay(date: string, change: DayChange) {
   const wasPrivate = !!existing?.isPrivate;
   if (change.isPrivate && !wasPrivate) vaultKeyOrThrow(); // private always means encrypted
   const fields: Partial<JournalEntry> = {};
-  if ('mood' in change) fields.mood = change.mood;
   if (change.isPrivate !== undefined) fields.isPrivate = change.isPrivate;
 
   // The body to store: the new one, or the current one when only privacy changes.
@@ -163,7 +162,6 @@ export async function readJournalBody(e: JournalEntry): Promise<Body | null> {
 
 export const saveJournalBody = (date: string, doc: unknown, text: string) =>
   upsertDay(date, { body: { doc, text } });
-export const setMood = (date: string, mood: Mood | undefined) => upsertDay(date, { mood });
 export const setPrivate = (date: string, isPrivate: boolean) => upsertDay(date, { isPrivate });
 export const deleteJournalEntry = (date: string) =>
   softDeleteBatch([{ tableName: 'journalEntries', id: journalId(date) }]);

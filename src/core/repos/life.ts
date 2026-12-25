@@ -466,7 +466,6 @@ type CheckinFields = Partial<
   Pick<
     Checkin,
     | 'sleepH'
-    | 'energy'
     | 'waterGlasses'
     | 'weightKg'
     | 'meals'

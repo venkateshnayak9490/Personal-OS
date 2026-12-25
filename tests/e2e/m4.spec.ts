@@ -104,7 +104,7 @@ test('notes: write, pin, find with Ctrl+K, delete to Trash', async ({ page }) =>
   await expect(page.getByRole('main').getByText('Grasping ideas')).toBeVisible();
 });
 
-test('journal: one page a day, mood, private entries stay out of search', async ({ page, isMobile }) => {
+test('journal: one page a day, private entries stay out of search', async ({ page, isMobile }) => {
   await page.clock.install({ time: new Date('2026-11-18T21:00:00+05:30') });
   await onboard(page);
   await setupVault(page); // private entries are encrypted with the Vault key
@@ -112,10 +112,9 @@ test('journal: one page a day, mood, private entries stay out of search', async 
   await openScreen(page, 'Journal', isMobile);
   const main = page.getByRole('main');
   await expect(main.getByRole('heading', { name: 'Wednesday 18 November 2026' })).toBeVisible();
-  await main.getByRole('radio', { name: 'Good' }).click();
   await main.getByRole('textbox', { name: 'Journal entry' }).click();
   await page.keyboard.type('Baseline finally converged.');
-  await main.getByRole('radio', { name: 'Good' }).focus(); // blur saves
+  await main.getByLabel('Private').focus(); // blur saves
   await expect(main.getByText('Saved', { exact: true })).toBeVisible();
 
   // Yesterday: a private entry.
@@ -128,7 +127,7 @@ test('journal: one page a day, mood, private entries stay out of search', async 
   await expect(main.getByText(/encrypted with your Vault key/)).toBeVisible();
 
   const past = main.getByRole('complementary');
-  await expect(past.getByRole('button', { name: /Wed 18 Nov Good Baseline finally/ })).toBeVisible();
+  await expect(past.getByRole('button', { name: /Wed 18 Nov Baseline finally/ })).toBeVisible();
   await expect(past.getByRole('button', { name: /Tue 17 Nov Private/ })).toBeVisible();
   await expect(past.getByText('Something personal')).toHaveCount(0);
 
