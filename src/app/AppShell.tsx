@@ -18,6 +18,7 @@ import { allNavItems } from './nav';
 import { shortcutForKey } from './shortcuts';
 import { Sidebar } from './Sidebar';
 import { LaunchActions } from './LaunchActions';
+import { FeedbackTour } from '@/features/feedback/FeedbackTour';
 import { LevelNotices } from '@/features/progress/LevelNotices';
 import { Loading } from '@/components/ui';
 import { Toaster } from './toast';
@@ -117,6 +118,7 @@ export function AppShell() {
         <NodeDialog state={nodeDialog} onClose={() => closeNodeDialog(null)} />
         <Reminders />
         <LaunchActions />
+        <FeedbackTour />
         <FocusTimer />
         <VaultAutoLock />
         <SyncRunner />

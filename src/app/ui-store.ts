@@ -61,6 +61,8 @@ interface UIState {
   /** Experience, levels and achievements (on by default). Per device. */
   progression: boolean;
   setProgression: (on: boolean) => void;
+  /** The one-time pointer to Feedback has been closed on this device. */
+  feedbackTourSeen: boolean;
 }
 
 const safeStorage = createJSONStorage(() => ({
@@ -133,6 +135,7 @@ export const useUIStore = create<UIState>()(
         }),
       progression: true,
       setProgression: (progression) => set({ progression }),
+      feedbackTourSeen: false,
     }),
     {
       name: 'pos-ui',
@@ -145,6 +148,7 @@ export const useUIStore = create<UIState>()(
         calendarHidden: s.calendarHidden,
         keyMap: s.keyMap,
         progression: s.progression,
+        feedbackTourSeen: s.feedbackTourSeen,
         recent: s.recent,
       }),
     },

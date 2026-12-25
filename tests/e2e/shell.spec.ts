@@ -173,3 +173,17 @@ test('Projects is off the menu but opens from search', async ({ page, isMobile }
     .click();
   await expect(page.getByRole('heading', { level: 1, name: 'Projects' })).toBeVisible();
 });
+
+test('first open points to Feedback once, on this device', async ({ page, isMobile }) => {
+  await onboard(page, 'Ravi', { closeTour: false });
+  const tour = page.getByRole('dialog', { name: 'You’re trying a test version' });
+  await expect(tour).toContainText(isMobile ? 'Open More, then Feedback.' : 'It’s always here in the menu.');
+  await expect(tour).toBeInViewport({ ratio: 1 });
+  await page.mouse.click(5, 5); // a stray tap keeps it
+  await expect(tour).toBeVisible();
+  await tour.getByRole('button', { name: 'Open Feedback' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Feedback' })).toBeVisible();
+  await page.goto('/');
+  await expect(page.getByRole('heading', { level: 1, name: /Ravi/ })).toBeVisible();
+  await expect(tour).toHaveCount(0);
+});
