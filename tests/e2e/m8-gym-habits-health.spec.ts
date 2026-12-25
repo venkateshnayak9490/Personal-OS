@@ -216,3 +216,66 @@ test('health: Reset works long after the tap, and on an earlier day', async ({ p
   await main.getByRole('button', { name: 'Back to today' }).click();
   await expect(main.getByRole('button', { name: 'I’m up' })).toBeVisible();
 });
+
+test('Home: do, skip and undo today’s habits, and run the workout; Habits shows the same', async ({
+  page,
+  isMobile,
+}) => {
+  await page.clock.install({ time: new Date('2026-11-18T07:30:00+05:30') }); // a Wednesday
+  await onboard(page);
+  const main = page.getByRole('main');
+  await page.goto('/habits');
+  for (const name of ['Read a book', 'DSA practice', 'Gym']) {
+    await main.getByRole('button', { name: `Add ${name}` }).click();
+    const sheet = page.getByRole('dialog', { name: 'New habit' });
+    if (name === 'DSA practice') {
+      await sheet.getByLabel('How often').selectOption('days'); // Mon, Wed, Fri
+    }
+    await sheet.getByRole('button', { name: 'Create' }).click();
+    await expect(sheet).toBeHidden();
+  }
+  await openSection(page, 'Gym & Fitness', isMobile);
+  await main.getByRole('button', { name: 'Choose a routine' }).click();
+  await page
+    .getByRole('dialog', { name: 'Programs' })
+    .getByRole('button', { name: 'Use Weekly split, Mon–Sat' })
+    .click();
+  await expect(main.getByText('0 of 6 workouts')).toBeVisible();
+
+  await page.goto('/home');
+  const quick = main.getByRole('region', { name: 'Quick habits' });
+  await expect(quick.getByText('0 of 3 done')).toBeVisible();
+  await quick.getByRole('button', { name: 'Done: Read a book' }).click();
+  await expect(quick.getByText('1 of 3 done')).toBeVisible();
+  await quick.getByRole('button', { name: 'Undo Read a book' }).click();
+  await expect(quick.getByText('0 of 3 done')).toBeVisible();
+  await quick.getByRole('button', { name: 'Done: Read a book' }).click();
+  await quick.getByRole('button', { name: 'Skip DSA practice' }).click();
+  const why = page.getByRole('dialog', { name: 'Skip DSA practice?' });
+  await why.getByRole('button', { name: 'Not feeling well' }).click();
+  await why.getByRole('button', { name: 'Skip with this reason' }).click();
+  await expect(quick.getByText('Skipped: Not feeling well')).toBeVisible();
+
+  // Gym: skip without a reason, change your mind, then start and end the workout.
+  await quick.getByRole('button', { name: 'Skip', exact: true }).click();
+  await page.getByRole('button', { name: 'Skip without a reason' }).click();
+  await quick.getByRole('button', { name: 'Undo Gym' }).click();
+  await quick.getByRole('button', { name: 'Start workout: Legs and core' }).click();
+  await expect(quick.getByText('In progress since 07:30')).toBeVisible();
+  await page.clock.setFixedTime(new Date('2026-11-18T08:20:00+05:30'));
+  await quick.getByRole('button', { name: 'End workout' }).click();
+  await expect(quick.getByText('2 of 3 done')).toBeVisible();
+  await expect(quick.getByRole('link', { name: '07:30–08:20 · 50 min' })).toBeVisible();
+  await expect(quick.getByRole('button', { name: 'Undo Gym' })).toHaveCount(0);
+
+  await quick.getByRole('link', { name: 'Manage' }).click();
+  await expect(main.getByRole('button', { name: 'Read a book, Wednesday 18 Nov: done' })).toBeVisible();
+  await expect(main.getByRole('button', { name: 'DSA practice, Wednesday 18 Nov: skipped' })).toBeVisible();
+  await expect(main.getByRole('button', { name: 'Gym, Wednesday 18 Nov: done' })).toBeVisible();
+
+  // Sunday: a rest day for Gym, and DSA isn't on.
+  await page.clock.setFixedTime(new Date('2026-11-22T09:00:00+05:30'));
+  await page.goto('/home');
+  await expect(quick.getByText('0 of 1 done')).toBeVisible();
+  await expect(quick.getByRole('listitem')).toHaveCount(1);
+});
