@@ -31,6 +31,7 @@ import {
   groupItems,
   NAV_GROUPS,
   nodePath,
+  FEEDBACK_NAV,
   SETTINGS_NAV,
   TRASH_NAV,
   type NavGroup,
@@ -429,6 +430,7 @@ export function Sidebar() {
       </nav>
 
       <div className="border-shell-2 space-y-0.5 border-t p-3">
+        <Item item={FEEDBACK_NAV} collapsed={collapsed} />
         <Item item={SETTINGS_NAV} collapsed={collapsed} />
         <Item item={TRASH_NAV} collapsed={collapsed} />
         {isWide && collapsed && (

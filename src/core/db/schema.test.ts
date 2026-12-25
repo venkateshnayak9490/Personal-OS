@@ -30,7 +30,7 @@ describe('database schema', () => {
     const names = db.tables.map((t) => t.name);
     for (const t of ENTITY_TABLES) expect(names).toContain(t);
     expect(names).toEqual(expect.arrayContaining(['meta', 'activityLog', 'outbox']));
-    expect(db.verno).toBe(12);
+    expect(db.verno).toBe(13);
   });
 
   it('round-trips a task and queries it by indexes', async () => {
@@ -106,12 +106,15 @@ describe('migration v1 → v2', () => {
     const v1 = new Dexie(name);
     v1.version(1).stores({ tasks: 'id, nodeId', meta: 'key' });
     await v1.table('tasks').add({ id: 't1', title: 'Old task', nodeId: 'n1' });
+    await v1.table('meta').add({ key: 'sync.cursor', value: 500 });
     v1.close();
 
     const db = new PersonalOSDB(name);
     await db.open();
-    expect(db.verno).toBe(12);
+    expect(db.verno).toBe(13);
     expect((await db.tasks.get('t1'))?.title).toBe('Old task');
     expect(await db.pages.count()).toBe(0);
+    // v13: sync starts over, to fetch feedback the older version skipped.
+    expect(await db.meta.get('sync.cursor')).toBeUndefined();
   });
 });

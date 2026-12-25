@@ -324,7 +324,7 @@ export function Reminders() {
                       void attempt(async () => {
                         if (id === 'water') {
                           await addWater(today);
-                          toast('Glass of water logged', () => addWater(today, -1));
+                          toast('250 ml of water logged', () => addWater(today, -1));
                         } else if (id.startsWith('routine:')) {
                           // The occurrence this reminder is for: the one whose time it fired at.
                           const rid = id.slice('routine:'.length);
@@ -364,7 +364,7 @@ export function Reminders() {
                     ? 'Mark done'
                     : r.target.table === 'health'
                       ? r.target.id === 'water'
-                        ? 'Had a glass'
+                        ? 'Had 250 ml'
                         : r.target.id === 'bed'
                           ? 'Going to bed'
                           : r.target.id.startsWith('routine:')

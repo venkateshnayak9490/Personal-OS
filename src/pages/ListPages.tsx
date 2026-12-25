@@ -1,6 +1,14 @@
 import { ChevronRight, Ellipsis, Search } from 'lucide-react';
 import { Link } from 'react-router';
-import { comingSoon, groupItems, NAV_GROUPS, SETTINGS_NAV, TRASH_NAV, type NavItem } from '@/app/nav';
+import {
+  comingSoon,
+  FEEDBACK_NAV,
+  groupItems,
+  NAV_GROUPS,
+  SETTINGS_NAV,
+  TRASH_NAV,
+  type NavItem,
+} from '@/app/nav';
 import { useUIStore } from '@/app/ui-store';
 import { PageHeader } from '@/components/PageHeader';
 import { Button } from '@/components/ui';
@@ -67,6 +75,7 @@ export function MorePage() {
         </div>
       ))}
       <Group>
+        <Row item={FEEDBACK_NAV} />
         <Row item={SETTINGS_NAV} />
         <Row item={TRASH_NAV} />
       </Group>

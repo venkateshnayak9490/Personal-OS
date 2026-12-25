@@ -32,6 +32,7 @@ export const TRASHABLE: readonly EntityTableName[] = [
   'routines',
   'vaultItems',
   'inbox',
+  'feedback',
 ];
 export const TRASH_RETENTION_DAYS = 30;
 /** How long deleted items are kept: your choice in Settings (profile settings, so every device agrees). */

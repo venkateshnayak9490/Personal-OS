@@ -6,10 +6,9 @@ import { useNow } from '@/app/use-now';
 import { Button, Input } from '@/components/ui';
 import { useCheckins, useJournal, useProfile } from '@/core/hooks';
 import { toLocalDate } from '@/core/domain/tasks';
-import { MEAL_LABEL, MEALS } from '@/core/domain/health';
-import type { HealthEvent, Mood } from '@/core/domain/types';
+import { litres, MEAL_LABEL, MEALS } from '@/core/domain/health';
+import type { HealthEvent } from '@/core/domain/types';
 import { addWater, logHealthEvent, setCheckin, undoHealthEvent } from '@/core/repos/life';
-import { setMood } from '@/core/repos/notes';
 import { MOODS } from '@/pages/JournalPage';
 import { cn } from '@/lib/cn';
 
@@ -59,10 +58,8 @@ export function CheckinCard() {
   const now = useNow();
   const today = toLocalDate(now);
   const checkins = useCheckins(today);
-  const journal = useJournal();
-  if (!checkins || !journal) return null;
+  if (!checkins) return null;
   const c = checkins.find((x) => x.date === today);
-  const mood = journal.find((e) => e.date === today)?.mood;
   const save = (v: Parameters<typeof setCheckin>[1]) => void attempt(() => setCheckin(today, v));
   const num = (s: string) => (s === '' ? undefined : Number(s));
   // The same one-tap logs as Health (device time, Undo), so the morning needs one screen.
@@ -88,15 +85,6 @@ export function CheckinCard() {
             <Utensils className="size-4" /> Ate {MEAL_LABEL[nextMeal].toLowerCase()}
           </Button>
         )}
-      </div>
-      <div className="space-y-1.5">
-        <div className="text-muted text-xs">Mood</div>
-        <Choice<Mood>
-          label="Mood"
-          options={MOODS}
-          value={mood}
-          onChange={(m) => void attempt(() => setMood(today, m))}
-        />
       </div>
       <div className="space-y-1.5">
         <div className="text-muted text-xs">Energy</div>
@@ -135,28 +123,30 @@ export function CheckinCard() {
       )}
       <div className="flex gap-6">
         <div className="space-y-1.5">
-          <div className="text-muted text-xs">Water (glasses)</div>
+          <div className="text-muted text-xs">Water (litres)</div>
           <div className="flex items-center gap-2">
             <Button
               size="icon-sm"
               variant="ghost"
-              aria-label="One glass less"
+              aria-label="250 ml less"
+              title="250 ml less"
               disabled={!c?.waterGlasses}
               onClick={() => void attempt(() => addWater(today, -1))}
             >
               <Minus className="size-4" />
             </Button>
             <span
-              aria-label="Glasses of water"
-              className="w-6 text-center text-lg font-semibold tabular-nums"
+              aria-label="Litres of water"
+              className="w-10 text-center text-lg font-semibold tabular-nums"
             >
-              {c?.waterGlasses ?? 0}
+              {litres(c?.waterGlasses ?? 0)}
             </span>
             <Button
               size="icon-sm"
               variant="ghost"
-              aria-label="One more glass"
-              // One water count: the same glasses (with their times) as on Health.
+              aria-label="250 ml more"
+              title="250 ml more"
+              // One water count: the same one (with its times) as on Health.
               onClick={() => void attempt(() => addWater(today))}
             >
               <Plus className="size-4" />
@@ -220,11 +210,11 @@ export function CheckinHistory() {
     },
     {
       label: 'Water',
-      cell: (d) => String(byDate.get(d)?.waterGlasses ?? ''),
+      cell: (d) =>
+        byDate.get(d)?.waterGlasses !== undefined ? `${litres(byDate.get(d)!.waterGlasses!)}L` : '',
       summary: `${avg(
-        days.map((d) => byDate.get(d)?.waterGlasses),
-        0,
-      )} glasses`,
+        days.map((d) => byDate.get(d)?.waterGlasses).map((g) => (g === undefined ? g : litres(g))),
+      )} L`,
     },
     {
       label: 'Weight',

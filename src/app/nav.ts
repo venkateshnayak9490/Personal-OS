@@ -8,6 +8,7 @@ import {
   LayoutDashboard,
   ListTodo,
   LockKeyhole,
+  MessageSquarePlus,
   Network,
   NotebookPen,
   Repeat,
@@ -180,6 +181,15 @@ export const SETTINGS_NAV: NavItem = {
   summary: 'Theme, sections, tags, backups.',
 };
 
+export const FEEDBACK_NAV: NavItem = {
+  key: 'feedback',
+  title: 'Feedback',
+  path: '/feedback',
+  icon: MessageSquarePlus,
+  milestone: 'M6',
+  summary: 'Write down what you’d change in the app.',
+};
+
 export const TRASH_NAV: NavItem = {
   key: 'trash',
   title: 'Trash',
@@ -190,7 +200,7 @@ export const TRASH_NAV: NavItem = {
 };
 
 export function allNavItems(): NavItem[] {
-  return [...PRIMARY_NAV, ...TOOLS_NAV, ...PRIVATE_NAV, SETTINGS_NAV, TRASH_NAV];
+  return [...PRIMARY_NAV, ...TOOLS_NAV, ...PRIVATE_NAV, FEEDBACK_NAV, SETTINGS_NAV, TRASH_NAV];
 }
 
 /** Screens that work today. The rest are placeholders, tucked under "Coming soon" in navigation. */
@@ -211,6 +221,7 @@ const BUILT_KEYS = new Set([
   'notes',
   'journal',
   'vault',
+  'feedback',
   'settings',
   'trash',
 ]);

@@ -266,6 +266,14 @@ export interface InboxItem extends BaseEntity {
   processedInto?: EntityRef;
 }
 
+/** What you'd like changed in the app, written while using it. */
+export interface Feedback extends BaseEntity {
+  text: string;
+  /** The page or section it's about, by name. */
+  about: string;
+  done?: boolean;
+}
+
 export interface CalendarEvent extends BaseEntity {
   title: string;
   description?: string;
