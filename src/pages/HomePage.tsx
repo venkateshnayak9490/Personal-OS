@@ -11,6 +11,7 @@ import { useAllTasks, useEvents, useProfile } from '@/core/hooks';
 import { occurrences } from '@/core/domain/events';
 import { isClosed, isOverdue, toLocalDate } from '@/core/domain/tasks';
 import type { TreeNode } from '@/core/domain/tree';
+import { QuickHabits } from '@/features/habits/QuickHabits';
 import { CheckinCard } from '@/features/life/Checkin';
 import { useNodeTree, type NodeTree } from '@/features/structure/use-tree';
 import { cn } from '@/lib/cn';
@@ -113,7 +114,7 @@ function NextUp() {
 }
 
 /**
- * Home: how you are (check-in), what's next, and your week across every section as one ruled table.
+ * Home: how you are (check-in), today's habits, what's next, and your week across every section as one ruled table.
  */
 export function HomePage() {
   const tree = useNodeTree();
@@ -149,6 +150,8 @@ export function HomePage() {
           <CheckinCard />
         </div>
       </section>
+
+      <QuickHabits />
 
       <NextUp />
 

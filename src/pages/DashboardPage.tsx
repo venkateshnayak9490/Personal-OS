@@ -47,8 +47,8 @@ function summary(due: number, overdue: number, inProgress: number): string {
 const BACKUP_REMINDER_DAYS = 7;
 
 /**
- * Habit progress as one read-only line linking to Habits. Habits are ticked only on the Habits page
- * (owner's decision, 2026-11-19); Today just says how the day stands.
+ * Habit progress as one read-only line. Habits are done from Home's Quick habits (owner's decision,
+ * 2026-12-25), where this links; Today just says how the day stands.
  */
 function HabitsLine({ today }: { today: string }) {
   const habits = useHabits();
@@ -61,7 +61,7 @@ function HabitsLine({ today }: { today: string }) {
   ).length;
   return (
     <p className="text-muted mt-1 text-[15px] md:text-sm">
-      <Link to="/habits" className="hover:text-fg underline-offset-2 hover:underline">
+      <Link to="/home" className="hover:text-fg underline-offset-2 hover:underline">
         Habits: {done} of {due.length} done today
       </Link>
     </p>
