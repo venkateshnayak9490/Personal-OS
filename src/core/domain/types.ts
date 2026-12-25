@@ -272,6 +272,8 @@ export interface Feedback extends BaseEntity {
   /** The page or section it's about, by name. */
   about: string;
   done?: boolean;
+  /** When it was sent to the app's owner. */
+  sentAt?: number;
 }
 
 export interface CalendarEvent extends BaseEntity {
